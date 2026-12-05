@@ -7,11 +7,7 @@
 
 .c-hero { padding-block: clamp(28px, 6vw, 64px) clamp(40px, 7vw, 72px); border-bottom: 1px solid var(--rule); }
 .c-hero .wrap { display: grid; gap: 16px; }
-.c-hero h1 { font-size: var(--step-4); font-weight: 900; line-height: 1; letter-spacing: -0.02em; }   /* the one place that uses the heaviest weight */
-.c-hero h1 span { display: inline-block; margin-right: .22em; }   /* lines break between the sentences, never inside one */
-@media (max-width: 759px) { .c-hero h1 span { display: block; margin-right: 0; } }   /* phones: one sentence per line */
 .c-hero .lede { max-width: 40rem; }
-.c-film { margin-top: 6px; }
 .c-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .c-hero .c-actions { margin-top: 8px; }
 .c-from { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
@@ -284,3 +280,66 @@
 .c-sched h3 { font-size: var(--step-1); font-stretch: 100%; font-weight: 600; }
 .c-sched p { color: var(--muted); line-height: 1.5; max-width: 40rem; }
 @media (max-width: 860px) { .c-sched li { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Opening scene of /fpv/: scroll through the video goggles into the film ----------
+   .gx is a tall section, .gx-stage sticks under the top bar while you scroll through it. fpv-intro.js moves one goggles
+   image towards its right lens window and lets the film grow out of that window; fpv-drone3d.js draws the drone.
+   The class gx-on is set by a one-line script in fpv.html unless the visitor prefers reduced motion. Without it
+   (reduced motion, or no JavaScript) the headline and the film simply stand there. */
+.has-gx .bar { background: var(--bench); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* the dark stage must not shine through the bar */
+.gx { --stage: #0d0e0f; --bar-h: 53px; position: relative; height: 340vh; background: var(--stage); color: #EDEFEC; }
+.gx-stage { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); height: calc(100svh - var(--bar-h)); overflow: hidden; background: radial-gradient(60% 46% at 50% 56%, #1b1c20 0%, rgba(27,28,32,0) 100%), var(--stage); }
+.gx-goggles { position: absolute; left: 0; top: 0; width: 2120px; height: 1197px; max-width: none; transform-origin: 0 0; will-change: transform, opacity; user-select: none; pointer-events: none; }
+.gx-film { position: absolute; left: 0; top: 0; overflow: hidden; background: #0e1110; transform-origin: 50% 50%; will-change: transform, clip-path, opacity; }
+.gx-film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .4s; animation: gx-drift 16s ease-in-out infinite alternate; }
+@keyframes gx-drift { from { transform: scale(1.02) translate3d(0,0,0); } to { transform: scale(1.12) translate3d(0,-1.2%,0); } }
+.gx-film.is-lens img { filter: brightness(1.22) saturate(1.12); }   /* the lens windows shine a little brighter than the full-screen film */
+.gx-still-film { display: none; }
+.gx-glass { position: absolute; left: 0; top: 0; width: 260px; height: 190px; margin: -95px 0 0 -130px; pointer-events: none; will-change: transform, opacity; opacity: 0; overflow: visible; }
+.gx-glow { position: absolute; left: 0; top: 0; width: 296px; height: 200px; margin: -100px 0 0 -148px; border-radius: 50%; pointer-events: none; will-change: transform, opacity; }
+.gx-glow::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(214,236,255,.95) 0%, rgba(150,205,255,.55) 34%, rgba(120,185,255,.18) 58%, rgba(120,185,255,0) 72%); opacity: .85; }
+/* The drone: a 3D model drawn live. A depth mask in the shape of the goggles hides it while it flies behind them. */
+.gx-drone3d { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 0; transform-origin: 0 0; will-change: transform, opacity; }
+.gx-on:not(.gx-ready) :is(.gx-goggles, .gx-film, .gx-glow) { visibility: hidden; }   /* nothing shows before the script has placed it */
+/* Words above the goggles, the big headline over the film at the end */
+.gx-text { position: absolute; left: 0; right: 0; top: 0; padding: clamp(18px, 4.5vh, 48px) 16px 0; text-align: center; pointer-events: none; will-change: opacity, transform; }
+.gx-text .label { color: #9aa3a0; }
+.gx-lead { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: clamp(1.75rem, 4.4vw, 3.3rem); line-height: 1.04; letter-spacing: -.02em; color: #fff; margin-top: 10px; text-wrap: balance; }
+.gx-sub { font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.4; color: #c3c9c6; max-width: 34rem; margin: 12px auto 0; text-wrap: balance; }
+.gx-head { position: absolute; left: 0; right: 0; top: 0; z-index: 3; padding: clamp(18px, 4.5vh, 44px) 16px clamp(60px, 12vh, 120px); text-align: center; background: linear-gradient(rgba(8,10,12,.62), rgba(8,10,12,.38) 55%, rgba(8,10,12,0)); opacity: 0; pointer-events: none; will-change: opacity, transform; }
+.gx-head h1 { font-size: clamp(2rem, 6.4vw, 4.6rem); font-weight: 900; line-height: 1; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.35); }   /* the one place that uses the heaviest weight */
+.gx-head h1 span { display: inline-block; margin-right: .22em; }   /* lines break between the sentences, never inside one */
+@media (max-width: 759px) { .gx-head h1 span { display: block; margin-right: 0; } }   /* phones: one sentence per line */
+.gx-hint { position: absolute; left: 0; right: 0; bottom: clamp(14px, 4vh, 34px); display: grid; justify-items: center; gap: 8px; font-family: var(--font-display); font-size: .9rem; font-weight: 600; color: #fff; pointer-events: none; will-change: opacity; }   /* faded out later, must never sit in front of the sound button */
+.gx-hint svg { color: var(--signal); animation: gx-arrow 1.5s ease-in-out infinite; }
+@keyframes gx-arrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+/* Readouts as in the goggles' own display. The only place on the client pages with a monospace face, because it depicts a device screen. */
+.gx-osd { position: absolute; inset: 0; pointer-events: none; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: clamp(.62rem, 1.5vw, .8rem); font-weight: 600; letter-spacing: .06em; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); opacity: 0; will-change: opacity; }
+.gx-osd > span { position: absolute; white-space: nowrap; }
+.gx-osd .tl { left: max(16px, 3%); top: max(14px, 4%); } .gx-osd .tr { right: max(16px, 3%); top: max(14px, 4%); } .gx-osd .bl { left: max(16px, 3%); bottom: 84px; } .gx-osd .br { right: max(16px, 3%); bottom: 84px; }
+.gx-osd .rec::before { content: ""; display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: #ff3b30; margin-right: .5em; animation: gx-rec 1.2s steps(2) infinite; }
+@keyframes gx-rec { 50% { opacity: .15; } }
+/* The real film: it lies over the still once the film fills the stage, and only shows while it actually plays.
+   No pointer events on the player, so scrolling over it always scrolls the page; the sound button is ours. */
+.gx-video { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; will-change: opacity; }
+.gx-video iframe { position: absolute; border: 0; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.gx-video iframe.is-playing { opacity: 1; }
+.gx-video::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 18vh, 150px); background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.55)); }   /* keeps the caption readable */
+.gx-video .sound-on { display: none; top: auto; left: auto; right: var(--gutter-r); bottom: clamp(14px, 3vh, 26px); }
+.gx-video.is-on iframe.is-playing ~ .sound-on { display: block; pointer-events: auto; }
+.gx-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 190px clamp(20px, calc(3vh + 6px), 32px) var(--gutter-l); font-family: var(--font-display); font-size: var(--step--1); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.5); opacity: 0; pointer-events: none; will-change: opacity; }
+.gx-cap b { font-weight: 600; }
+@media (max-width: 520px) {
+  .gx-cap { padding-right: var(--gutter-r); padding-bottom: 64px; }
+  .gx-video .sound-on { right: auto; left: var(--gutter-l); }
+  .gx-video::after { height: 150px; }
+}
+/* Without the animation: headline, then the film in the page width */
+.gx:not(.gx-on) { height: auto; }
+.gx:not(.gx-on) .gx-stage { position: relative; top: 0; height: auto; padding: 24px 0 28px; display: flex; flex-direction: column; }
+.gx:not(.gx-on) :is(.gx-goggles, .gx-glass, .gx-glow, .gx-drone3d, .gx-hint, .gx-osd, .gx-text, .gx-video, #gxFilmL) { display: none; }
+.gx:not(.gx-on) .gx-head { position: static; opacity: 1; background: none; padding-bottom: 20px; }
+.gx:not(.gx-on) .gx-film { position: relative; width: min(100% - 32px, 1120px); aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 6px; }
+.gx:not(.gx-on) .gx-film img { animation: none; }
+.gx:not(.gx-on) .gx-still-film { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.gx:not(.gx-on) .gx-cap { position: static; opacity: 1; width: min(100% - 32px, 1120px); margin: 12px auto 0; padding: 0; text-shadow: none; }

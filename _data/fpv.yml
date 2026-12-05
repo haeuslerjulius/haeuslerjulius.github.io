@@ -14,6 +14,15 @@ film_note: "Einfamilienhaus im Bau · 66 Sekunden."
 film_credit: "Geflogen von Julius Häusler aus Stephanskirchen. Ich plane die Route, fliege und schneide jeden Film selbst."   # shown beside your photo, directly under the film
 for_whom: "Für Makler, Bauträger und Eigentümer, die verkaufen oder vermieten."
 
+# Opening scene at the top of the page: the visitor scrolls through the video goggles into the film.
+# The big headline above (headline) appears once the film fills the screen.
+goggles:
+  lead: "Fliegen Sie einmal mit."
+  text: "Mit dieser Videobrille steuere ich die Drohne durch Ihr Objekt."
+  hint: "Scrollen und durch die Brille schauen"
+  caption: "Einfamilienhaus im Bau"                 # bottom left on the film
+  caption_note: "66 Sekunden, ein Flug, kein Schnitt"
+
 price: "490&nbsp;€"            # regular price. &nbsp; keeps the € on the same line as the number
 intro_price: "0&nbsp;€"             # the first three customers pay nothing; set intro_left to 0 to end the offer and show the regular price
 intro_left: 3

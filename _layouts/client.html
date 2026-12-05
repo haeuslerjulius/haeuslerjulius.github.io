@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{% if page.films %}<link rel="preload" as="image" href="{{ '/assets/fpv/share.jpg' | relative_url }}" fetchpriority="high">
+{% if page.goggles %}<link rel="preload" as="image" href="{{ '/assets/fpv/goggles.webp' | relative_url }}" fetchpriority="high">
+{% endif %}{% if page.films %}<link rel="preload" as="image" href="{{ '/assets/fpv/share.jpg' | relative_url }}"{% unless page.goggles %} fetchpriority="high"{% endunless %}>
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
 <link rel="preload" as="script" href="https://player.vimeo.com/api/player.js">
 {% endif %}<link rel="preconnect" href="https://player.vimeo.com">
@@ -30,7 +31,7 @@
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/client.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body class="client">
+<body class="client{% if page.goggles %} has-gx{% endif %}">
 <a class="skip" href="#main">Zum Inhalt</a>
 {% assign f = site.data.fpv %}
 {% capture wa_link %}https://wa.me/{{ f.whatsapp }}?text={{ f.whatsapp_text | url_encode | replace: '+', '%20' }}{% endcapture %}
@@ -61,5 +62,7 @@
   </div>
 </footer>
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% if page.goggles %}<script src="{{ '/assets/js/fpv-intro.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script type="module" src="{{ '/assets/js/fpv-drone3d.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 </body>
 </html>
