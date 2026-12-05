@@ -1,11 +1,13 @@
 # "Right now" strip at the top of the home page. Newest first, keep 3–5.
 # Update this whenever something changes, it's what makes the site feel alive.
 
+- date: 2026-12-05
+  text: FPV flythrough site now on its own domain, häuslair.de
+- date: 2026-12-02
+  text: First long-range flights with the Rekon Y6, 22 min on Li-ion
+- date: 2026-11-07
+  text: First client booked for a flythrough
+- date: 2026-11-06
+  text: Registered my FPV business
 - date: 2026-11-04
   text: First flythrough film online
-- date: 2026-10-14
-  text: Rebuilding this site
-- date: 2026-10-12
-  text: Feedback terminal v2.5 running on the bench
-- date: 2026-09-26
-  text: First LoRa node online, messaging over MeshCore
