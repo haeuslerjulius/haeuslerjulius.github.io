@@ -99,7 +99,7 @@ function select(b) {
 // (4K → 2K → 1080p), never below 1080p.
 // Autoplay films (class "vimeo-auto") show a still (poster) until they play,
 // start muted when a quarter is on screen, pause when scrolled away, and show a
-// "sound on" button. No autoplay for people who ask for reduced motion.
+// "sound on" button. The film in the goggles intro (data-gate) also waits for its gate. No autoplay for people who ask for reduced motion.
 (function () {
   document.querySelectorAll('iframe[data-src]:not([data-defer])').forEach(function (f) {
     var m = f.getAttribute('data-media');
@@ -210,7 +210,7 @@ function select(b) {
         last = d.percent;
       });
     }
-    p.on('playing', function () { reveal(f); });
+    p.on('playing', function () { reveal(f); f.classList.add('is-playing'); });
     var first = !firstDone && !f.hasAttribute('data-defer');
     if (first) firstDone = true;
     var picked = tune(p, f, first);
@@ -252,6 +252,20 @@ function select(b) {
     soundOn = p;
     players.forEach(function (o) { if (o !== p) o.pause().catch(function () {}); });
   }
+  // Plays a film while it is on screen and pauses it when it is not. A film marked data-gate
+  // (the goggles intro on /fpv/) also waits until the page opens its gate with fpvFilmGate(iframe, true).
+  function autoplay(f) {
+    var p = f._vp;
+    if (!p) return;
+    if (f._seen && (!f.hasAttribute('data-gate') || f._open)) { if (!soundOn || soundOn === p) p.play().catch(function () {}); }
+    else { p.pause().catch(function () {}); if (soundOn === p) soundOn = null; }
+  }
+  window.fpvFilmGate = function (f, open) {
+    open = !!open;
+    if (!f || f._open === open) return;
+    f._open = open;
+    autoplay(f);
+  };
   function loadOne(f) {
     if (f.src) return;
     f.src = f.getAttribute('data-src');
@@ -274,10 +288,9 @@ function select(b) {
   s.onload = function () {
     io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        var p = e.target._vp;
-        if (!p) return;
-        if (e.isIntersecting && e.intersectionRatio >= 0.25) { if (!soundOn || soundOn === p) p.play().catch(function () {}); }
-        else { p.pause().catch(function () {}); if (soundOn === p) soundOn = null; }
+        // A gated film (the goggles intro) is larger than a phone screen, so any part on screen counts.
+        e.target._seen = e.isIntersecting && (e.target.hasAttribute('data-gate') || e.intersectionRatio >= 0.25);
+        autoplay(e.target);
       });
     }, { threshold: [0, 0.25] }) : null;
     api = true;

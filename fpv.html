@@ -3,6 +3,7 @@ layout: client
 title: "Immobilienvideo per Drohne – FPV-Durchflug Raum Rosenheim"
 permalink: /fpv/
 films: true
+goggles: true      # opening scene: scroll through the video goggles into the film (layout loads its scripts)
 cover: /assets/fpv/share.jpg
 summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objekt, als Film fürs Exposé und als Reel für Social Media. Raum Rosenheim."
 ---
@@ -11,14 +12,46 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
 {% capture wa_q %}https://wa.me/{{ f.whatsapp }}?text={{ f.whatsapp_question | url_encode | replace: '+', '%20' }}{% endcapture %}
 {% capture mail %}mailto:{{ site.email }}?subject={{ f.email_subject | url_encode | replace: '+', '%20' }}&amp;body={{ f.email_body | url_encode | replace: '+', '%20' }}{% endcapture %}
 
-<section class="c-hero">
-  <div class="wrap">
-    <p class="label">{{ f.label }}</p>
-    <h1>{% assign hs = f.headline | split: '. ' %}{% for part in hs %}<span>{{ part }}{% unless forloop.last %}. {% endunless %}</span>{% endfor %}</h1>
-    <div class="reel reel-embed c-film has-poster is-loading">
-      <iframe fetchpriority="high" src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0" class="vimeo-auto" data-sound="🔊 Ton einschalten" data-sound-fallback="Ton über das Lautsprecher-Symbol im Video" title="FPV-Durchflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+{% assign g = f.goggles %}
+<section class="gx" id="gx" aria-label="Einstieg: Blick durch die FPV-Brille in den Film">
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('gx').className+=' gx-on'</script>
+  <div class="gx-stage" id="gxStage">
+    <div class="gx-head" id="gxHead">
+      <h1>{% assign hs = f.headline | split: '. ' %}{% for part in hs %}<span>{{ part }}{% unless forloop.last %}. {% endunless %}</span>{% endfor %}</h1>
+    </div>
+    <canvas class="gx-drone3d" id="gxDrone3d" aria-hidden="true"></canvas>
+    <img class="gx-goggles" id="gxGoggles" src="{{ '/assets/fpv/goggles.webp' | relative_url }}" width="2120" height="1197" alt="FPV-Videobrille, Blick in die beiden Sichtfenster" decoding="async">
+    <div class="gx-glow" id="gxGlowL" aria-hidden="true"></div>
+    <div class="gx-glow" id="gxGlow" aria-hidden="true"></div>
+    <div class="gx-film is-lens" id="gxFilmL" aria-hidden="true"><img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt=""></div>
+    <div class="gx-film" id="gxFilm">
+      <img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="FPV-Durchflug: Anflug auf ein Einfamilienhaus im Bau">
+      <iframe class="gx-still-film" data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-media="(prefers-reduced-motion: reduce)" title="FPV-Durchflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="gx-video" id="gxVideo">
+      <iframe data-gate data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0&amp;controls=0" data-media="(prefers-reduced-motion: no-preference)" class="vimeo-auto" data-sound="🔊 Ton einschalten" data-sound-fallback="Ton lässt sich hier nicht einschalten" title="FPV-Durchflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"></iframe>
       <button type="button" class="sound-on">🔊 Ton einschalten</button>
     </div>
+    <svg class="gx-glass" id="gxGlassL" viewBox="-130 -95 260 190" aria-hidden="true"></svg>
+    <svg class="gx-glass" id="gxGlass" viewBox="-130 -95 260 190" aria-hidden="true"></svg>
+    <div class="gx-osd" id="gxOsd" aria-hidden="true">
+      <span class="tl rec">REC <span id="gxTc">00:00</span></span>
+      <span class="tr">4K · 60</span>
+      <span class="bl">FPV · LIVE</span>
+      <span class="br">▮▮▮▮▯ 16,2 V</span>
+    </div>
+    <p class="gx-cap" id="gxCap"><b>{{ g.caption }}</b> · {{ g.caption_note }}</p>
+    <div class="gx-text" id="gxText">
+      <p class="label">{{ f.label }}</p>
+      <p class="gx-lead">{{ g.lead }}</p>
+      <p class="gx-sub">{{ g.text }}</p>
+    </div>
+    <div class="gx-hint" id="gxHint"><span>{{ g.hint }}</span><svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+</section>
+
+<section class="c-hero">
+  <div class="wrap">
     <div class="c-credit">
       {% if f.about.photo %}<img src="{{ f.about.photo | relative_url }}" alt="Julius Häusler" width="56" height="56">{% endif %}
       <p>{% if f.film_note %}<span class="c-credit-film">{{ f.film_note }}</span> {% endif %}{{ f.film_credit }}</p>
