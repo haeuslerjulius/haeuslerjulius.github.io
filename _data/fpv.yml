@@ -1,4 +1,5 @@
-# Client page /fpv/ (German, for estate agents and developers).
+# FPV data. The live FPV page is in the repo haeuslerjulius/fpv (häuslair.de); edit it there.
+# This copy only feeds the Impressum, Datenschutz and footer contact on the CV site.
 # Everything a client sees that you might want to change lives here.
 
 whatsapp: "491772383924"          # digits only, country code first

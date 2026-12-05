@@ -1,4 +1,5 @@
-# Site settings for häuslair.de (xn--huslair-5wa.de), served by GitHub Pages
+# Site settings for haeuslerjulius.github.io (CV / portfolio), served by GitHub Pages.
+# The FPV client page lives in its own repo (haeuslerjulius/fpv) at häuslair.de.
 # Most of the content lives in _data/ (me, school, drones, now) and _posts/.
 # See HOWTO.md for how to add projects, photos and log posts.
 
@@ -7,7 +8,9 @@ description: Builder from Bavaria. FPV drone pilot, electronics and 3D printing,
 author: Julius Häusler
 email: haeuslerjulius@icloud.com
 instagram: julius.haeusler
-url: "https://xn--huslair-5wa.de"
+url: "https://haeuslerjulius.github.io"
+# FPV flythrough site (own repo). Used for every link to the FPV page.
+fpv_url: "https://xn--huslair-5wa.de/"
 baseurl: ""
 
 # While true, every empty spot shows a yellow "fill in" box with a hint.
