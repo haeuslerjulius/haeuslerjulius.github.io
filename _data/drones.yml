@@ -59,6 +59,10 @@ fleet:
     type: 85 mm ducted whoop, 2S
     use: Indoor flythroughs, close to people
     status: flying
+  - name: HGLRC Rekon Y6 O4 Pro
+    type: 5" Y6 long range, 6S Li-ion
+    use: Long-range flights, carries an Insta360 Ace Pro 2
+    status: flying
   - name: Long Range Fpv Drone
     type: 7" long range, 6S2P Li-ion
     use: Long-range mountain flights
@@ -70,7 +74,7 @@ fleet:
 kit:
   - DJI Goggles N3
   - RadioMaster Pocket (ELRS 2.4 GHz)
-  - DJI Osmo Nano as payload camera
+  - "Cameras: 2× DJI O4 Pro, Insta360 Ace Pro 2, DJI Osmo Nano"
   - DaVinci Resolve for editing
   - Macbook Pro M5
 
