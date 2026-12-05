@@ -23,6 +23,7 @@ price_note: "Endpreis: Als Kleinunternehmer berechne ich keine Umsatzsteuer. GrÃ
 
 # What the package contains: short phrases, shown as one running line (fpv.html, #paket).
 # Details such as travel beyond 30 km are in the FAQ.
+package_lead: "Ein Festpreis, alles drin."   # first sentence above the quote sheet; the intro offer is added after it while intro_left > 0
 package:
   - "Ein Flug, 45â€“90 Sekunden"
   - "Querformat 16:9 in 4K"

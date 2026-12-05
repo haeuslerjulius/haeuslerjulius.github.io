@@ -25,23 +25,9 @@
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bench: #111413;
-    --sheet: #181C1B;
-    --ink: #E6E9E5;
-    --muted: #93A09B;
-    --rule: #2B3230;
-    --signal: #F2C230;
-    --signal-ink: #F2C230;
-    --on-signal: #161A19;
-    --band: #1F2524;
-    --on-band: #E6E9E5;
-    --good: #6CC08B;
-    --warn: #E08A4F;
-    color-scheme: dark;
-  }
-}
+/* Light only for now: ignore the visitor's dark mode so the page never turns dark green. */
+:root { color-scheme: only light; }
+html, body { background-color: var(--bench); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
