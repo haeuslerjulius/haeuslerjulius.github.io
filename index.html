@@ -1,193 +1,86 @@
 ---
-layout: default
+layout: null
 title: Julius Häusler
-films: true
+summary: "Julius Häusler's CV, two ways: read it as a classic page, or walk through it as a small 3D city at night."
 ---
-{% assign me = site.data.me %}{% assign school = site.data.school %}{% assign d = site.data.drones %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ page.summary | xml_escape }}">
+<meta property="og:title" content="{{ site.title | xml_escape }}">
+<meta property="og:description" content="{{ page.summary | xml_escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/me/portrait.jpg' | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}" sizes="180x180">
+<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/lobby/lobby.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<noscript><p style="padding:24px;font:18px/1.5 Georgia,serif;color:#fff">The lobby needs JavaScript. <a style="color:#F2C230" href="{{ '/cv/' | relative_url }}">Read the classic CV instead.</a></p></noscript>
+<canvas id="c" tabindex="0" aria-label="3D night city you can walk around. Each building is a part of Julius Häusler's CV."></canvas>
 
-<section class="now" aria-label="Right now">
-  <div class="now-in">
-    <span class="label">Right now</span>
-    <ul>
-      {% for n in site.data.now limit: 3 %}<li><time datetime="{{ n.date }}">{{ n.date | date: "%-d %b" }}</time> {{ n.text }}</li>{% endfor %}
-    </ul>
+<div id="hud">
+  <div id="badge"><button id="exit" aria-label="Back to the start screen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 2.5 4 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg><em>Back</em></button><div class="who"><b>JULIUS HÄUSLER</b><span>CV lobby · <i id="count">0/7</i> places found</span></div></div>
+  <canvas id="map" width="248" height="248" role="button" tabindex="0" aria-label="Open the map"></canvas>
+  <div id="maphint"></div>
+  <button id="prompt"></button>
+  <div id="hint"></div>
+  <div id="toast" role="status"></div>
+  <div id="stick"><i></i></div>
+  <button id="jump" aria-label="Jump">JUMP</button>
+</div>
+
+<div id="bigmap">
+  <div class="maptitle">Map <span>pick a place and I'll walk you there</span></div>
+  <div class="mapbox"><canvas id="mapL" width="900" height="900"></canvas><div id="pins"></div></div>
+  <p class="mapfoot">Leave the lobby: <a class="tl" id="mClassic" href="{{ '/cv/' | relative_url }}">classic CV</a> · <button class="tl" id="mStart">start screen</button><span id="mapkeys"></span></p>
+</div>
+
+<div id="panel">
+  <div class="card" id="pcard" role="dialog" aria-modal="true" aria-labelledby="pt" tabindex="-1">
+    <header><div class="kick" id="pk"></div><h2 id="pt"></h2><p class="lead" id="pl"></p>
+      <button id="close" aria-label="Leave this place">Esc ✕</button></header>
+    <div id="body"></div>
+    <footer><span id="plinks"></span><span class="keysh" id="pkeys"></span></footer>
   </div>
-</section>
+</div>
 
-<!-- ME -->
-<section id="me" class="sec sec-me">
-  <div class="wrap me-grid">
-    <div class="me-photo">
-    <figure class="turn" data-frames="{{ me.turn_frames }}" data-path="{{ '/assets/me/turn/' | relative_url }}">
-      <img class="turn-img" src="{% if me.turn_frames > 0 %}{{ '/assets/me/turn/01.jpg' | relative_url }}{% else %}{{ me.turn_fallback | relative_url }}{% endif %}" alt="{% if me.turn_placeholder %}Placeholder figure turning{% else %}Julius Häusler{% endif %}" width="800" height="1200">
-      <figcaption class="turn-osd" aria-hidden="true">
-        <span class="osd-tl">{{ me.coords }}</span>
-        <span class="osd-br turn-readout">{% if me.turn_frames > 0 %}drag to turn{% else %}1 / 1{% endif %}</span>
-      </figcaption>
-    </figure>
-    {% if me.turn_frames == 0 or me.turn_placeholder %}<div class="slot slot-turn"><b>Turnaround</b> {% if me.turn_placeholder %}This is a stand-in figure. Replace 01.jpg … 24.jpg in assets/me/turn/ with your own photos and set <code>turn_placeholder: false</code>. {% endif %}Phone on a tripod, stand on one spot, turn about 15° per photo, 24 photos in the same light. Save as 01.jpg … 24.jpg in assets/me/turn/ and set <code>turn_frames: 24</code> in _data/me.yml.</div>{% endif %}
-    </div>
-
-    <div class="me-text">
-      <p class="label">Me <span class="dim">· {{ me.place }}</span></p>
-      <h1 class="name">Julius<br>Häusler</h1>
-      {% if me.tagline != "" %}<p class="tagline">{{ me.tagline }}</p>
-      {% else %}<div class="slot"><b>Tagline</b> One line about you, in your own words. Your old one was “I build small AI automations for real problems”.</div>{% endif %}
-
-      {% if me.about != "" %}<div class="panel"><span class="tab">About</span><div class="prose">{{ me.about | markdownify }}</div></div>
-      {% else %}<div class="slot"><b>About</b> 3–5 sentences: who you are, what you spend your time on, what you care about.</div>{% endif %}
-
-      <div class="panel"><span class="tab">Into</span><ul class="tags">{% for i in me.interests %}<li>{{ i }}</li>{% endfor %}</ul></div>
-
-      {% if me.next != "" %}<div class="panel panel-next"><span class="tab">Next</span><div class="prose">{{ me.next | markdownify }}</div></div>
-      {% else %}<div class="slot"><b>Next</b> Where you're heading: the work or gap year after school, the drone business, the next thing you want to build.</div>{% endif %}
-
-      <p class="me-links"><a href="{{ '/aboutme/' | relative_url }}">My story</a> · <a href="{{ '/philosophy/' | relative_url }}">How I think</a>{% if site.show_log %} · <a href="{{ '/log/' | relative_url }}">Log</a>{% endif %}</p>
-    </div>
-  </div>
-</section>
-
-<!-- SCHOOL -->
-<section id="school" class="sec sec-school">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="label">School</p>
-      <h2>{{ school.school }}</h2>
-      <p class="sub">{{ school.level }}</p>
-    </header>
-
-    {% if school.intro != "" %}<div class="panel panel-intro"><span class="tab">Where I stand</span><div class="prose">{{ school.intro | markdownify }}</div></div>
-    {% else %}<div class="slot"><b>Intro</b> A sentence or two on school: how it's going, what you enjoy, what you're aiming for in the Abitur.</div>{% endif %}
-
-    <div class="school-grid">
-      <div class="col">
-        {% if school.courses.size > 0 %}<div class="panel"><span class="tab">Courses</span><ul class="tags">{% for c in school.courses %}<li>{{ c }}</li>{% endfor %}</ul>{% if school.grades != "" %}<p class="grade"><span class="label">Grades</span> {{ school.grades }}</p>{% endif %}</div>
-        {% else %}<div class="slot"><b>Courses</b> List your Q12 courses in _data/school.yml.</div>{% endif %}
-
-        {% if school.competitions.size > 0 %}<div class="panel"><span class="tab">Competitions</span>
-        <ul class="rows">{% for c in school.competitions %}<li><span class="yr">{{ c.year | default: c.years }}</span><span><b>{{ c.title }}</b>{% if c.result %}<br>{{ c.result }}{% endif %}</span></li>{% endfor %}</ul></div>
-        {% else %}<div class="slot"><b>Competitions</b> School competitions and championships: year, name, result.</div>{% endif %}
-
-        <div class="panel"><span class="tab">Languages</span><ul class="tags">{% for l in school.languages %}<li>{{ l }}</li>{% endfor %}</ul></div>
-      </div>
-      <div class="col">
-        <div class="panel"><span class="tab">Roles</span>
-        <ul class="rows">{% for r in school.roles %}<li><span class="yr">{{ r.years }}</span><span>{{ r.title }}</span></li>{% endfor %}</ul></div>
-        <div class="panel"><span class="tab">Work and internships</span>
-        <ul class="rows">{% for e in school.experience %}<li><span class="yr">{{ e.years }}</span><span><b>{{ e.title }}</b><br>{{ e.detail }}</span></li>{% endfor %}</ul></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BUILDS -->
-<section id="builds" class="sec sec-builds">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="label">Builds</p>
-      <h2>Things I made, things I'm making</h2>
-      <p class="sub">Electronics, 3D prints, code and small products. Finished, half-finished and failed.</p>
-    </header>
-    <ul class="cards">
-      {% assign shown = 0 %}
-      {% for p in site.posts %}{% if p.tags contains "builds" and shown < 9 %}
-        {% include card.html post=p %}
-        {% assign shown = shown | plus: 1 %}
-      {% endif %}{% endfor %}
-    </ul>
-    <p class="more"><a class="btn" href="{{ '/builds/' | relative_url }}">All builds</a></p>
-  </div>
-</section>
-
-<!-- DRONES -->
-<section id="drones" class="sec sec-drones">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="label">Drone services</p>
-      <h2>FPV flythroughs</h2>
-      {% if d.pitch != "" %}<p class="sub">{{ d.pitch }}</p>
-      {% else %}<div class="slot"><b>Pitch</b> One line on what you offer and why it's different, in your words.</div>{% endif %}
-    </header>
-
-    {% if d.reel_vimeo.id and d.reel_vimeo.id != "" %}
-    <div class="reel reel-embed has-poster is-loading">
-      <iframe fetchpriority="high" src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0" class="vimeo-auto" data-sound="🔊 Tap for sound" data-sound-fallback="Use the speaker icon in the player" title="{{ d.reel_vimeo.title | escape }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-      <button type="button" class="sound-on">🔊 Tap for sound</button>
-    </div>
-    {% assign v = d.vertical_vimeo %}
-    {% if v.id and v.id != "" %}
-    <div class="formats formats-vertical">
-      <div class="reel reel-embed reel-vertical">
-        <iframe data-defer data-src="https://player.vimeo.com/video/{{ v.id }}?h={{ v.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;loop=1&amp;autopause=0" title="{{ v.title | escape }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-      </div>
-      <div class="panel"><span class="tab">{{ v.heading }}</span><div class="prose">{{ v.text | markdownify }}</div></div>
-    </div>
-    {% elsif d.formats_vimeo.id and d.formats_vimeo.id != "" %}
-    <div class="formats">
-      <div class="reel reel-embed">
-        <iframe src="https://player.vimeo.com/video/{{ d.formats_vimeo.id }}?h={{ d.formats_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;loop=1&amp;autopause=0" title="{{ d.formats_vimeo.title | escape }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-      </div>
-      <div class="panel"><span class="tab">{{ d.formats_vimeo.heading }}</span><div class="prose">{{ d.formats_vimeo.text | markdownify }}</div></div>
-    </div>
-    {% endif %}
-    {% elsif d.reel_url != "" %}
-    <a class="reel" href="{{ d.reel_url }}">
-      {% if d.reel_poster != "" %}<img src="{{ d.reel_poster | relative_url }}" alt="">{% endif %}
-      <span class="reel-play">Watch the reel</span>
+<div id="start">
+  <div class="bar"><b>JULIUS HÄUSLER</b><span>stephanskirchen, bavaria</span></div>
+  <div class="duo">
+    <a class="tile cv" id="skip" href="{{ '/cv/' | relative_url }}">
+      <span class="sheet">
+        <span class="mk">Me · Stephanskirchen, Bavaria</span>
+        <span class="mh">Julius Häusler</span>
+        <span class="ml"><i>2028</i>Abitur</span>
+        <span class="ml"><i>since 2026</i>Founder in Germany</span>
+        <span class="ml"><i>2026</i>Media team, SOCCACUP Croatia</span>
+        <span class="ml"><i>EU A1/A3</i>EU-certified drone pilot</span>
+      </span>
+      <span class="txt">
+        <span class="hl">Classic CV.</span>
+        <span class="sl">Everything on one page.</span>
+        <span class="bt">Read it <svg viewBox="0 0 30 12" width="30" height="12" aria-hidden="true"><path d="M0 6h28M23 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      </span>
     </a>
-    {% else %}<div class="slot slot-photo slot-reel"><b>Showreel</b> Your best 30–60 seconds. Upload to YouTube or Vimeo, put the link in <code>reel_url</code> and a still frame in <code>reel_poster</code>.</div>{% endif %}
-
-    <div class="drone-grid">
-      <div class="col">
-        <div class="panel"><span class="tab">What I offer</span>
-        <ul class="rows rows-plain">{% for o in d.offer %}<li><span><b>{{ o.title }}</b><br>{{ o.detail }}</span></li>{% endfor %}</ul></div>
-        <div class="panel"><span class="tab">For</span>
-        <ul class="tags">{% for w in d.for_whom %}<li>{{ w }}</li>{% endfor %}</ul>
-        <dl class="facts">{% for f in d.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl></div>
-      </div>
-      <div class="col">
-        {% if d.story != "" %}<div class="panel"><span class="tab">How I got into it</span><div class="prose">{{ d.story | markdownify }}</div></div>
-        {% else %}<div class="slot"><b>Story</b> How FPV started for you: first drone, first crash, the moment it turned into more than a hobby.</div>{% endif %}
-        <div class="panel"><span class="tab">Work</span>
-        <ul class="rows">{% for w in d.work %}<li><span class="yr">{{ w.year }}</span><span><b>{{ w.title }}</b><br>{{ w.detail }}</span></li>{% endfor %}</ul></div>
-      </div>
-    </div>
-
-    <div class="panel panel-flush"><span class="tab">Fleet</span>
-    <div class="table-scroll">
-      <table class="fleet">
-        <thead><tr><th>Drone</th><th>Class</th><th>Used for</th><th>Status</th></tr></thead>
-        <tbody>
-          {% for q in d.fleet %}<tr><td><b>{{ q.name }}</b></td><td class="mono">{{ q.type }}</td><td>{{ q.use }}</td><td><span class="chip chip-{{ q.status | replace: ' ', '-' }}">{{ q.status }}</span></td></tr>{% endfor %}
-        </tbody>
-      </table>
-    </div>
-    </div>
-    <p class="kit"><span class="label">Also in the bag</span> {{ d.kit | join: " · " }}</p>
-
-    <div class="cta">
-      <p>Want a flythrough of your place?</p>
-      <a class="btn btn-solid" href="{{ site.fpv_url }}">Prices and booking</a>
-    </div>
+    <button class="tile game" id="go">
+      <span class="txt">
+        <span class="hl">The lobby.</span>
+        <span class="sl">My CV as a small city at night.</span>
+        <span class="bt">Walk in <svg viewBox="0 0 30 12" width="30" height="12" aria-hidden="true"><path d="M0 6h28M23 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      </span>
+    </button>
   </div>
-</section>
+</div>
 
-{% if site.show_log %}
-<!-- LOG -->
-<section id="log" class="sec sec-log">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="label">Log</p>
-      <h2>Notes along the way</h2>
-      <p class="sub">Wins, failures and everything in between, since October 2025.</p>
-    </header>
-    <ul class="log-list">
-      {% assign shown = 0 %}
-      {% for p in site.posts %}{% unless p.tags contains "builds" %}{% if shown < 4 %}
-      <li><a href="{{ p.url | relative_url }}"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time><span>{{ p.title }}</span></a></li>
-      {% assign shown = shown | plus: 1 %}{% endif %}{% endunless %}{% endfor %}
-    </ul>
-    <p class="more"><a class="btn" href="{{ '/log/' | relative_url }}">Whole log</a></p>
-  </div>
-</section>
-{% endif %}
+<script src="{{ '/assets/lobby/three.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/lobby/lobby.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>
