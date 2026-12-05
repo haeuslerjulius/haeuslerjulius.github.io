@@ -3,6 +3,18 @@
 Everything you'll normally change is in two places: `_data/` and `_posts/`.
 GitHub Pages rebuilds the site about a minute after every commit.
 
+## The two front doors
+
+The home page (`/`) is the lobby: two cards, one to the classic CV and one into a
+small 3D city you can walk around. The classic CV lives at `/cv/` (`cv.html`).
+
+- The four lines on the yellow card are in `index.html`.
+- The texts inside the buildings are written by hand in `assets/lobby/lobby.js`
+  (the `STATIONS` list at the top). They are not read from `_data/`, so when you
+  change something in `_data/`, change it there too.
+- `assets/lobby/three.min.js` is the 3D library (three.js r128), served from this
+  site so nothing loads from a third party.
+
 ## Fill-in boxes
 
 While `show_slots: true` is set in `_config.yml`, every empty spot shows a yellow
