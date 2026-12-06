@@ -323,8 +323,8 @@
 .rc p, .rc ul { margin: 0; padding: 0; }
 .rc-head { text-align: center; padding-bottom: 20px; }
 .rc-brand { font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-.rc-title { margin: 12px 0 12px; font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: 2.2rem; font-size: clamp(1.6rem, 9.2cqw, 3.1rem); line-height: .9; letter-spacing: -.02em; text-transform: uppercase; }
-.rc-title span { display: block; transform: skewX(-9deg); }   /* each line slanted around its own centre, so both stay centred */
+.rc-title { margin: 12px 0 12px; font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: 1.8rem; font-size: clamp(1.3rem, 7.5cqw, 2.55rem); line-height: .9; letter-spacing: -.02em; text-transform: uppercase; }
+.rc-title span { display: block; white-space: nowrap; transform: skewX(-9deg); }   /* each line slanted around its own centre, so both stay centred */
 .rc-meta { font-size: .8125rem; line-height: 1.45; text-transform: uppercase; letter-spacing: .06em; }
 .rc-cap, .rc-sum, .rc-total, .rc-note { background: var(--rc-dash) 0 0 / 100% 1.5px no-repeat; }
 .rc-cap { display: flex; justify-content: space-between; gap: 12px; padding: 18px 0 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .8125rem; }
@@ -371,7 +371,7 @@
     .rc { font-size: min(calc(var(--sw) * .0468), .9375rem); padding: 28px calc(var(--sw) * .042) 34px; }
     .rc-head { padding-bottom: 16px; }
     .rc-brand, .rc-meta, .rc-cap { font-size: .93em; }
-    .rc-title { font-size: calc(var(--sw) * .105); margin: 10px 0; }
+    .rc-title { font-size: calc(var(--sw) * .086); margin: 10px 0; }
     .rc-total span { font-size: 1.2em; }
     .rc-total b { font-size: calc(var(--sw) * .15); }
     .rc-note, .rc-code { font-size: .88em; }
