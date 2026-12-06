@@ -14,18 +14,18 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
 
 {% assign g = f.goggles %}
 <section class="gx" id="gx" aria-label="Einstieg: Blick durch die FPV-Brille in den Film">
-  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('gx').className+=' gx-on'</script>
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('gx').className+=' gx-on gx-loading'</script>
   <div class="gx-stage" id="gxStage">
     <div class="gx-head" id="gxHead">
       <h1>{% assign hs = f.headline | split: '. ' %}{% for part in hs %}<span>{{ part }}{% unless forloop.last %}. {% endunless %}</span>{% endfor %}</h1>
     </div>
     <canvas class="gx-drone3d" id="gxDrone3d" aria-hidden="true"></canvas>
-    <img class="gx-goggles" id="gxGoggles" src="{{ '/assets/fpv/goggles.webp' | relative_url }}" width="2120" height="1197" alt="FPV-Videobrille, Blick in die beiden Sichtfenster" decoding="async">
+    <img class="gx-goggles" id="gxGoggles" src="{{ '/assets/fpv/goggles.webp' | relative_url }}" width="2120" height="1197" alt="FPV-Videobrille, Blick in die beiden Sichtfenster" decoding="async" fetchpriority="high">
     <div class="gx-glow" id="gxGlowL" aria-hidden="true"></div>
     <div class="gx-glow" id="gxGlow" aria-hidden="true"></div>
-    <div class="gx-film is-lens" id="gxFilmL" aria-hidden="true"><img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt=""></div>
+    <div class="gx-film is-lens" id="gxFilmL" aria-hidden="true"><img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="" fetchpriority="low"></div>
     <div class="gx-film" id="gxFilm">
-      <img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="FPV-Durchflug: Anflug auf ein Einfamilienhaus im Bau">
+      <img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="FPV-Durchflug: Anflug auf ein Einfamilienhaus im Bau" fetchpriority="low">
       {% if g.film_file %}<video class="gx-still-film" controls playsinline preload="none" poster="{{ '/assets/fpv/final.jpg' | relative_url }}" aria-label="FPV-Durchflug durch ein Einfamilienhaus im Bau"><source src="{{ g.film_file | relative_url }}" type="video/mp4"></video>
       {% else %}<iframe class="gx-still-film" data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-media="(prefers-reduced-motion: reduce)" title="FPV-Durchflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>{% endif %}
     </div>
@@ -51,13 +51,87 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
       <p class="gx-sub">{{ g.text }}</p>
     </div>
     <div class="gx-hint" id="gxHint"><span>{{ g.hint }}</span><svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <!-- Ladezustand: liegt über der Bühne, bis Brille, Filmbild, Schriften und Drohne da sind (Skript direkt unter der Bühne). Nur mit gx-loading sichtbar. -->
+    <div class="gx-load" id="gxLoad" role="progressbar" aria-label="Seite lädt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="gx-load-in">
+        <p><span>Lädt</span><span id="gxLoadN">0&nbsp;%</span></p>
+        <div class="gx-load-line"><i id="gxLoadBar"></i></div>
+      </div>
+    </div>
   </div>
+
+  <script>
+  // Ladezustand des Einstiegs. Die Bühne bleibt verdeckt, bis alles da ist, was man im ersten Bild sieht; dann erscheint sie in einem Zug.
+  // Der Fortschritt ist echt: jedes Teil zählt mit seinem Gewicht (etwa seiner Dateigröße), sobald es geladen ist.
+  // Nötig sind Brille, kleines Filmbild, beide Schriften und der Aufbau der Bühne. Auf die 3D-Drohne wartet die Bühne danach höchstens 1,5 s;
+  // kommt sie später, blendet sie sich selbst ein. Spätestens nach 8 s, oder sobald jemand scrollt, geht die Bühne auf, mit dem, was da ist.
+  // window.fpvStageReady und das Ereignis "fpv:stage-ready" melden das Öffnen (der Film beginnt erst dann zu laden).
+  (function(){
+    var sec=document.getElementById('gx'), box=document.getElementById('gxLoad');
+    if(!sec||!box||!sec.classList.contains('gx-loading')){window.fpvStageReady=true;return;}
+    var bar=document.getElementById('gxLoadBar'), num=document.getElementById('gxLoadN'), total=0, got=0, need=0, shown=0, raf=0, over=false, armed=false, capT, graceT;
+    function count(){
+      raf=0; var t=over?1:total?got/total:0; shown+=(t-shown)*.18; if(t-shown<.004) shown=t;
+      num.textContent=Math.round(shown*100)+'\u00a0%';
+      if(shown<t) raf=requestAnimationFrame(count);
+    }
+    function draw(){
+      var t=over?1:got/total;
+      bar.style.transform='scaleX('+t+')'; box.setAttribute('aria-valuenow',Math.round(t*100));
+      if(!raf) raf=requestAnimationFrame(count);
+    }
+    function check(){
+      if(!armed||over) return;
+      if(got>=total) open();
+      else if(!need&&!graceT) graceT=setTimeout(open,1500);
+    }
+    function part(w,extra){
+      total+=w; if(!extra) need++; var hit=false;
+      return function(){if(hit) return; hit=true; got+=w; if(!extra) need--; draw(); check();};
+    }
+    function open(){
+      if(over) return; over=true; clearTimeout(capT); clearTimeout(graceT); removeEventListener('scroll',onScroll);
+      draw();
+      window.fpvStageReady=true; try{dispatchEvent(new Event('fpv:stage-ready'));}catch(e){}
+      sec.classList.add('gx-type'); box.classList.add('is-done');
+      setTimeout(function(){sec.classList.remove('gx-loading');box.hidden=true;},460);
+    }
+    function onScroll(){if(window.pageYOffset>24) open();}
+    function image(el,cb){
+      if(!el) return cb();
+      function ok(){if(el.decode) el.decode().then(cb,cb); else cb();}
+      if(el.complete) ok(); else {el.addEventListener('load',ok);el.addEventListener('error',cb);}
+    }
+    function font(spec,cb){if(document.fonts&&document.fonts.load) document.fonts.load(spec).then(cb,cb); else cb();}
+    // Schriften: Sobald die Überschriftenschrift da ist (höchstens 2,5 s), erscheinen die Zeilen über der Brille, schon während der Rest lädt.
+    var type=function(){sec.classList.add('gx-type');}, f1=part(9), f2=part(13);
+    font('800 1em Archivo',function(){f1();type();});
+    font('1em Newsreader',f2);
+    setTimeout(type,2500);
+    image(document.getElementById('gxGoggles'),part(9));
+    [].forEach.call(sec.querySelectorAll('.gx-film img'),function(im){   // die große Fassung des Filmbilds erst zeigen, wenn sie ganz da ist (sie baut sich sonst unscharf auf)
+      if(im.complete) return; im.style.visibility='hidden';
+      var show=function(){im.style.visibility='';}; im.addEventListener('load',show); im.addEventListener('error',show);
+    });
+    // Vom Filmbild genügt fürs erste Bild die kleine Fassung (final-s.jpg, liegt per CSS in beiden Sichtfenstern); die große lädt dahinter weiter.
+    var small=new Image(); small.src={{ '/assets/fpv/final-s.jpg' | relative_url | jsonify }}; image(small,part(2));
+    // Aufbau der Bühne (fpv-intro.js setzt gx-ready) und erstes Bild der 3D-Drohne (fpv-drone3d.js meldet "gx:drone")
+    var placed=part(2), drone=part(18,true), G=window.gxDrone;
+    if(sec.classList.contains('gx-ready')) placed();
+    else if(window.MutationObserver) new MutationObserver(function(m,o){if(sec.classList.contains('gx-ready')){o.disconnect();placed();}}).observe(sec,{attributes:true,attributeFilter:['class']});
+    else placed();
+    if(G&&G.drawn) drone(); else addEventListener('gx:drone',drone);
+    armed=true; check();
+    capT=setTimeout(open,8000);
+    addEventListener('scroll',onScroll,{passive:true});
+  })();
+  </script>
 </section>
 
 <section class="c-hero">
   <div class="wrap">
     <div class="c-credit">
-      {% if f.about.photo %}<img src="{{ f.about.photo | relative_url }}" alt="Julius Häusler" width="56" height="56">{% endif %}
+      {% if f.about.photo %}<img src="{{ f.about.photo | relative_url }}" alt="Julius Häusler" width="56" height="56" loading="lazy">{% endif %}
       <p>{% if f.film_note %}<span class="c-credit-film">{{ f.film_note }}</span> {% endif %}{{ f.film_credit }}</p>
     </div>
     <p class="lede">{{ f.lede }}</p>

@@ -15,10 +15,23 @@
 <link rel="icon" href="{{ '/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}" sizes="180x180">
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
+{% unless include.game %}{% comment %}/me/ landing loading: the two cards are plain HTML and show at once. These fetch the
+fonts of the yellow card early so its text does not jump, get the classic CV ready for the click, and mark the
+page as loading so the window onto the city shows a loading line until the city has drawn (rules in lobby.css).{% endcomment %}
+<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/newsreader-latin-opsz-normal.woff2' | relative_url }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/jetbrains-mono-latin-400-normal.woff2' | relative_url }}" crossorigin>
+<link rel="prefetch" href="{{ '/me/cv/' | relative_url }}">
+<script>(function(){var d=document,h=d.documentElement;h.classList.add("me-loading");
+function done(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.body.classList.add("city-ready")})})}
+d.addEventListener("DOMContentLoaded",function(){var m=d.getElementById("maphint");if(!m)return;
+// lobby.js fills this label at the end of building the city, just before its first frame
+if(getComputedStyle(h).getPropertyValue("--load"))h.classList.add("has-load"); // lobby.js reports real progress
+if(m.textContent)return done();new MutationObserver(function(r,o){o.disconnect();done()}).observe(m,{childList:true})})})()</script>
+{% endunless %}<link rel="preload" as="fetch" href="{{ '/assets/lobby/three.min.js' | relative_url }}" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/lobby/lobby.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body data-lobby="{{ '/me/' | relative_url }}" data-game="{{ '/me/game/' | relative_url }}"{% if include.game %} class="game"{% endif %}>
+<body data-lobby="{{ '/me/' | relative_url }}" data-game="{{ '/me/game/' | relative_url }}" data-three="{{ '/assets/lobby/three.min.js' | relative_url }}"{% if include.game %} class="game"{% endif %}>
 <noscript><p style="padding:24px;font:18px/1.5 Georgia,serif;color:#fff">The lobby needs JavaScript. <a style="color:#F2C230" href="{{ '/me/cv/' | relative_url }}">Read the classic CV instead.</a></p></noscript>
 <canvas id="c" tabindex="0" aria-label="3D night city you can walk around. Each building is a part of Julius Häusler's CV."></canvas>
 
@@ -67,6 +80,7 @@
       </span>
     </a>
     <a class="tile game" id="go" href="{{ '/me/game/' | relative_url }}">
+      {% unless include.game %}<span class="ld" aria-hidden="true"><b>Loading the city</b><i></i></span>{% endunless %}
       <span class="txt">
         <span class="hl">The lobby.</span>
         <span class="sl">My CV as a small city at night.</span>
@@ -76,7 +90,18 @@
   </div>
 </div>
 
-<script src="{{ '/assets/lobby/three.min.js' | relative_url }}"></script>
+{% comment %}Loading screen of the game. Shown from the first moment on /me/game/, and on /me/ when
+"Walk in" is pressed before the city is ready. lobby.js moves the line and fades it out.{% endcomment %}
+<div id="load"{% if include.game %} class="on"{% else %} hidden{% endif %} role="status" aria-live="polite">
+  <div class="lbox">
+    <span class="hl">The lobby.</span>
+    <div class="lrow"><span id="loadStep">Loading</span><span id="loadPct">0%</span></div>
+    <div class="lline"><i></i></div>
+    <p class="lkeys"></p>
+    <p class="lout"><button class="tl" id="loadRetry">Try again</button><a class="tl" href="{{ '/me/cv/' | relative_url }}">Read the classic CV instead</a></p>
+  </div>
+</div>
+
 <script src="{{ '/assets/lobby/lobby.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

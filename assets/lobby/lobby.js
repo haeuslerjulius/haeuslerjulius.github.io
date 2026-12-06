@@ -64,7 +64,67 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const $ = id => document.getElementById(id);
 /* ------------------------------------------------------------------ game */
 (function(){
-const canvas = $("c");
+const canvas = $("c"), body = document.body, root = document.documentElement;
+
+/* ================================================================ loading
+   What the visitor sees while the city loads: the #load screen (lobby.html, styles at the
+   end of lobby.css) with a line that shows real progress: first the download of the 3D
+   library, then each part of the city as build() finishes it. build() hands the page back
+   to the browser between parts, so nothing freezes while it works.
+   For the page around it: --load (0 to 1) on <html>, and on <body> the class "city-ready"
+   once the first picture of the city is on screen, or "city-failed" if it cannot load. */
+const loadEl = $("load"), loadStep = $("loadStep"), loadPct = $("loadPct");
+const THREE_BYTES = 603445;   // size of three.min.js; only used to scale the line
+const DL = 0.3;               // share of the line that belongs to the download
+// How far the line is when each part starts. Spaced by how long each part takes to build.
+const MARKS = {"Night sky":.30,"Skyline":.33,"Streets and plaza":.38,"About me":.42,"FPV business":.48,"Fleet & kit":.53,
+  "How I think":.57,"Work & events":.61,"Builds":.65,"School":.70,"Street lamps and trees":.74,
+  "Putting the city together":.77,"People, traffic and drones":.81,"Switching the lights on":.86};
+let ready = false, failed = false, load = 0;
+let wantStart = body.classList.contains("game");   // /me/game/ opens straight in the city
+function setLoad(p, label){ if(p>load) load=p; root.style.setProperty("--load", load.toFixed(3));
+  if(loadPct) loadPct.textContent = Math.round(load*100) + "%"; if(label && loadStep) loadStep.textContent = label; }
+// Let the browser draw and react to input before the next part is built. The timer is the
+// fallback for a tab in the background, where animation frames do not run.
+function breathe(){ return new Promise(r=>{ let d=false; const go=()=>{ if(!d){ d=true; r(); } }; requestAnimationFrame(()=>setTimeout(go,0)); setTimeout(go,80); }); }
+function step(label){ setLoad(MARKS[label]||load, label); return breathe(); }
+function showLoad(){ if(loadEl){ loadEl.hidden=false; loadEl.offsetWidth; loadEl.classList.add("on"); } }
+function hideLoad(){ if(!loadEl || failed) return; loadEl.classList.remove("on"); setTimeout(()=>{ if(!loadEl.classList.contains("on")) loadEl.hidden=true; },700); }
+function fail(){ if(ready) return; failed=true; body.classList.add("city-failed"); if(loadEl) loadEl.classList.add("failed");
+  if(loadStep) loadStep.textContent="The 3D city could not be loaded."; if(wantStart) showLoad(); }
+$("loadRetry").onclick=()=>location.reload();
+{ const k=loadEl&&loadEl.querySelector(".lkeys"); if(k) k.textContent = matchMedia("(pointer:coarse)").matches ? "Left thumb walks · drag to look" : "WASD / arrows walk · Enter goes in · M map"; }
+
+// The game has its own address (/me/game/), the two cards have theirs (/me/). Both are this
+// same page, so walking in or going back only swaps the address, without a reload.
+const LOBBY_URL=body.dataset.lobby, GAME_URL=body.dataset.game, TITLE=document.title.replace(/^The lobby · /,"");
+function setUrl(u,t){ document.title=t; if(u && location.pathname!==u){ try{ history.pushState(null,"",u); }catch(e){} } }
+// "Walk in" pressed while the city is still loading: show the loading screen and go in when it is done.
+$("go").onclick=e=>{ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); wantStart=true; showLoad(); setUrl(GAME_URL,"The lobby · "+TITLE); };
+addEventListener("popstate",()=>{ if(ready) return; wantStart=location.pathname===GAME_URL; document.title=(wantStart?"The lobby · ":"")+TITLE;
+  if(wantStart) showLoad(); else { body.classList.remove("game"); hideLoad(); } });
+
+// Fonts for the signs painted inside the city. Asked for now, so they arrive while the 3D library downloads.
+const fontReady = (document.fonts && document.fonts.load)
+  ? Promise.race([Promise.all([document.fonts.load('900 40px Archivo'),document.fonts.load('600 20px "JetBrains Mono"')]), new Promise(r=>setTimeout(r,1800))]).catch(()=>{})
+  : Promise.resolve();
+
+// The 3D library (600 KB) is fetched here instead of with a script tag: the cards never wait
+// for it, and the download can be shown on the line as it arrives.
+function addScript(src){ return new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+function loadThree(){ if(window.THREE) return Promise.resolve(); const url=body.dataset.three;
+  if(!window.fetch || !window.Blob || !window.URL) return addScript(url);
+  return fetch(url).then(r=>{ if(!r.ok) throw 0; if(!r.body || !r.body.getReader) return r.blob();
+    const rd=r.body.getReader(), parts=[]; let got=0;
+    return (function pump(){ return rd.read().then(x=>{ if(x.done) return new Blob(parts,{type:"text/javascript"});
+      parts.push(x.value); got+=x.value.length; setLoad(DL*Math.min(1,got/THREE_BYTES)); return pump(); }); })(); })
+  .then(b=>{ const u=URL.createObjectURL(b); return addScript(u).then(()=>URL.revokeObjectURL(u)); })
+  .catch(()=>window.THREE ? null : addScript(url)); }
+
+setLoad(0, "Loading the 3D engine");
+loadThree().then(()=>{ setLoad(DL); return breathe(); }).then(main).catch(fail);
+
+function main(){
 let renderer;
 try{
   if(!window.THREE) throw 0;
@@ -73,18 +133,16 @@ try{
   location.replace($("skip").href); return;
 }
 const TOUCH = matchMedia("(pointer:coarse)").matches;
-if(TOUCH) document.body.classList.add("touch");
+if(TOUCH) body.classList.add("touch");
 renderer.setPixelRatio(Math.min(devicePixelRatio||1, TOUCH?1.75:2));
 const scene = new THREE.Scene();
 const FOG = 0x2d1857;
 scene.fog = new THREE.FogExp2(FOG, 0.0098);
 const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 700);
-const fontReady = (document.fonts && document.fonts.load)
-  ? Promise.race([Promise.all([document.fonts.load('900 40px Archivo'),document.fonts.load('600 20px "JetBrains Mono"')]), new Promise(r=>setTimeout(r,1800))]).catch(()=>{})
-  : Promise.resolve();
-fontReady.then(build);
 
-function build(){
+fontReady.then(build).catch(fail);
+
+async function build(){
 const DISPLAY = 'Archivo, "Arial Black", Impact, sans-serif';
 const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
 const rad = d => d*Math.PI/180;
@@ -223,6 +281,7 @@ function figure(o){ const g=new THREE.Group();
   return {g,legL,legR,armL,armR}; }
 function walkAnim(f,sw){ f.legL.rotation.x=sw; f.legR.rotation.x=-sw; f.armL.rotation.x=-sw*.9; f.armR.rotation.x=sw*.9; }
 
+await step('Night sky');
 /* ================================================================ sky */
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(450,24,16), new THREE.MeshBasicMaterial({side:THREE.BackSide,fog:false,
   map:tex(8,512,(g,w,h)=>{ const gr=g.createLinearGradient(0,0,0,h); gr.addColorStop(0,"#02051a"); gr.addColorStop(.26,"#081033"); gr.addColorStop(.40,"#1d1658"); gr.addColorStop(.47,"#5a2a8c"); gr.addColorStop(.497,"#a8459a"); gr.addColorStop(.5,"#2d1857"); gr.addColorStop(1,"#2d1857"); g.fillStyle=gr; g.fillRect(0,0,w,h); })})));
@@ -239,6 +298,7 @@ const shoot = new THREE.Mesh(new THREE.PlaneGeometry(26,.5), new THREE.MeshBasic
 shoot.visible=false; scene.add(shoot); let shootT=4, shootV=new THREE.Vector3();
 const jet=halo(scene,0,230,0,7,0xffffff,.9), jetR=halo(scene,0,230,0,9,0xff3b4d,.9); jet.material.fog=jetR.material.fog=false;
 
+await step('Skyline');
 /* ================================================================ skyline: mid-rise ring + far towers */
 const towerTex=[0,1,2,3,4,5].map(i=>{ const big=i>3; const t=tex(64,128,(g,w,h)=>{ g.fillStyle=["#15103a","#1a1242","#120e33","#1c1547","#1b1440","#221a4e"][i]; g.fillRect(0,0,w,h);
   const cols=["#ffd27a","#ffb45e","#7ad9ff","#ff8fd0","#fff1c4"]; const sx=big?10:6, sy=big?12:7; for(let y=6;y<h-4;y+=sy) for(let x=4;x<w-4;x+=sx){ if(Math.random()<.24+(i%4)*.05){ g.fillStyle=cols[(Math.random()*cols.length)|0]; g.globalAlpha=.5+Math.random()*.5; g.fillRect(x,y,big?6:3,big?7:4); } } g.globalAlpha=1;
@@ -257,6 +317,7 @@ for(let i=0;i<30;i++){ const a=i/30*Math.PI*2+rnd()*.08, r=67+rnd()*6, w=9+rnd()
   if(i%3===1){ box(g,.5,h*.7,.5,w/2+.25,h*.5,d/2-.6,[0xff5cb8,0x45e3ff,0x3dffc0][i%3],true); } }
 const beams=[]; for(const [a,r,c] of [[-.7,96,0x9fb8ff],[2.4,104,0xff9ae0]]){ const p=dyn(new THREE.Group()); p.position.set(Math.sin(a)*r,40,-Math.cos(a)*r); scene.add(p); const m=new THREE.Mesh(new THREE.CylinderGeometry(9,.4,150,14,1,true), new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.055,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false})); m.position.y=75; p.add(m); beams.push(p); }
 
+await step('Streets and plaza');
 /* ================================================================ ground, plaza, ring road, fence */
 { const t=tex(256,256,(g,w)=>{ g.fillStyle="#141130"; g.fillRect(0,0,w,w); for(let i=0;i<1400;i++){ g.fillStyle=`rgba(${120+Math.random()*80|0},${110+Math.random()*60|0},${200+Math.random()*55|0},${Math.random()*.08})`; g.fillRect(Math.random()*w,Math.random()*w,2,2);} g.strokeStyle="rgba(140,120,255,.11)"; g.lineWidth=2; g.strokeRect(0,0,w,w); g.strokeRect(0,0,w/2,w/2); g.strokeRect(w/2,w/2,w/2,w/2);
     g.strokeStyle="rgba(0,0,0,.25)"; g.beginPath(); g.moveTo(30,0); g.lineTo(60,90); g.lineTo(40,160); g.moveTo(200,256); g.lineTo(180,190); g.lineTo(215,140); g.stroke(); }); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(60,60);
@@ -342,6 +403,7 @@ function solar(g,x,y,z,n){ for(let i=0;i<n;i++){ const p=box(g,1.2,.06,1.8,x+i*1
 
 const B={}, spin=[], flick=[];
 
+await step('About me');
 /* ---------- 1 About: home */
 { const g=storefront({w:16,h:7,d:10,body:0x7a3442,wall:"brick",trim:0x2a1730,color:"#45e3ff",sign:"ABOUT ME",signY:5.0,int:"about",winBase:"#1f6f8a",winHot:"#8ff1ff",doorX:5,no:1,mat:0x1f6f8a});
   const f=g.userData.f, top=7.45; box(g,.25,2.2,.25,-6,top+1.1,-1,0x2a1730); box(g,.25,2.2,.25,6,top+1.1,-1,0x2a1730);
@@ -373,6 +435,7 @@ const B={}, spin=[], flick=[];
   bin(g,8.9,f+3.4); hydrant(g,-6.6,f+4.9);
   place(g,0); B.about=g; }
 
+await step('FPV business');
 /* ---------- 2 FPV hangar */
 { const g=storefront({w:15,h:5,d:11,body:0x343b5e,wall:"panel",trim:0x171a30,color:"#F2C230",sign:"HÄUSLAIR FPV",signY:6.75,signH:1.6,signZ:.75,int:"fpv",winBase:"#7a4a10",winHot:"#ffd98a",doorX:5.2,no:2,mat:0x5a4a10});
   const f=g.userData.f; const roof=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,11,24), wallMat(0x444c78,"panel")); roof.rotation.x=Math.PI/2; roof.scale.z=.42; roof.position.y=5; g.add(roof);
@@ -397,6 +460,7 @@ const B={}, spin=[], flick=[];
   tripodCam(g,-6.4,f+4.2,2.4); bin(g,8.9,f+2.6);
   place(g,51.43); B.fpv=g; }
 
+await step('Fleet & kit');
 /* ---------- 3 Fleet & kit */
 { const g=storefront({w:12,h:6.2,d:9,body:0x245862,wall:"plaster",trim:0x10262e,color:"#3dffc0",sign:"FLEET & KIT",int:"fleet",winBase:"#0f6a5a",winHot:"#a8ffe6",no:3,mat:0x0f6a5a});
   const f=g.userData.f; tank(g,-3,6.9,-1); ac(g,3,6.9,-2); dish(g,.6,6.9,1.2,-.5);
@@ -412,6 +476,7 @@ const B={}, spin=[], flick=[];
   aboard(g,5.9,f+4.9,-.3,["IN THE BAG","GOGGLES N3","O4 AIR UNIT","ACE PRO 2"],"#3dffc0"); bin(g,-5.5,f+1.2); bollard(g,-6.5,f+6,0x3dffc0); bollard(g,4.4,f+6,0x3dffc0);
   place(g,102.86); B.fleet=g; }
 
+await step('How I think');
 /* ---------- 4 Lookout (How I think) */
 { const g=new THREE.Group(); const c=0xb48cff;
   cyl(g,4.6,4.8,.16,0,.08,0,wallMat(0x3a3068,"plaster"),8);
@@ -438,6 +503,7 @@ const B={}, spin=[], flick=[];
   const L=new THREE.PointLight(c,1.2,22,1.5); L.position.set(0,3.6,0); g.add(L); pool(g,0,0,17,c,.4);
   g.userData.door=[0,0]; place(g,154.29,31); B.think=g; }
 
+await step('Work & events');
 /* ---------- 5 Work café */
 { const g=storefront({w:13,h:6,d:9,body:0x6a4428,wall:"wood",trim:0x24160f,color:"#ff9a3d",sign:"WORK",signH:1.7,int:"work",winBase:"#a85a12",winHot:"#ffe2a0",no:5,mat:0x7a3a12});
   const f=g.userData.f; ac(g,-4,6.7,-1); solar(g,1,6.7,-1.5,2);
@@ -452,6 +518,7 @@ const B={}, spin=[], flick=[];
   planter(g,-6.4,f+2.6,1.6,Math.PI/2); bin(g,5.8,f+3.6); bike(g,-7.2,f-1.6,Math.PI/2,0xff9a3d);
   place(g,205.71); B.work=g; }
 
+await step('Builds');
 /* ---------- 6 Workshop (builds) */
 { const g=storefront({w:14,h:7,d:10,body:0x442a76,wall:"panel",trim:0x1a1038,color:"#ff5cb8",sign:"WORKSHOP",signY:5.05,int:"builds",winBase:"#7a1d6a",winHot:"#ff9ae0",no:6,mat:0x5a1d5a});
   const f=g.userData.f; flick.push(g.userData.sign);
@@ -478,6 +545,7 @@ const B={}, spin=[], flick=[];
   aboard(g,1.2,f+4.9,-.2,["FINISHED","HALF-DONE","AND FAILED","ALL HERE"],"#ff5cb8"); bin(g,3.4,f+1.1);
   place(g,257.14); B.builds=g; }
 
+await step('School');
 /* ---------- 7 School */
 { const g=storefront({w:14,h:9.4,d:10,body:0x303e7a,wall:"brick",trim:0x141a36,color:"#7aa8ff",sign:"SCHOOL",int:"school",winBase:"#3050a0",winHot:"#cfe0ff",no:7,mat:0x23306a});
   const f=g.userData.f; wbox(g,3.6,3,3.6,0,9.85+1.5,2.4,wallMat(0x3a4a8e,"brick")); const cn=cone(g,3,1.8,0,13.75,2.4,0x141a36,4); cn.rotation.y=Math.PI/4; cyl(g,.04,.04,1.2,0,15.2,2.4,0x8a86b0,4); ball3(g,.12,0,15.85,2.4,0xF2C230,true);
@@ -516,6 +584,7 @@ STATIONS.forEach(st=>{ const g=B[st.id]; const [dx,dz]=g.userData.door; const p=
   for(let r=9;r<len-2.4;r+=2.3){ const m=flat(W,.28,1.1,ux*r,.024,uz*r,dm); m.rotation.order="YXZ"; m.rotation.y=Math.atan2(ux,uz); }
 });
 
+await step('Street lamps and trees');
 /* ================================================================ street furniture */
 function lamp(x,z){ const g=new THREE.Group(); cyl(g,.09,.13,5.2,0,2.6,0,0x1c1838,6); cyl(g,.2,.26,.5,0,.25,0,0x1c1838,6); box(g,1.3,.1,.1,.55,5.15,0,0x1c1838); const b=box(g,.9,.06,.06,.4,4.85,0,0x1c1838); b.rotation.z=.5; box(g,.55,.2,.35,1.1,5.02,0,0xffd9a0,true); box(g,.65,.08,.45,1.1,5.16,0,0x1c1838); halo(g,1.1,4.9,0,3.4,0xffc978,.85);
   // a little banner on every lamp
@@ -544,6 +613,7 @@ gapAngles.forEach((a,i)=>{ { const r=rad(a); lamp(Math.sin(r)*23.6,-Math.cos(r)*
   g.position.set(-33.5,0,-7); g.rotation.y=rad(20); W.add(g); colliders.obb.push({x:-33.5,z:-7,ry:g.rotation.y,hw:1.3,hd:2.6,h:3});
   for(const [x,z] of [[-30.8,-4.2],[-31.6,-9.8],[-35.8,-3.4]]){ cone(W,.22,.6,x,.3,z,0xff7a2e,8); box(W,.5,.05,.5,x,.03,z,0xff7a2e); } }
 
+await step('Putting the city together');
 /* ================================================================ merge the static world into a handful of meshes */
 (function bake(){ W.updateMatrixWorld(true); const groups=new Map();
   W.traverse(o=>{ if(!o.isMesh) return; for(let p=o;p&&p!==W.parent;p=p.parent) if(p.userData.dyn) return; const k=o.material.uuid; if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(o); });
@@ -557,6 +627,7 @@ gapAngles.forEach((a,i)=>{ { const r=rad(a); lamp(Math.sin(r)*23.6,-Math.cos(r)*
     const G=new THREE.BufferGeometry(); G.setAttribute("position",new THREE.BufferAttribute(pos,3)); G.setAttribute("normal",new THREE.BufferAttribute(nor,3)); G.setAttribute("uv",new THREE.BufferAttribute(uv,2)); G.setIndex(new THREE.BufferAttribute(idx,1));
     const mesh=new THREE.Mesh(G,list[0].material); mesh.frustumCulled=false; scene.add(mesh); } })();
 
+await step('People, traffic and drones');
 /* ================================================================ things that move */
 function makeDrone(scale,led,parent){ const g=new THREE.Group(); box(g,.5,.16,.7,0,0,0,0x22203a); box(g,.26,.2,.26,0,.06,.36,0x0d0a22); cyl(g,.07,.07,.06,0,.06,.5,0x7ad9ff,8,true).rotation.x=Math.PI/2; box(g,.3,.12,.4,0,.14,-.08,0x3a5ac8); cyl(g,.015,.015,.4,.12,.3,-.3,0xd8d4ff,4); const props=[];
   for(const [x,z] of [[-.5,-.45],[.5,-.45],[-.5,.45],[.5,.45]]){ const d=torus(g,.3,.05,x,0,z,0xF2C230,false,14); d.rotation.x=Math.PI/2; const a=box(g,.08,.06,Math.hypot(x,z),x/2,-.04,z/2,0x45426a); a.rotation.y=Math.atan2(x,z); cyl(g,.06,.06,.12,x,-.02,z,0x0d0a22,6);
@@ -640,20 +711,21 @@ function openMap(){ if(!started||open) return; mapOpen=true; renderPins(); drawM
 function closeMap(){ if(!mapOpen) return; mapOpen=false; $("bigmap").classList.remove("on"); canvas.focus({preventScroll:true}); }
 function travel(i){ const st=STATIONS[i]; if(!st||open) return; closeMap(); auto=st; autoT=0; }
 $("map").onclick=openMap; $("map").onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); e.stopPropagation(); openMap(); } };
-$("maphint").textContent = TOUCH ? "tap for map" : "M · map";
 $("mapkeys").textContent = TOUCH ? "" : "  ·  1–7 jump to a place  ·  M or Esc closes";
 $("pins").onclick=e=>{ const b=e.target.closest("button"); if(b) travel(+b.dataset.i); };
 $("bigmap").addEventListener("pointerdown",e=>{ if(e.target===$("bigmap")) closeMap(); });
 // The game has its own address (/me/game/), the two cards have theirs (/me/). Both are this
 // same page, so walking in or going back only swaps the address, without a reload.
-const LOBBY_URL=document.body.dataset.lobby, GAME_URL=document.body.dataset.game, TITLE=document.title.replace(/^The lobby · /,"");
-function setUrl(u,t){ document.title=t; if(u && location.pathname!==u){ try{ history.pushState(null,"",u); }catch(e){} } }
+
+
 function toStart(nav){ if(open) closeStation(); closeMap(); for(const k in keys) keys[k]=false; started=false; auto=null; hud.classList.remove("on"); $("start").classList.remove("off"); attract(); if(nav!==true) setUrl(LOBBY_URL,TITLE); else document.title=TITLE; }
 $("mStart").onclick=()=>toStart(); $("exit").onclick=()=>toStart();
-function start(nav){ if(started) return; started=true; camera.clearViewOffset(); resize(); $("start").classList.add("off"); hud.classList.add("on"); canvas.focus({preventScroll:true}); setTimeout(()=>hint.classList.add("off"),12000);
+function start(nav){ if(started) return;
+  if(!ready){ wantStart=true; showLoad(); if(nav!==true) setUrl(GAME_URL,"The lobby · "+TITLE); return; } // still loading: cityReady() comes back here
+  started=true; camera.clearViewOffset(); resize(); $("start").classList.add("off"); hud.classList.add("on"); canvas.focus({preventScroll:true}); setTimeout(()=>hint.classList.add("off"),12000);
   if(nav!==true) setUrl(GAME_URL,"The lobby · "+TITLE); else document.title="The lobby · "+TITLE; }
 $("go").onclick=e=>{ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); start(); };
-addEventListener("popstate",()=>{ const g=location.pathname===GAME_URL; if(g&&!started) start(true); else if(!g&&started) toStart(true); });
+addEventListener("popstate",()=>{ if(!ready) return; const g=location.pathname===GAME_URL; if(g&&!started) start(true); else if(!g&&started) toStart(true); });
 
 addEventListener("keydown",e=>{ const k=e.key.toLowerCase();
   if(!started){ if(k==="enter"||k===" "){ if(document.activeElement===$("skip")) return; e.preventDefault(); start(); } return; }
@@ -686,7 +758,10 @@ $("jump").addEventListener("pointerdown",e=>{ e.preventDefault(); keys[" "]=true
 function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w<h?72:58; camera.updateProjectionMatrix(); }
 function attract(){ if(started) return; const r=$("go").getBoundingClientRect(), w=innerWidth, h=innerHeight; camera.setViewOffset(w,h,w/2-(r.left+r.width/2),h/2-(r.top+r.height*.42),w,h); }
 addEventListener("resize",()=>{ resize(); attract(); }); resize(); attract(); setTimeout(attract,400);
-if(document.body.classList.contains("game")){ start(true); requestAnimationFrame(()=>document.body.classList.remove("game")); }
+function cityReady(){ ready=true; setLoad(1); body.classList.add("city-ready");
+  $("maphint").textContent = TOUCH ? "tap for map" : "M · map"; // set here, not earlier: the landing page also reads it as "the city is drawn"
+  if(wantStart){ body.classList.add("game"); start(true); requestAnimationFrame(()=>body.classList.remove("game")); }
+  requestAnimationFrame(()=>requestAnimationFrame(hideLoad)); }
 
 /* ---------- collisions */
 function collide(pr){ const d=Math.hypot(P.x,P.z); if(d>WORLD-pr){ P.x*= (WORLD-pr)/d; P.z*=(WORLD-pr)/d; }
@@ -766,6 +841,17 @@ function frame(){ requestAnimationFrame(frame); if(document.hidden) return; cons
   if(started) drawMap(mcS,248,false);
   renderer.render(scene,camera);
 }
+/* ================================================================ first picture
+   The graphics card gets the city in portions (shaders, then the painted signs a few at a time),
+   so the first picture does not arrive as one long freeze. */
+await step("Switching the lights on");
+renderer.compile(scene,camera); setLoad(.9); await breathe();
+{ const seen=new Set(); scene.traverse(o=>{ for(const m of [].concat(o.material||[])) if(m.map) seen.add(m.map); });
+  let i=0, t0=performance.now();
+  for(const tx of seen){ renderer.initTexture(tx); i++; if(performance.now()-t0>12){ setLoad(.9+.07*i/seen.size); await breathe(); t0=performance.now(); } } }
+setLoad(.97); await breathe();
 frame();
+cityReady();
 }
+} // main
 })();

@@ -4,13 +4,9 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{% if page.films %}<link rel="preload" as="image" href="{{ '/assets/fpv/share.jpg' | relative_url }}" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
-<link rel="preload" as="script" href="https://player.vimeo.com/api/player.js">
-{% endif %}<link rel="preconnect" href="https://player.vimeo.com">
-<link rel="preconnect" href="https://f.vimeocdn.com">
-<link rel="preconnect" href="https://i.vimeocdn.com">
-<link rel="preconnect" href="https://vod-adaptive-ak.vimeocdn.com">
+{% comment %}The three fonts every page shows at the top are fetched together with the styles, so the text does not change shape after it appears. Nothing from Vimeo is asked for here: films load when the visitor comes near them (site.js).{% endcomment %}<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/newsreader-latin-opsz-normal.woff2' | relative_url }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/jetbrains-mono-latin-400-normal.woff2' | relative_url }}" crossorigin>
 <title>{% if page.title and page.url != "/" %}{{ page.title | strip_html }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{% if page.summary %}{{ page.summary | strip_html | xml_escape }}{% else %}{{ site.description | xml_escape }}{% endif %}">
 <meta property="og:title" content="{{ page.title | default: site.title | strip_html | xml_escape }}">

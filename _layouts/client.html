@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{% if page.goggles %}<link rel="preload" as="image" href="{{ '/assets/fpv/goggles.webp' | relative_url }}" fetchpriority="high">
-{% endif %}{% if page.films %}<link rel="preload" as="image" href="{{ '/assets/fpv/share.jpg' | relative_url }}"{% unless page.goggles %} fetchpriority="high"{% endunless %}>
-<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
+{% if page.goggles %}{% comment %}Opening scene: everything its first picture needs starts loading at once, in parallel (the loader in fpv.html waits for these).{% endcomment %}<link rel="preload" as="image" href="{{ '/assets/fpv/goggles.webp' | relative_url }}" fetchpriority="high">
+<link rel="preload" as="image" href="{{ '/assets/fpv/final-s.jpg' | relative_url }}" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/newsreader-latin-opsz-normal.woff2' | relative_url }}" crossorigin>
+<link rel="modulepreload" href="{{ '/assets/js/three.module.min.js' | relative_url }}">
+<link rel="modulepreload" href="{{ '/assets/js/fpv-drone3d.js' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% endif %}{% if page.films %}{% unless page.goggles %}<link rel="preload" as="image" href="{{ '/assets/fpv/share.jpg' | relative_url }}" fetchpriority="high">
+{% endunless %}<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
 <link rel="preload" as="script" href="https://player.vimeo.com/api/player.js">
 {% endif %}<link rel="preconnect" href="https://player.vimeo.com">
 <link rel="preconnect" href="https://f.vimeocdn.com">

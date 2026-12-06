@@ -7,10 +7,12 @@ coords: "47.85°N 12.18°E"
 # One line under your name. Write it yourself.
 tagline: "student, entrepreneur, technical engineer and sport person"
 
-# Turnaround photos: put them in assets/me/turn/ named 01.jpg, 02.jpg, ...
-# and set the number here. 0 = show the single photo below instead.
-# Right now the folder holds 24 frames of a 3D stand-in figure.
+# Turnaround photos: put them in assets/me/turn/ named 01, 02, ... with the
+# file ending set in turn_ext, and set the number here. 0 = show the single photo below instead.
 turn_frames: 24
+# File ending of the frames. They are WebP (about a third of the JPG size, so the
+# page loads faster). If you drop in new JPGs instead, set this to jpg.
+turn_ext: webp
 # true = the frames are the stand-in. Set to false once they're your photos.
 turn_placeholder: false
 turn_fallback: /assets/me/portrait.jpg
