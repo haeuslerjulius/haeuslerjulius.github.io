@@ -28,6 +28,8 @@
   function clamp(v){return v<0?0:v>1?1:v}
   // Zum Prüfen: ?gxp=0.99 in der Adresse stellt den Einstieg fest auf diese Stelle (0 = Anfang, 1 = Ende), ohne zu scrollen.
   var forced=(function(m){return m?Math.min(1,Math.max(0,parseFloat(m[1]))):-1})(/[?&]gxp=([0-9.]+)/.exec(location.search));
+  // Zum Prüfen: ?gxhold lässt den Film auf seinem Startbild stehen und blendet die Anzeige darüber aus.
+  var hold=/[?&]gxhold/.test(location.search); if(hold&&osd) osd.style.display='none';
   function smooth(t){return t*t*(3-2*t)}
   function lerp(a,b,t){return a+(b-a)*t}
   function measure(){
@@ -108,7 +110,9 @@
     head.style.transform='translate3d(0,'+(14*(1-hd))+'px,0)';
     // Der echte Film übernimmt vom Standbild, sobald das Sichtfenster so hoch ist wie der Bildschirm: ab da steht das Standbild schon in
     // Endlage und Endgröße, nur das Fenster wächst noch. Der Film bekommt denselben Fensterausschnitt und wächst mit ihm auf das ganze Bild.
-    // Er startet verdeckt schon mit dem ersten Scrollen (Vimeo braucht ein paar Sekunden zum Anlaufen). Spielt er nicht, bleibt das Standbild stehen.
+    // Er wartet bis dahin angehalten genau auf dem Bild, das das Standbild zeigt (data-start, site.js), und läuft erst los, wenn er sichtbar
+    // wird: das Bild in der Brille beginnt sich einfach zu bewegen. Ohne data-start startet er verdeckt schon mit dem ersten Scrollen.
+    // Spielt er nicht, bleibt das Standbild stehen.
     if(vid){
       var rV=Math.max(Math.min(vw,vh)/2,Hf/2.6)*1.02, vo=clamp((r-rV)/(rV*.18));
       vid.style.opacity=vo;
@@ -120,7 +124,7 @@
       }
       var end=clamp((p-.9)/.06);                        // Endbild: Verlauf unter der Bildzeile und Tonknopf
       vid.style.setProperty('--end',end); vid.classList.toggle('is-on',end>.6);
-      if(vf&&window.fpvFilmGate) window.fpvFilmGate(vf,p>.012);
+      if(vf&&window.fpvFilmGate) window.fpvFilmGate(vf,!hold&&(vf.hasAttribute('data-start')?vo>0:p>.012));
     }
   }
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(render);}snapWatch();}
