@@ -260,16 +260,24 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
           </div>
         </div>
         <div class="pq-layer pq-front" aria-hidden="true">
-          <div class="pq-img"><div class="pq-cut"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=2" alt="" width="1920" height="840" loading="lazy" decoding="async"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=2" alt="" width="1920" height="840" loading="lazy" decoding="async"></div>
+          <div class="pq-img"><div class="pq-cut"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="async"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="async"></div>
             <span class="pq-lcd" data-ready="{{ rc.display_ready }}" data-busy="{{ rc.display_busy }}" data-done="{{ rc.display_done }}"><b>{{ rc.display_ready }}</b><i></i></span>
             <span class="pq-shade"></span>
           </div>
         </div>
         <div class="pq-layer pq-back" aria-hidden="true">
-          <div class="pq-img"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=2" alt="" width="1920" height="840" loading="lazy" decoding="async"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=2" alt="" width="1920" height="840" loading="lazy" decoding="async"></div>
+          <div class="pq-img"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="async"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="async"></div>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+{% comment %}A quiet pause between the two scroll scenes (printer above, phone and drone below): one sentence, nothing moves.
+Words: _data/fpv.yml, key pause. Styles: "Pause between Paket and Ablauf" in client.css.{% endcomment %}
+<section class="c-pause" aria-label="Kurz gesagt">
+  <div class="wrap">
+    <p><b>{{ f.pause.lead }}</b> {{ f.pause.text }}</p>
   </div>
 </section>
 
