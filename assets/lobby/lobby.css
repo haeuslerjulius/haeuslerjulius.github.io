@@ -189,3 +189,28 @@ a.tile{text-decoration:none}
   .tile .sheet{margin-bottom:18px;box-shadow:7px 7px 0 #161A19;transform:rotate(-1deg)} .sheet .mk{display:none} .sheet .mh{margin-top:0} .tile .sheet .ml{grid-template-columns:80px 1fr;padding:6px 0}
   .tile .bt{margin-top:18px;padding:12px 16px}
 }
+
+/* ---------- game loading screen (#load): night background, one thin yellow line with real
+   progress, label left and percentage right above it. Same look as the loaders of the other pages. */
+#load{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;background:var(--night);
+  padding:calc(clamp(20px,4vw,60px) + var(--sat)) calc(clamp(18px,4vw,60px) + var(--sar)) calc(clamp(26px,7vh,64px) + var(--sab)) calc(clamp(18px,4vw,60px) + var(--sal));
+  opacity:0;pointer-events:none;transition:opacity .4s}
+#load.on{opacity:1;pointer-events:auto;transition-duration:.2s}
+#load[hidden]{display:none}
+.lbox{width:min(280px,60vw);opacity:0;animation:lin .2s .25s forwards} /* waits 250 ms, so a visit from cache never flashes it */
+@keyframes lin{to{opacity:1}}
+#load .hl{display:inline-block;background:#fff;color:#000;font-stretch:70%;font-weight:800;font-size:clamp(24px,2.5vw,34px);line-height:1;letter-spacing:.11em;text-transform:uppercase;padding:7px 8px 6px 10px;white-space:nowrap}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:26px 0 8px;
+  font-stretch:75%;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+#loadStep{min-width:0;white-space:nowrap}
+#loadPct{flex:none;font-variant-numeric:tabular-nums}
+.lline{height:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.lline i{display:block;height:100%;background:var(--signal);transform-origin:0 50%;transform:scaleX(var(--load,0));transition:transform .12s linear}
+.lkeys{margin:16px 0 0;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--muted);white-space:nowrap}
+.lout{margin:10px 0 0;font-family:var(--mono);font-size:11px;white-space:nowrap}
+.lout .tl{color:var(--muted)} .lout .tl:hover,.lout .tl:focus-visible{color:#fff}
+#loadRetry{display:none;margin-right:16px}
+#load.failed #loadRetry{display:inline;color:#fff}
+#load.failed .lline i{background:var(--pink)}
+#load.failed #loadPct,#load.failed .lkeys{display:none}
+@media (prefers-reduced-motion:reduce){ #load,.lline i{transition:none} .lbox{animation-delay:0s;animation-duration:.01s} }
