@@ -273,10 +273,16 @@
 .client { --band: #1D1D1F; }
 .pq { --stage: #1D1D1F; background: var(--stage); color: #EDEFEC; border-bottom: 0; }
 .pq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(24px, 4vw, 56px); align-items: start; }
-.pq-text { position: sticky; z-index: 4; top: max(84px, calc(50vh - 150px)); display: grid; gap: 16px; justify-items: start; padding-bottom: 48px; }
+.pq-text { position: sticky; z-index: 4; top: max(84px, calc(50vh - 270px)); display: grid; gap: 16px; justify-items: start; padding-bottom: 48px; }
 .pq-text .label { color: #9aa3a0; }
 .pq-text h2 { font-size: var(--step-3); color: #fff; }
 .pq-text .sub { color: #c3c9c6; max-width: 28rem; }
+/* Why the intro flights are free and what is asked in return (words: _data/fpv.yml, intro_why) */
+.pq-why { display: grid; gap: 8px; max-width: 28rem; border-top: 1px solid rgba(255,255,255,.16); padding-top: 16px; color: #c3c9c6; font-size: .9375rem; line-height: 1.45; }
+.pq-why h3 { font-size: var(--step-0); color: #fff; }
+.pq-why ol { list-style: none; counter-reset: ask; display: grid; gap: 6px; padding: 0; margin: 0; }
+.pq-why li { counter-increment: ask; display: grid; grid-template-columns: 1.4em minmax(0, 1fr); }
+.pq-why li::before { content: counter(ask); font-family: var(--font-mono); font-size: .8125em; line-height: 1.8; color: #9aa3a0; }
 .pq-text .btn-solid:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .pq-sheet { position: relative; z-index: 2; width: min(100%, 520px); margin-inline: auto; box-sizing: border-box; }
 .pq-layer { display: none; }

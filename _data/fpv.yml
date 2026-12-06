@@ -48,6 +48,15 @@ intro_price: "0&nbsp;€"             # the first three customers pay nothing; s
 intro_left: 3
 intro_total: 3                     # how many free flights there were at the start; the receipt shows one box each and fills the taken ones
 intro_note: "Kostenlos für die ersten drei Kunden"
+# Why the first flights are free and what you ask for in return. Shown beside the receipt (Paket),
+# only while intro_left > 0. asks: one short line each.
+intro_why:
+  title: "Warum kostenlos?"
+  text: "Ich stehe am Anfang und brauche Referenzen. Sie bekommen das volle Paket, ohne Abstriche. Dafür bitte ich Sie um drei Dinge:"
+  asks:
+    - "Ich darf den Film als Referenz zeigen, hier und auf Instagram."
+    - "Sie sagen mir ehrlich, was gut war und was nicht."
+    - "Sind Sie zufrieden, empfehlen Sie mich weiter."
 price_note: "Endpreis: Als Kleinunternehmer berechne ich keine Umsatzsteuer. Größere Objekte und Gewerbe auf Anfrage."
 
 # What the package contains: short phrases, one line each on the receipt that the printer prints (fpv.html, #paket).

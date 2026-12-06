@@ -244,6 +244,11 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
       <p class="label">Paket</p>
       <h2>Drohnenflug durchs Haus</h2>
       <p class="sub">{{ f.package_lead }}{% if f.intro_left > 0 %} {{ f.intro_note }}, danach {{ f.price }}.{% endif %}</p>
+      {% assign why = f.intro_why %}{% if f.intro_left > 0 and why %}<div class="pq-why">
+        <h3>{{ why.title }}</h3>
+        <p>{{ why.text }}</p>
+        <ol>{% for a in why.asks %}<li>{{ a }}</li>{% endfor %}</ol>
+      </div>{% endif %}
       <div class="c-actions"><a class="btn btn-solid" href="{{ wa }}" target="_blank" rel="noopener">Per WhatsApp anfragen</a><a class="btn c-btn-light" href="{{ mail }}">Per E-Mail</a></div>
     </div>
     <div class="pq-col">
