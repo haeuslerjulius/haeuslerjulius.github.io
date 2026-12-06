@@ -323,12 +323,19 @@
 .gx-video { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 /* The film lies exactly on the still of the right lens window (same place, size and outline, set by fpv-intro.js). It shows while it
    waits on its start frame (is-parked) and, once the window is as tall as the screen (is-shown), while it plays (is-open). */
-.gx-video iframe { position: absolute; border: 0; opacity: 0; transition: opacity .6s ease, filter .4s; pointer-events: none; will-change: transform, clip-path, opacity; }
+.gx-video :is(iframe, video) { position: absolute; border: 0; opacity: 0; transition: opacity .6s ease, filter .4s; pointer-events: none; will-change: transform, clip-path, opacity; }
 .gx-video iframe.is-parked, .gx-video.is-shown iframe.is-open.is-playing { opacity: 1; }
-.gx-video iframe.is-lens { filter: brightness(1.22) saturate(1.12); }
+/* The film as a file on this site (video): it shows as soon as its start frame is loaded, waiting or playing. */
+.gx-video video { object-fit: cover; background: #000; transition: opacity .25s ease, filter .4s; }
+.gx-video video.is-ready { opacity: 1; }
+.gx-video :is(iframe, video).is-lens { filter: brightness(1.22) saturate(1.12); }
+/* Only if the browser refuses to start the film by itself (e.g. iPhone in Low Power Mode): one tap starts it. */
+.gx-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; font-family: var(--font-display); font-size: var(--step-0, 1rem); font-weight: 700; background: var(--signal); color: var(--on-signal); border: 0; border-radius: 6px; padding: 14px 22px; cursor: pointer; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+.gx-video:not(.is-shown) .gx-play, .gx-play[hidden] { display: none; }
+.gx-video.is-shown .gx-play { pointer-events: auto; }
 .gx-video::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 18vh, 150px); background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.55)); opacity: var(--end, 0); }   /* keeps the caption readable; only on the end frame */
 .gx-video .sound-on { display: none; top: auto; left: auto; right: var(--gutter-r); bottom: clamp(14px, 3vh, 26px); }
-.gx-video.is-on iframe.is-playing ~ .sound-on { display: block; pointer-events: auto; }
+.gx-video.is-on :is(iframe, video).is-playing ~ .sound-on { display: block; pointer-events: auto; }
 .gx-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 190px clamp(20px, calc(3vh + 6px), 32px) var(--gutter-l); font-family: var(--font-display); font-size: var(--step--1); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.5); opacity: 0; pointer-events: none; will-change: opacity; }
 .gx-cap b { font-weight: 600; }
 @media (max-width: 520px) {
@@ -342,5 +349,5 @@
 .gx:not(.gx-on) :is(.gx-goggles, .gx-glass, .gx-glow, .gx-drone3d, .gx-hint, .gx-osd, .gx-text, .gx-video, #gxFilmL) { display: none; }
 .gx:not(.gx-on) .gx-head { position: static; opacity: 1; background: none; padding-bottom: 20px; }
 .gx:not(.gx-on) .gx-film { position: relative; width: min(100% - 32px, 1120px); aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 6px; }
-.gx:not(.gx-on) .gx-still-film { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.gx:not(.gx-on) .gx-still-film { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .gx:not(.gx-on) .gx-cap { position: static; opacity: 1; width: min(100% - 32px, 1120px); margin: 12px auto 0; padding: 0; text-shadow: none; }

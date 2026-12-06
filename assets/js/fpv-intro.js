@@ -1,7 +1,9 @@
 // Einstieg der FPV-Seite: Man scrollt durch die Videobrille in den Film.
 // Die Bühne (.gx-stage) klebt unter der Kopfleiste, während man durch den hohen Abschnitt (.gx) scrollt. Ein einziges Brillenbild
 // wird dabei auf das rechte Sichtfenster zu vergrößert, der Film wächst aus dem Sichtfenster auf die ganze Bühne.
-// Die 3D-Drohne zeichnet fpv-drone3d.js; beide teilen sich window.gxDrone. Den Film am Ende steuert site.js (fpvFilmGate).
+// Die 3D-Drohne zeichnet fpv-drone3d.js; beide teilen sich window.gxDrone.
+// Der Film am Ende ist eine Videodatei auf dieser Seite (<video id="gxVid">, goggles.film_file in _data/fpv.yml) und wird hier gesteuert.
+// Ist keine Datei eingetragen, steht dort der Vimeo-Player, den site.js steuert (fpvFilmGate).
 (function(){
   var sec=document.getElementById('gx'), stage=document.getElementById('gxStage');
   // Die Klasse gx-on setzt fpv.html gleich beim Aufbau, außer jemand wünscht weniger Bewegung. Ohne sie bleibt der ruhige Aufbau stehen.
@@ -10,7 +12,7 @@
       glass=document.getElementById('gxGlass'), glassL=document.getElementById('gxGlassL'), glow=document.getElementById('gxGlow'), glowL=document.getElementById('gxGlowL'),
       G=(window.gxDrone=window.gxDrone||{}), dcv=document.getElementById('gxDrone3d'), text=document.getElementById('gxText'), head=document.getElementById('gxHead'), hint=document.getElementById('gxHint'),
       osd=document.getElementById('gxOsd'), cap=document.getElementById('gxCap'), tc=document.getElementById('gxTc'),
-      vid=document.getElementById('gxVideo'), vf=vid&&vid.querySelector('iframe'), bar=document.querySelector('.bar');
+      vid=document.getElementById('gxVideo'), vf=vid&&vid.querySelector('video,iframe'), nat=!!vf&&vf.tagName==='VIDEO', bar=document.querySelector('.bar');
   // Messpunkte im Brillenbild (Pixel im 2120er Bild)
   var IMG_W=2120, GX0=462, GX1=1658, GY0=264, GY1=902;          // Umriss der Brille mit Antennen
   var LR={x:1230.2,y:686.8}, LL={x:891.0,y:686.8}, LENS_R=74;      // Mitte des rechten / linken Sichtfensters, halbe Höhe
@@ -113,13 +115,85 @@
     // Der echte Film: Er wartet angehalten auf dem Bild, das auch das Standbild zeigt (data-start, site.js), und ist so schon im rechten
     // Sichtfenster der Brille zu sehen. Sobald das Fenster so hoch ist wie der Bildschirm (das linke ist dann ausgeblendet), läuft er los:
     // das Bild in der Brille beginnt sich einfach zu bewegen, ohne Wechsel auf ein anderes Bild.
-    // Ohne data-start startet er verdeckt mit dem ersten Scrollen und blendet ab derselben Stelle über das Standbild. Spielt er nicht, bleibt das Standbild.
+    // Vimeo ohne data-start startet verdeckt mit dem ersten Scrollen und blendet ab derselben Stelle über das Standbild. Spielt er nicht, bleibt das Standbild.
     if(vid){
       var live=r>Math.max(Math.min(vw,vh)/2,Hf/2.6)*1.02;
       vid.classList.toggle('is-shown',live);
       var end=clamp((p-.9)/.06);                        // Endbild: Verlauf unter der Bildzeile und Tonknopf
       vid.style.setProperty('--end',end); vid.classList.toggle('is-on',end>.6);
-      if(vf&&window.fpvFilmGate) window.fpvFilmGate(vf,!hold&&(vf.hasAttribute('data-start')?live:p>.012));
+      if(nat) filmGate(!hold&&live);
+      else if(vf&&window.fpvFilmGate) window.fpvFilmGate(vf,!hold&&(vf.hasAttribute('data-start')?live:p>.012));
+    }
+  }
+
+  // ---- Der Film als Videodatei -------------------------------------------------------------------------------------------
+  // Er wartet angehalten auf seinem Startbild (data-start, Sekunden) und ist so schon im rechten Sichtfenster zu sehen.
+  // Öffnet render() das Tor (filmGate), läuft er von genau diesem Bild los. Zurück bei der Brille wartet er wieder dort.
+  // Es gibt nur einen Soll-Zustand (läuft / wartet); filmSync() gleicht das Video bei jedem Ereignis daran an. So kann keine
+  // Reihenfolge von Laden, Scrollen und Tab-Wechsel den Film hängen lassen.
+  // Verweigert der Browser den Start ohne Antippen (z. B. iPhone im Stromsparmodus), erscheint ein Knopf "Film abspielen".
+  var T=nat?parseFloat(vf.getAttribute('data-start'))||0:0, gateOpen=false, onStage=true, trying=false, needTap=false,
+      playBtn=vid&&vid.querySelector('.gx-play'), sndBtn=vid&&vid.querySelector('.sound-on');
+  function filmLoad(){
+    if(!nat||vf._src) return;
+    var small=vf.getAttribute('data-src-small');
+    vf._src=(small&&window.matchMedia&&matchMedia('(max-width: 820px)').matches)?small:vf.getAttribute('data-src');
+    vf.preload='auto';
+    vf.src=vf._src+(T>0?'#t='+T:'');   // #t= lässt auch iPhones gleich das Startbild zeigen
+    vf.load();
+  }
+  function filmSync(){
+    if(!nat||!vf._src) return;
+    if(vf.readyState>=2) vf.classList.add('is-ready');
+    if(gateOpen&&onStage&&!document.hidden){
+      if(vf.paused&&!trying&&!needTap) filmPlay();
+    }else{
+      if(!vf.paused) vf.pause();
+      if(!gateOpen&&vf.readyState>=1&&!vf.seeking&&Math.abs(vf.currentTime-T)>.04) vf.currentTime=T;
+    }
+  }
+  function filmPlay(){
+    trying=true;
+    var pr; try{pr=vf.play();}catch(e){pr=null;}
+    if(!pr||!pr.then){trying=false;return;}
+    pr.then(function(){trying=false;filmSync();},function(e){
+      trying=false;
+      if(e&&e.name==='NotAllowedError'){needTap=true;vid.classList.add('needs-tap');if(playBtn) playBtn.hidden=false;}
+      else if(e&&e.name==='AbortError') filmSync();   // von einem Anhalten unterbrochen: Soll-Zustand neu prüfen
+    });
+  }
+  function filmGate(open){
+    if(!vf._src&&open) filmLoad();
+    if(open===gateOpen) return;
+    gateOpen=open; vf.classList.toggle('is-open',open); filmSync();
+  }
+  function filmTap(){
+    if(!needTap) return;
+    needTap=false; vid.classList.remove('needs-tap'); if(playBtn) playBtn.hidden=true;
+    filmSync();
+  }
+  if(nat){
+    ['loadedmetadata','loadeddata','canplay','seeked','pause'].forEach(function(n){vf.addEventListener(n,filmSync);});
+    vf.addEventListener('pause',function(){vf.classList.remove('is-playing');});
+    vf.addEventListener('playing',function(){vf.classList.add('is-ready','is-playing');});
+    vf.addEventListener('error',function(){vf.classList.remove('is-ready','is-playing');});   // Datei fehlt: das Standbild darunter bleibt
+    document.addEventListener('visibilitychange',filmSync);
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){onStage=es[es.length-1].isIntersecting;filmSync();}).observe(stage);
+    if(playBtn) playBtn.addEventListener('click',filmTap);
+    addEventListener('pointerup',filmTap); addEventListener('keydown',filmTap);   // jede echte Eingabe erlaubt dem Browser den Start
+    if(sndBtn) sndBtn.addEventListener('click',function(){
+      // Nur ein Film mit Ton: die Vimeo-Filme weiter unten anhalten
+      document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function(o){if(o._vp) o._vp.pause().catch(function(){});});
+      vf.muted=false; vf.volume=1; needTap=false; vid.classList.remove('needs-tap'); if(playBtn) playBtn.hidden=true;
+      sndBtn.remove(); filmSync();
+    });
+    // Laden, sobald die Bühne steht (Signal des Ladebildschirms), spätestens beim ersten Scrollen oder wenn die Seite fertig geladen ist.
+    if(window.fpvStageReady||document.readyState==='complete') filmLoad();
+    else{
+      addEventListener('fpv:stage-ready',filmLoad);
+      addEventListener('load',filmLoad);
+      addEventListener('scroll',filmLoad,{passive:true,once:true});
+      setTimeout(filmLoad,4000);
     }
   }
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(render);}snapWatch();}

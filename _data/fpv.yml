@@ -23,6 +23,8 @@ goggles:
   caption: "Einfamilienhaus im Bau"                 # bottom left on the film
   caption_note: "66 Sekunden, ein Flug, kein Schnitt"
   film_start: 8.4                               # second of the film that the still in the goggles (assets/fpv/final.jpg) shows; the film waits there and continues from it
+  film_file: /assets/fpv/film-1080.mp4            # the film as a file on this site (1080p). Remove this line to fall back to the Vimeo player
+  film_file_small: /assets/fpv/film-720.mp4       # smaller version for phones
 
 price: "490&nbsp;€"            # regular price. &nbsp; keeps the € on the same line as the number
 intro_price: "0&nbsp;€"             # the first three customers pay nothing; set intro_left to 0 to end the offer and show the regular price
