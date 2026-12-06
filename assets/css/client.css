@@ -290,7 +290,9 @@
   .pq-layer { --sink: calc(var(--ih) * .17 - 19px); display: block; position: sticky; bottom: calc(var(--sink) * -1); height: var(--ih); margin-top: calc(var(--slot) * -1); pointer-events: none; }
   .pq-front { z-index: 3; margin-bottom: calc(var(--slot) - var(--ih)); }
   .pq-back { z-index: 1; }
-  @media (max-width: 860px) { .pq-print { --sw: min(100cqw - 12px, 460px); } }
+  /* One column: the sheet is as wide as the printer's body allows, so the whole printer stays inside the window
+     (the body is 68.85 % of the picture's width, the sheet 50.375 %: body = sheet x 1.367; 6px of air on each side). */
+  @media (max-width: 860px) { .pq-print { --body-frac: .6885; --sw: min((100cqw - 12px) * var(--paper-frac) / var(--body-frac), 460px); } }
 }
 .pq-img { position: absolute; top: 0; left: 50%; width: var(--iw); height: var(--ih); margin-left: calc(var(--iw) / -2); }
 .pq-img img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; }
@@ -357,6 +359,24 @@
   .rc-scan { gap: 14px; }
   .rc-qr { width: 132px; height: 132px; }
   .rc-scan p { font-size: .75rem; letter-spacing: .03em; }
+}
+/* Phones: the sheet is narrow there (see --sw above), so its type follows the sheet's width: the longest list line
+   (32 characters) still fits on one line. Sizes in em from here on, and the code stands above its caption. */
+@supports (container-type: inline-size) and (overflow: clip) {
+  @media (max-width: 640px) {
+    .rc { font-size: min(calc(var(--sw) * .0468), .9375rem); padding: 28px calc(var(--sw) * .042) 34px; }
+    .rc-head { padding-bottom: 16px; }
+    .rc-brand, .rc-meta, .rc-cap { font-size: .93em; }
+    .rc-title { font-size: calc(var(--sw) * .105); margin: 10px 0; }
+    .rc-total span { font-size: 1.2em; }
+    .rc-total b { font-size: calc(var(--sw) * .15); }
+    .rc-note, .rc-code { font-size: .88em; }
+    .rc-stub-top b { font-size: 1.6em; }
+    .rc-stub-line { font-size: .84em; flex-wrap: wrap; gap: 0 12px; }
+    .rc-scan { flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+    .rc-qr { width: min(calc(var(--sw) * .5), 148px); height: min(calc(var(--sw) * .5), 148px); }
+    .rc-scan p { font-size: .88em; justify-items: center; }
+  }
 }
 
 /* ---------- Ablauf as a schedule: when, step, what happens (same ruled rows as the FAQ) ---------- */
