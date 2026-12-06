@@ -68,5 +68,7 @@
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {% if page.goggles %}<script src="{{ '/assets/js/fpv-intro.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script type="module" src="{{ '/assets/js/fpv-drone3d.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+{% if page.printer %}<script src="{{ '/assets/js/qrcode.min.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/fpv-printer.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
 </body>
 </html>
