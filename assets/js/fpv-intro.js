@@ -11,7 +11,7 @@
   var gog=document.getElementById('gxGoggles'), film=document.getElementById('gxFilm'), filmL=document.getElementById('gxFilmL'),
       glass=document.getElementById('gxGlass'), glassL=document.getElementById('gxGlassL'), glow=document.getElementById('gxGlow'), glowL=document.getElementById('gxGlowL'),
       G=(window.gxDrone=window.gxDrone||{}), dcv=document.getElementById('gxDrone3d'), text=document.getElementById('gxText'), head=document.getElementById('gxHead'), hint=document.getElementById('gxHint'),
-      osd=document.getElementById('gxOsd'), cap=document.getElementById('gxCap'), tc=document.getElementById('gxTc'),
+      cap=document.getElementById('gxCap'),
       vid=document.getElementById('gxVideo'), vf=vid&&vid.querySelector('video,iframe'), nat=!!vf&&vf.tagName==='VIDEO', bar=document.querySelector('.bar');
   // Messpunkte im Brillenbild (Pixel im 2120er Bild)
   var IMG_W=2120, GX0=462, GX1=1658, GY0=264, GY1=902;          // Umriss der Brille mit Antennen
@@ -26,12 +26,12 @@
       '<path d="'+LD+'" fill="url(#gxV'+n+')"/><path d="'+LD+'" fill="url(#gxH'+n+')"/>'+
       '<g fill="none" stroke-linejoin="round" opacity=".85"><path d="'+LD+'" stroke="rgba(160,210,255,.16)" stroke-width="13"/><path d="'+LD+'" stroke="rgba(160,210,255,.34)" stroke-width="6"/><path d="'+LD+'" stroke="rgba(225,242,255,.88)" stroke-width="1.7"/></g>';
   });
-  var pR=-1,snapFrom=.85,vw,vh,stickTop=0,rCover,base,Wf,Hf,cf,start,r0,zMax,z1,portrait,ticking=false;
+  var pR=-1,snapFrom=.85,vw,vh,stickTop=0,rCover,rFill,base,Wf,Hf,cf,start,r0,zMax,z1,portrait,ticking=false;
   function clamp(v){return v<0?0:v>1?1:v}
   // Zum Prüfen: ?gxp=0.99 in der Adresse stellt den Einstieg fest auf diese Stelle (0 = Anfang, 1 = Ende), ohne zu scrollen.
   var forced=(function(m){return m?Math.min(1,Math.max(0,parseFloat(m[1]))):-1})(/[?&]gxp=([0-9.]+)/.exec(location.search));
-  // Zum Prüfen: ?gxhold lässt den Film auf seinem Startbild stehen und blendet die Anzeige darüber aus.
-  var hold=/[?&]gxhold/.test(location.search); if(hold&&osd) osd.style.display='none';
+  // Zum Prüfen: ?gxhold lässt den Film auf seinem Startbild stehen.
+  var hold=/[?&]gxhold/.test(location.search);
   function smooth(t){return t*t*(3-2*t)}
   function lerp(a,b,t){return a+(b-a)*t}
   function measure(){
@@ -54,6 +54,16 @@
     [film,filmL,vf].forEach(function(f){if(!f) return;f.style.width=Wf+'px';f.style.height=Hf+'px';f.style.left=(cf.x-Wf/2)+'px';f.style.top=(cf.y-Hf/2)+'px';});
     r0=LENS_R*base;
     rCover=Math.hypot(vw,vh)/2;
+    // rFill: halbe Fensterhöhe, ab der das Sichtfenster (Umriss LP, mittig) die ganze Bühne bedeckt, also nur noch Film zu sehen ist.
+    // Dazu der Schnittpunkt des Strahls zur Bühnenecke mit dem Umriss.
+    var ex=vw/2, ey=vh/2, tHit=0;
+    for(var n=0;n<LP.length;n++){
+      var a=LP[n], b=LP[(n+1)%LP.length], dx=b[0]-a[0], dy=b[1]-a[1], den=ex*dy-ey*dx;
+      if(Math.abs(den)<1e-9) continue;
+      var t=(a[0]*dy-a[1]*dx)/den, w=(a[0]*ey-a[1]*ex)/den;
+      if(t>0&&w>=0&&w<=1) tHit=Math.max(tHit,t);
+    }
+    rFill=tHit?LENS_R/tHit:rCover;
     zMax=rCover*1.09/r0; pR=-1;
     // Einrastpunkt: sobald das Sichtfenster in der Höhe rund 80 % der kürzeren Bildschirmseite füllt
     var rSnap=.40*Math.min(vw,vh), lo=0, hi=1;
@@ -107,9 +117,10 @@
     text.style.opacity=1-clamp((p-.1)/.14);
     text.style.transform='translate3d(0,'+(-40*clamp((p-.1)/.14))+'px,0)';
     hint.style.opacity=1-clamp((p-.03)/.1);
-    osd.style.opacity=clamp((r-rCover*.75)/(rCover*.25))*(1-clamp((p-.88)/.04));
-    cap.style.opacity=clamp((p-.93)/.06);
-    var hd=smooth(clamp((p-.91)/.08));
+    // Endbild: Überschrift, Bildzeile, Verlauf und Tonknopf kommen, während das Sichtfenster die letzten Ränder der Brille aus dem Bild schiebt,
+    // und stehen ganz, kurz bevor das Sichtfenster die Bühne ganz ausfüllt (rFill). Den Film bildfüllend ohne Überschrift gibt es an keiner Scrollstelle.
+    var hd=smooth(clamp((r-rFill*.7)/(rFill*.28)));
+    cap.style.opacity=hd;
     head.style.opacity=hd;
     head.style.transform='translate3d(0,'+(14*(1-hd))+'px,0)';
     // Der echte Film: Er wartet angehalten auf dem Bild, das auch das Standbild zeigt (data-start, site.js), und ist so schon im rechten
@@ -119,7 +130,7 @@
     if(vid){
       var live=r>Math.max(Math.min(vw,vh)/2,Hf/2.6)*1.02;
       vid.classList.toggle('is-shown',live);
-      var end=clamp((p-.9)/.06);                        // Endbild: Verlauf unter der Bildzeile und Tonknopf
+      var end=hd;                                       // Endbild: Verlauf unter der Bildzeile und Tonknopf
       vid.style.setProperty('--end',end); vid.classList.toggle('is-on',end>.6);
       if(nat) filmGate(!hold&&live);
       else if(vf&&window.fpvFilmGate) window.fpvFilmGate(vf,!hold&&(vf.hasAttribute('data-start')?live:p>.012));
@@ -240,6 +251,4 @@
   addEventListener('resize',measure);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
   measure();
-  // kleine Laufzeit-Anzeige im Brillenbild
-  var t0=Date.now(); if(tc) setInterval(function(){var s=Math.floor((Date.now()-t0)/1000)%66;tc.textContent='00:'+(s<10?'0':'')+s;},1000);
 })();

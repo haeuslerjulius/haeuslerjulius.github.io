@@ -29,12 +29,13 @@ goggles:
 price: "490&nbsp;€"            # regular price. &nbsp; keeps the € on the same line as the number
 intro_price: "0&nbsp;€"             # the first three customers pay nothing; set intro_left to 0 to end the offer and show the regular price
 intro_left: 3
+intro_total: 3                     # how many free flights there were at the start; the receipt shows one box each and fills the taken ones
 intro_note: "Kostenlos für die ersten drei Kunden"
 price_note: "Endpreis: Als Kleinunternehmer berechne ich keine Umsatzsteuer. Größere Objekte und Gewerbe auf Anfrage."
 
-# What the package contains: short phrases, shown as one running line (fpv.html, #paket).
+# What the package contains: short phrases, one line each on the receipt that the printer prints (fpv.html, #paket).
 # Details such as travel beyond 30 km are in the FAQ.
-package_lead: "Ein Festpreis, alles drin."   # first sentence above the quote sheet; the intro offer is added after it while intro_left > 0
+package_lead: "Ein Festpreis, alles drin."   # first sentence beside the receipt; the intro offer is added after it while intro_left > 0
 package:
   - "Ein Flug, 45–90 Sekunden"
   - "Querformat 16:9 in 4K"
@@ -45,6 +46,25 @@ package:
   - "Eine Korrekturrunde"
   - "Lieferung in 7 Werktagen"
   - "Anfahrt bis 30&nbsp;km inklusive"
+
+# The other words on the receipt and on the printer's small display.
+# The square code at the bottom opens the same WhatsApp chat as the yellow button; it is drawn from whatsapp and
+# whatsapp_text above, so it changes by itself when you change those.
+receipt:
+  brand: "Julius Häusler · FPV"
+  line_1: "Immobilienvideo per Drohne"
+  line_2: "Raum Rosenheim"
+  list_title: "Im Paket enthalten"
+  ticket: "Freiflug"                    # the tear-off part under the price; shown only while intro_left > 0
+  from: "Haustür"
+  to: "Terrasse"
+  ticket_note: "Nonstop, ohne Schnitt"
+  scan: "Scannen oder antippen"
+  scan_note: "Anfrage per WhatsApp"
+  facts: "1 Flug · 0 Schnitte · 7 Werktage"
+  display_ready: "Bereit"               # printer display before, while and after printing
+  display_busy: "Druckt"
+  display_done: "Angebot fertig"
 
 # Section with the floor plan: photos are single viewpoints, the flight is one line through the house.
 idea:
