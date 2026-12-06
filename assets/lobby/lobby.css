@@ -161,12 +161,30 @@ a.tile{text-decoration:none}
 .tile .sheet .ml:last-child{border-bottom:1px solid #C9CFCA}
 .sheet .ml i{white-space:nowrap;font-style:normal;font-family:var(--mono);font-size:11px;color:#5B6461}
 .tile.game{z-index:1;background:none;box-shadow:0 0 0 250vmax #fff}
+/* ---- /me/ landing loading (start) ----
+   The cards show at once. The game card is a window onto the 3D city, which needs a moment (three.js, then the
+   build). Until its first frame the window is plain night with a thin loading line; then the city fades in.
+   html.me-loading is set in the head of /me/ only; body.city-ready comes once the city has drawn. */
+.ld{display:none}
+.me-loading canvas#c{opacity:0;transition:opacity .7s ease-out}
+.me-loading .city-ready canvas#c{opacity:1}
+.me-loading .ld{display:block;position:absolute;left:clamp(18px,4vw,60px);top:clamp(20px,4vw,60px);color:#fff;transition:opacity .3s}
+.me-loading .city-ready .ld{opacity:0}
+.ld b{display:block;font-stretch:70%;font-weight:700;font-size:13px;line-height:1;letter-spacing:.14em;text-transform:uppercase}
+.ld i{display:block;position:relative;width:132px;height:2px;margin-top:10px;background:rgba(255,255,255,.2);overflow:hidden}
+.ld i::after{content:"";position:absolute;inset:0;background:var(--signal);transform-origin:0 50%;animation:ld-run 1.5s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes ld-run{0%{transform:translateX(-100%) scaleX(.45)}100%{transform:translateX(100%) scaleX(.45)}}
+.has-load .ld i::after{animation:none;transform:scaleX(var(--load,0));transition:transform .25s linear} /* real progress, 0 to 1, from lobby.js */
+.me-loading .city-failed .ld{opacity:0}
+@media (prefers-reduced-motion:reduce){html:not(.has-load) .ld i::after{animation:none;transform:scaleX(.45)} .me-loading canvas#c{transition:none}}
+/* ---- /me/ landing loading (end) ---- */
 @media (max-width:700px){
   .bar span{display:none}
   .duo{flex-direction:column;min-height:0}
   .tile{padding:18px 16px 26px}
   .tile.cv{flex:none}
   .tile.game{min-height:270px}
+  .me-loading .ld{left:16px;top:18px}
   .tile .sheet{margin-bottom:18px;box-shadow:7px 7px 0 #161A19;transform:rotate(-1deg)} .sheet .mk{display:none} .sheet .mh{margin-top:0} .tile .sheet .ml{grid-template-columns:80px 1fr;padding:6px 0}
   .tile .bt{margin-top:18px;padding:12px 16px}
 }
