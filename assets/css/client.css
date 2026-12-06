@@ -481,9 +481,9 @@ html:has(.has-gx) { scroll-padding-top: 12px; }
 .gx-sub { font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.4; color: #c3c9c6; max-width: 40rem; margin: 12px auto 0; text-wrap: balance; }
 @media (max-width: 759px) { .gx-on .gx-sub { display: none; } }   /* phones: the first screen carries only the small line and the headline; the same facts follow under the film */
 .gx-head { position: absolute; left: 0; right: 0; top: 0; z-index: 3; padding: clamp(18px, 4.5vh, 44px) 16px clamp(60px, 12vh, 120px); text-align: center; background: linear-gradient(rgba(8,10,12,.62), rgba(8,10,12,.38) 55%, rgba(8,10,12,0)); opacity: 0; pointer-events: none; will-change: opacity, transform; }
-.gx-head h1 { font-size: clamp(2rem, 6.4vw, 4.6rem); font-weight: 900; line-height: 1; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.35); }   /* the one place that uses the heaviest weight */
-.gx-head h1 span { display: inline-block; margin-right: .22em; }   /* lines break between the sentences, never inside one */
-@media (max-width: 759px) { .gx-head h1 span { display: block; margin-right: 0; } }   /* phones: one sentence per line */
+.gx-head .gx-slogan { font-family: var(--font-display); font-stretch: 112%; text-wrap: balance; margin: 0; font-size: clamp(2rem, 6.4vw, 4.6rem); font-weight: 900; line-height: 1; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.35); }   /* the one place that uses the heaviest weight */
+.gx-head .gx-slogan span { display: inline-block; margin-right: .22em; }   /* lines break between the sentences, never inside one */
+@media (max-width: 759px) { .gx-head .gx-slogan span { display: block; margin-right: 0; } }   /* phones: one sentence per line */
 .gx-hint { position: absolute; left: 0; right: 0; bottom: clamp(14px, 4vh, 34px); display: grid; justify-items: center; gap: 8px; font-family: var(--font-display); font-size: .9rem; font-weight: 600; color: #fff; pointer-events: none; will-change: opacity; }   /* faded out later, must never sit in front of the sound button */
 .gx-hint svg { color: var(--signal); animation: gx-arrow 1.5s ease-in-out infinite; }
 @keyframes gx-arrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
