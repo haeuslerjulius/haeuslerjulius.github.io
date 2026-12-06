@@ -168,13 +168,14 @@ a.tile{text-decoration:none}
 .ld{display:none}
 .me-loading canvas#c{opacity:0;transition:opacity .7s ease-out}
 .me-loading .city-ready canvas#c{opacity:1}
-.me-loading .ld{display:block;position:absolute;left:clamp(18px,4vw,60px);top:clamp(20px,4vw,60px);color:#fff;transition:opacity .3s}
+.me-loading .ld{display:block;position:absolute;left:clamp(18px,4vw,60px);top:clamp(20px,4vw,60px);color:#fff;transition:opacity .4s;animation:ld-in .2s .25s backwards} /* shows after 250 ms, so cached visits never flash it */
 .me-loading .city-ready .ld{opacity:0}
-.ld b{display:block;font-stretch:70%;font-weight:700;font-size:13px;line-height:1;letter-spacing:.14em;text-transform:uppercase}
-.ld i{display:block;position:relative;width:132px;height:2px;margin-top:10px;background:rgba(255,255,255,.2);overflow:hidden}
+.ld b{display:block;font-stretch:75%;font-weight:700;font-size:12px;line-height:1;letter-spacing:.12em;text-transform:uppercase}
+.ld i{display:block;position:relative;width:min(280px,60vw);height:2px;margin-top:10px;background:rgba(255,255,255,.14);overflow:hidden}
 .ld i::after{content:"";position:absolute;inset:0;background:var(--signal);transform-origin:0 50%;animation:ld-run 1.5s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes ld-in{from{opacity:0}}
 @keyframes ld-run{0%{transform:translateX(-100%) scaleX(.45)}100%{transform:translateX(100%) scaleX(.45)}}
-.has-load .ld i::after{animation:none;transform:scaleX(var(--load,0));transition:transform .25s linear} /* real progress, 0 to 1, from lobby.js */
+.has-load .ld i::after{animation:none;transform:scaleX(var(--load,0));transition:transform .35s ease} /* real progress, 0 to 1, from lobby.js */
 .me-loading .city-failed .ld{opacity:0}
 @media (prefers-reduced-motion:reduce){html:not(.has-load) .ld i::after{animation:none;transform:scaleX(.45)} .me-loading canvas#c{transition:none}}
 /* ---- /me/ landing loading (end) ---- */
