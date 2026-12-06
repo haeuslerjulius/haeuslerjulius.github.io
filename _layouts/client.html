@@ -37,12 +37,12 @@
 {% capture wa_link %}https://wa.me/{{ f.whatsapp }}?text={{ f.whatsapp_text | url_encode | replace: '+', '%20' }}{% endcapture %}
 <header class="bar">
   <div class="bar-in">
-    <a class="mark" href="{{ '/fpv/' | relative_url }}">Julius Häusler · FPV</a>
+    <a class="mark" href="{{ '/' | relative_url }}">Julius Häusler · FPV</a>
     <nav aria-label="Abschnitte">
-      <a href="{{ '/fpv/#paket' | relative_url }}">Paket</a>
-      <a href="{{ '/fpv/#ablauf' | relative_url }}">Ablauf</a>
-      <a href="{{ '/fpv/#fragen' | relative_url }}">Fragen</a>
-      <a class="bar-cta" href="{{ '/fpv/#anfrage' | relative_url }}">Anfragen</a>
+      <a href="{{ '/#paket' | relative_url }}">Paket</a>
+      <a href="{{ '/#ablauf' | relative_url }}">Ablauf</a>
+      <a href="{{ '/#fragen' | relative_url }}">Fragen</a>
+      <a class="bar-cta" href="{{ '/#anfrage' | relative_url }}">Anfragen</a>
     </nav>
   </div>
 </header>
@@ -57,7 +57,7 @@
       <p class="label">Kontakt</p>
       <p class="mail"><span class="copy-text">{{ site.email }}</span> <button type="button" class="copy" data-copy="{{ site.email }}" data-done="Kopiert">Kopieren</button></p>
       <p><a href="{{ wa_link }}">WhatsApp</a> · <a href="mailto:{{ site.email }}?subject={{ f.email_subject | url_encode | replace: '+', '%20' }}">E-Mail schreiben</a></p>
-      <p class="foot-legal"><a href="{{ '/impressum/' | relative_url }}">Impressum</a> · <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a></p>
+      <p class="foot-legal"><a href="{{ '/me/' | relative_url }}">Über mich</a> · <a href="{{ '/impressum/' | relative_url }}">Impressum</a> · <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a></p>
     </div>
   </div>
 </footer>
