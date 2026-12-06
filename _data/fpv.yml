@@ -10,8 +10,6 @@ email_body: "Hallo Julius,\n\nich interessiere mich für ein Immobilienvideo per
 label: "Immobilienvideo per Drohne · Raum Rosenheim"
 headline: "Ein Flug. Das ganze Haus. Ohne Schnitt."
 lede: "Eine handtellergroße Drohne fliegt in einer einzigen Kamerafahrt durch alle Räume. Ihre Interessenten sehen Grundriss, Licht und Übergänge, bevor sie zur Besichtigung kommen. Zum Festpreis, geliefert in 7&nbsp;Werktagen."
-film_note: "Einfamilienhaus im Bau · 66 Sekunden."
-film_credit: "Geflogen von Julius Häusler aus Stephanskirchen. Ich plane die Route, fliege und schneide jeden Film selbst."   # shown beside your photo, directly under the film
 # Who the offer is for: the heading of the text block under the film and one line per kind of customer.
 for_whom: "Für alle, die im Raum Rosenheim ein Haus oder eine Wohnung verkaufen oder vermieten."
 who:
