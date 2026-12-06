@@ -395,12 +395,6 @@
 .gx-hint { position: absolute; left: 0; right: 0; bottom: clamp(14px, 4vh, 34px); display: grid; justify-items: center; gap: 8px; font-family: var(--font-display); font-size: .9rem; font-weight: 600; color: #fff; pointer-events: none; will-change: opacity; }   /* faded out later, must never sit in front of the sound button */
 .gx-hint svg { color: var(--signal); animation: gx-arrow 1.5s ease-in-out infinite; }
 @keyframes gx-arrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
-/* Readouts as in the goggles' own display. The only place on the client pages with a monospace face, because it depicts a device screen. */
-.gx-osd { position: absolute; inset: 0; pointer-events: none; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: clamp(.62rem, 1.5vw, .8rem); font-weight: 600; letter-spacing: .06em; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); opacity: 0; will-change: opacity; }
-.gx-osd > span { position: absolute; white-space: nowrap; }
-.gx-osd .tl { left: max(16px, 3%); top: max(14px, 4%); } .gx-osd .tr { right: max(16px, 3%); top: max(14px, 4%); } .gx-osd .bl { left: max(16px, 3%); bottom: 84px; } .gx-osd .br { right: max(16px, 3%); bottom: 84px; }
-.gx-osd .rec::before { content: ""; display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: #ff3b30; margin-right: .5em; animation: gx-rec 1.2s steps(2) infinite; }
-@keyframes gx-rec { 50% { opacity: .15; } }
 /* The real film: it lies over the still once the film fills the stage, and only shows while it actually plays.
    No pointer events on the player, so scrolling over it always scrolls the page; the sound button is ours. */
 .gx-video { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -422,7 +416,7 @@
 /* Without the animation: headline, then the film in the page width */
 .gx:not(.gx-on) { height: auto; }
 .gx:not(.gx-on) .gx-stage { position: relative; top: 0; height: auto; padding: 24px 0 28px; display: flex; flex-direction: column; }
-.gx:not(.gx-on) :is(.gx-goggles, .gx-glass, .gx-glow, .gx-drone3d, .gx-hint, .gx-osd, .gx-text, .gx-video, #gxFilmL) { display: none; }
+.gx:not(.gx-on) :is(.gx-goggles, .gx-glass, .gx-glow, .gx-drone3d, .gx-hint, .gx-text, .gx-video, #gxFilmL) { display: none; }
 .gx:not(.gx-on) .gx-head { position: static; opacity: 1; background: none; padding-bottom: 20px; }
 .gx:not(.gx-on) .gx-film { position: relative; width: min(100% - 32px, 1120px); aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 6px; }
 .gx:not(.gx-on) .gx-still-film { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
