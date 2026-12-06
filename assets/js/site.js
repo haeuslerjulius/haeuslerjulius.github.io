@@ -99,9 +99,13 @@ function select(b) {
 // (4K → 2K → 1080p), never below 1080p.
 // Autoplay films (class "vimeo-auto") show a still (poster) until they play,
 // start muted when a quarter is on screen, pause when scrolled away, and show a
-// "sound on" button. The film in the goggles intro (data-gate) also waits for its gate. No autoplay for people who ask for reduced motion.
+// "sound on" button. The film in the goggles intro (data-gate) also waits for its gate,
+// paused on its start frame (data-start). No autoplay for people who ask for reduced motion.
 (function () {
+  // For checking: ?gxt=12.5 in the address moves the start frame of the goggles film (data-start) to that second.
+  var gxt = /[?&]gxt=([0-9.]+)/.exec(location.search);
   document.querySelectorAll('iframe[data-src]:not([data-defer])').forEach(function (f) {
+    if (gxt && f.hasAttribute('data-gate')) f.setAttribute('data-start', gxt[1]);
     var m = f.getAttribute('data-media');
     if (!m || !window.matchMedia || window.matchMedia(m).matches) f.src = f.getAttribute('data-src');
   });
@@ -168,7 +172,8 @@ function select(b) {
       if (!have.length) return;
       best = have[have.length - 1];
       while (SHORT[best] > CAP && have.indexOf(best) > 0) best = have[have.indexOf(best) - 1];
-      var start = first && SHORT[best] > 1080 && have.indexOf('1080p') > -1 ? '1080p' : best;
+      // A film that waits on its start frame (data-start) has time to load, so it takes its best quality at once.
+      var start = first && !f.hasAttribute('data-start') && SHORT[best] > 1080 && have.indexOf('1080p') > -1 ? '1080p' : best;
       up = start === best;
       if (up && first) setTimeout(loadDeferred, 4000);
       set(start, first && !up ? 'fast start' : 'best');
@@ -225,7 +230,26 @@ function select(b) {
       }).catch(function () {});
     }
 
-  var btn = f.parentNode.querySelector('.sound-on');
+    // Goggles intro: the film waits, paused, on the very frame the still in the goggles shows (data-start, in seconds),
+    // so that the picture simply starts to move when the page opens the gate. To get there it plays muted for a moment,
+    // pauses and goes back to that frame. Class "is-parked" marks that it stands there.
+    var T = parseFloat(f.getAttribute('data-start'));
+    if (T >= 0 && !still) {
+      f._park = function () {
+        f.classList.remove('is-parked');
+        p.pause().catch(function () {})
+          .then(function () { return p.setCurrentTime(T); })
+          .then(function () { if (!f._open) f.classList.add('is-parked'); })
+          .catch(function () {});
+      };
+      picked.then(function () {
+        var once = function () { p.off('playing', once); if (!f._open) f._park(); };
+        p.on('playing', once);
+        return p.setMuted(true).then(function () { return p.setCurrentTime(T); }).then(function () { return p.play(); });
+      }).catch(function () {});
+    }
+
+    var btn = f.parentNode.querySelector('.sound-on');
     if (!f.classList.contains('vimeo-auto') || still || !io) { if (btn) btn.remove(); reveal(f); return; }
     io.observe(f);
     if (!btn) return;
@@ -264,7 +288,9 @@ function select(b) {
     open = !!open;
     if (!f || f._open === open) return;
     f._open = open;
+    if (open) f.classList.remove('is-parked');
     autoplay(f);
+    if (!open && f._park && f._vp) f._park();   // scrolled back to the goggles: wait on the start frame again
   };
   function loadOne(f) {
     if (f.src) return;

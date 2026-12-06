@@ -291,8 +291,7 @@
 .gx-stage { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); height: calc(100svh - var(--bar-h)); overflow: hidden; background: radial-gradient(60% 46% at 50% 56%, #1b1c20 0%, rgba(27,28,32,0) 100%), var(--stage); }
 .gx-goggles { position: absolute; left: 0; top: 0; width: 2120px; height: 1197px; max-width: none; transform-origin: 0 0; will-change: transform, opacity; user-select: none; pointer-events: none; }
 .gx-film { position: absolute; left: 0; top: 0; overflow: hidden; background: #0e1110; transform-origin: 50% 50%; will-change: transform, clip-path, opacity; }
-.gx-film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .4s; animation: gx-drift 16s ease-in-out infinite alternate; }
-@keyframes gx-drift { from { transform: scale(1.02) translate3d(0,0,0); } to { transform: scale(1.12) translate3d(0,-1.2%,0); } }
+.gx-film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .4s; }   /* stands still at its exact size: the film takes over from this very picture */
 .gx-film.is-lens img { filter: brightness(1.22) saturate(1.12); }   /* the lens windows shine a little brighter than the full-screen film */
 .gx-still-film { display: none; }
 .gx-glass { position: absolute; left: 0; top: 0; width: 260px; height: 190px; margin: -95px 0 0 -130px; pointer-events: none; will-change: transform, opacity; opacity: 0; overflow: visible; }
@@ -340,6 +339,5 @@
 .gx:not(.gx-on) :is(.gx-goggles, .gx-glass, .gx-glow, .gx-drone3d, .gx-hint, .gx-osd, .gx-text, .gx-video, #gxFilmL) { display: none; }
 .gx:not(.gx-on) .gx-head { position: static; opacity: 1; background: none; padding-bottom: 20px; }
 .gx:not(.gx-on) .gx-film { position: relative; width: min(100% - 32px, 1120px); aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 6px; }
-.gx:not(.gx-on) .gx-film img { animation: none; }
 .gx:not(.gx-on) .gx-still-film { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .gx:not(.gx-on) .gx-cap { position: static; opacity: 1; width: min(100% - 32px, 1120px); margin: 12px auto 0; padding: 0; text-shadow: none; }
