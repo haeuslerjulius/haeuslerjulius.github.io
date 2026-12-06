@@ -97,6 +97,8 @@
     gog.style.opacity=r*.97>=rCover?0:1;
     place(film,glass,glow,cx,cy,r,on,1-clamp((u-.3)/.5),lerp(.62,.5,k),LP);
     film.classList.toggle('is-lens',u<.45);
+    // Der echte Film liegt deckungsgleich über dem Standbild des rechten Sichtfensters: gleiche Lage, gleiche Größe, gleicher Ausschnitt.
+    if(vf){vf.style.transform=film.style.transform;vf.style.clipPath=film.style.clipPath;vf.classList.toggle('is-lens',u<.45);}
     place(filmL,glassL,glowL,cx-(LR.x-LL.x)*sc,cy,r,on*(1-clamp((u-.6)/.3)),1-clamp((u-.3)/.5),.35,LPL);
     G.zt=[z,cx-start.x*z,cy-start.y*z]; G.p=p; G.op=1-clamp((p-.45)/.03); if(G.update) G.update();
     dcv.style.transform='translate3d('+(cx-start.x*z)+'px,'+(cy-start.y*z)+'px,0) scale('+z+')';   // Drohne bleibt beim Zoom in der Szene
@@ -108,23 +110,16 @@
     var hd=smooth(clamp((p-.91)/.08));
     head.style.opacity=hd;
     head.style.transform='translate3d(0,'+(14*(1-hd))+'px,0)';
-    // Der echte Film übernimmt vom Standbild, sobald das Sichtfenster so hoch ist wie der Bildschirm: ab da steht das Standbild schon in
-    // Endlage und Endgröße, nur das Fenster wächst noch. Der Film bekommt denselben Fensterausschnitt und wächst mit ihm auf das ganze Bild.
-    // Er wartet bis dahin angehalten genau auf dem Bild, das das Standbild zeigt (data-start, site.js), und läuft erst los, wenn er sichtbar
-    // wird: das Bild in der Brille beginnt sich einfach zu bewegen. Ohne data-start startet er verdeckt schon mit dem ersten Scrollen.
-    // Spielt er nicht, bleibt das Standbild stehen.
+    // Der echte Film: Er wartet angehalten auf dem Bild, das auch das Standbild zeigt (data-start, site.js), und ist so schon im rechten
+    // Sichtfenster der Brille zu sehen. Sobald das Fenster so hoch ist wie der Bildschirm (das linke ist dann ausgeblendet), läuft er los:
+    // das Bild in der Brille beginnt sich einfach zu bewegen, ohne Wechsel auf ein anderes Bild.
+    // Ohne data-start startet er verdeckt mit dem ersten Scrollen und blendet ab derselben Stelle über das Standbild. Spielt er nicht, bleibt das Standbild.
     if(vid){
-      var rV=Math.max(Math.min(vw,vh)/2,Hf/2.6)*1.02, vo=clamp((r-rV)/(rV*.18));
-      vid.style.opacity=vo;
-      if(vo<=0||r*.97>=rCover) vid.style.clipPath='none';
-      else{
-        var qv=r/LENS_R, av=[];
-        for(var i=0;i<LP.length;i++) av.push((cf.x+LP[i][0]*qv).toFixed(1)+'px '+(cf.y+LP[i][1]*qv).toFixed(1)+'px');
-        vid.style.clipPath='polygon('+av.join(',')+')';
-      }
+      var live=r>Math.max(Math.min(vw,vh)/2,Hf/2.6)*1.02;
+      vid.classList.toggle('is-shown',live);
       var end=clamp((p-.9)/.06);                        // Endbild: Verlauf unter der Bildzeile und Tonknopf
       vid.style.setProperty('--end',end); vid.classList.toggle('is-on',end>.6);
-      if(vf&&window.fpvFilmGate) window.fpvFilmGate(vf,!hold&&(vf.hasAttribute('data-start')?vo>0:p>.012));
+      if(vf&&window.fpvFilmGate) window.fpvFilmGate(vf,!hold&&(vf.hasAttribute('data-start')?live:p>.012));
     }
   }
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(render);}snapWatch();}
