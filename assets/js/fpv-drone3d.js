@@ -10,7 +10,7 @@ import * as THREE from './three.module.min.js';   // three.js r160, MIT-Lizenz (
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  } catch (e) { canvas.style.display = 'none'; return; }
+  } catch (e) { canvas.style.display = 'none'; S.drawn = true; dispatchEvent(new Event('gx:drone')); return; }   // ohne WebGL: der Ladezustand wartet nicht auf die Drohne
 
   const D2R = Math.PI / 180, FOV = 30, W_EFF = 190;
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -356,8 +356,15 @@ import * as THREE from './three.module.min.js';   // three.js r160, MIT-Lizenz (
     // Erst senkrecht hoch bis auf Höhe der Brillenoberkante (L.ly), damit sie beim Zoom sichtbar bleibt
     if (hover) liftL.set(0, 0, 0); else { liftL.set(rx * depth, -(L.ly - L.vh / 2) / f * depth, -depth); world.worldToLocal(liftL); }
     floor.visible = !hover;
-    ready = true; dirty = true; kick();
+    // Beim ersten Mal die Materialien im Hintergrund übersetzen lassen (wo der Browser das kann), damit die Seite dabei nicht stockt; erst dann zeichnen.
+    if (compiled === 2) { ready = true; dirty = true; kick(); }
+    else if (!compiled) {
+      compiled = 1;
+      const go = () => { compiled = 2; ready = true; dirty = true; kick(); };
+      if (renderer.compileAsync) renderer.compileAsync(scene, camera).then(go, go); else go();
+    }
   }
+  let compiled = 0;
   const tmp2 = new THREE.Vector2();
 
   /* ---------- Bewegung ---------- */
@@ -442,6 +449,7 @@ import * as THREE from './three.module.min.js';   // three.js r160, MIT-Lizenz (
     dirty = false; lastOn = on;
     renderer.render(scene, camera);
     S._frames = (S._frames || 0) + 1; S._tris = renderer.info.render.triangles;
+    if (!S.drawn) { S.drawn = true; dispatchEvent(new Event('gx:drone')); }   // erstes Bild steht: der Ladezustand in fpv.html darf die Bühne öffnen
     }
 
     // Im Stand reicht ein Bild pro LED-Wechsel, sonst läuft es durch
