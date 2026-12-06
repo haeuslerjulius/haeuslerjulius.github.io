@@ -123,7 +123,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
 <section class="c-hero">
   <div class="wrap c-hero-grid">
     <div class="c-hero-text">
-      <p class="label">{{ f.for_whom | remove: "." }}</p>
+      <h2 class="c-who-head">{{ f.for_whom }}</h2>
       <p class="lede">{{ f.lede }}</p>
     </div>
     <div class="c-offer">
@@ -133,6 +133,20 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
       <div class="c-offer-btns">
         <a class="btn btn-solid" href="{{ wa }}" target="_blank" rel="noopener">Per WhatsApp anfragen</a>
         <a class="btn" href="{{ mail }}">Per E-Mail anfragen</a>
+      </div>
+    </div>
+    <div class="c-facts">
+      <div>
+        <h3 class="label">{{ f.who_label }}</h3>
+        <dl class="c-who">
+          {% for w in f.who %}<div><dt>{{ w.name }}</dt><dd>{{ w.text }}</dd></div>
+          {% endfor %}</dl>
+      </div>
+      <div>
+        <h3 class="label">{{ f.product_label }}</h3>
+        <dl class="c-who">
+          {% for w in f.product %}<div><dt>{{ w.name }}</dt><dd>{{ w.text }}</dd></div>
+          {% endfor %}</dl>
       </div>
     </div>
     <div class="c-credit">
