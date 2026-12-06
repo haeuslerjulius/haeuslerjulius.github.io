@@ -16,21 +16,21 @@ film_credit: "Geflogen von Julius Häusler aus Stephanskirchen. Ich plane die Ro
 for_whom: "Für alle, die im Raum Rosenheim ein Haus oder eine Wohnung verkaufen oder vermieten."
 who:
   - name: "Makler"
-    text: "Sie vermarkten ein Objekt und möchten, dass Interessenten es schon vor dem Termin kennen."
+    text: "die ein Objekt vermarkten"
   - name: "Bauträger"
-    text: "Sie verkaufen einen Neubau und möchten zeigen, wie die Räume zusammenhängen."
+    text: "die einen Neubau verkaufen"
   - name: "Eigentümer"
-    text: "Sie verkaufen oder vermieten selbst und möchten Ihr Zuhause im Ganzen zeigen."
+    text: "die selbst verkaufen oder vermieten"
 # What the customer holds in the end: shown beside the list above.
 who_label: "Für wen"
 product_label: "Was Sie bekommen"
 product:
-  - name: "Der Film"
-    text: "Ein durchgehender Flug durch Ihr Objekt, 45 bis 90 Sekunden lang, mit Ton und Ihrem Logo am Ende."
+  - name: "Ein Film"
+    text: "45 bis 90 Sekunden, ohne Schnitt"
   - name: "Zwei Formate"
-    text: "Querformat fürs Exposé und Ihre Website, Hochformat für Social Media."
+    text: "quer fürs Exposé, hoch für Social Media"
   - name: "Lieferung"
-    text: "In 7&nbsp;Werktagen nach dem Flug, bereit zum Hochladen."
+    text: "in 7&nbsp;Werktagen, bereit zum Hochladen"
 
 # Opening scene at the top of the page: the visitor scrolls through the video goggles into the film.
 # The big headline above (headline) appears once the film fills the screen.
