@@ -288,6 +288,7 @@ function select(b) {
     open = !!open;
     if (!f || f._open === open) return;
     f._open = open;
+    f.classList.toggle('is-open', open);
     if (open) f.classList.remove('is-parked');
     autoplay(f);
     if (!open && f._park && f._vp) f._park();   // scrolled back to the goggles: wait on the start frame again

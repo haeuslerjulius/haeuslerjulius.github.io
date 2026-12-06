@@ -22,6 +22,7 @@ goggles:
   hint: "Scrollen und durch die Brille schauen"
   caption: "Einfamilienhaus im Bau"                 # bottom left on the film
   caption_note: "66 Sekunden, ein Flug, kein Schnitt"
+  film_start: 8.4                               # second of the film that the still in the goggles (assets/fpv/final.jpg) shows; the film waits there and continues from it
 
 price: "490&nbsp;€"            # regular price. &nbsp; keeps the € on the same line as the number
 intro_price: "0&nbsp;€"             # the first three customers pay nothing; set intro_left to 0 to end the offer and show the regular price

@@ -320,9 +320,12 @@
 @keyframes gx-rec { 50% { opacity: .15; } }
 /* The real film: it lies over the still once the film fills the stage, and only shows while it actually plays.
    No pointer events on the player, so scrolling over it always scrolls the page; the sound button is ours. */
-.gx-video { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; will-change: opacity, clip-path; }
-.gx-video iframe { position: absolute; border: 0; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
-.gx-video iframe.is-playing { opacity: 1; }
+.gx-video { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* The film lies exactly on the still of the right lens window (same place, size and outline, set by fpv-intro.js). It shows while it
+   waits on its start frame (is-parked) and, once the window is as tall as the screen (is-shown), while it plays (is-open). */
+.gx-video iframe { position: absolute; border: 0; opacity: 0; transition: opacity .6s ease, filter .4s; pointer-events: none; will-change: transform, clip-path, opacity; }
+.gx-video iframe.is-parked, .gx-video.is-shown iframe.is-open.is-playing { opacity: 1; }
+.gx-video iframe.is-lens { filter: brightness(1.22) saturate(1.12); }
 .gx-video::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 18vh, 150px); background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.55)); opacity: var(--end, 0); }   /* keeps the caption readable; only on the end frame */
 .gx-video .sound-on { display: none; top: auto; left: auto; right: var(--gutter-r); bottom: clamp(14px, 3vh, 26px); }
 .gx-video.is-on iframe.is-playing ~ .sound-on { display: block; pointer-events: auto; }
