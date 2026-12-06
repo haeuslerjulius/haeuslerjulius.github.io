@@ -284,18 +284,21 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
   </div>
 </section>
 
-<section class="sec c-faq-sec" id="fragen">
-  <div class="wrap c-faq-grid">
-    <header class="sec-head c-faq-head">
-      <h2>FAQs</h2>
-      <p class="sub">Ihre Frage ist nicht dabei? Schreiben Sie mir, ich antworte innerhalb von 24&nbsp;Stunden.</p>
+<section class="fq" id="fragen">
+  <div class="wrap">
+    <h2 class="fq-title">FAQs</h2>
+    <div class="fq-list">
+      {% for q in f.faq %}<details class="fq-item"><summary><span class="fq-q">{{ q.q }}</span><span class="fq-x" aria-hidden="true"></span></summary><div class="fq-a"><p>{{ q.a }}</p></div></details>
+      {% endfor %}
+    </div>
+    <div class="fq-more">
+      <p class="fq-q">Ihre Frage ist nicht dabei?</p>
+      <p class="fq-more-sub">Schreiben Sie mir, ich antworte innerhalb von 24&nbsp;Stunden.</p>
       <p><a class="btn btn-solid" href="{{ wa_q }}" target="_blank" rel="noopener">Frage per WhatsApp</a></p>
-    </header>
-    <div class="c-faq">
-      {% for q in f.faq %}<details><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
     </div>
   </div>
 </section>
+<script src="{{ '/assets/js/fpv-faq.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <section class="c-final" id="anfrage">
   <div class="wrap c-final-in">

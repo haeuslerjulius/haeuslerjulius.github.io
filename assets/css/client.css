@@ -38,13 +38,6 @@
 .c-num { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--signal); color: var(--on-signal); font-family: var(--font-mono); font-weight: 600; }
 @media (max-width: 760px) { .c-steps { grid-template-columns: minmax(0, 1fr); } }
 
-.c-faq { display: grid; max-width: 46rem; border-top: 1px solid var(--rule); }
-.c-faq details { border-bottom: 1px solid var(--rule); padding-block: 14px; }
-.c-faq summary { cursor: pointer; font-family: var(--font-display); font-stretch: 105%; font-weight: 700; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-.c-faq summary::-webkit-details-marker { display: none; }
-.c-faq summary::after { content: "+"; font-family: var(--font-mono); color: var(--muted); }
-.c-faq details[open] summary::after { content: "−"; }
-.c-faq details p { margin-top: 10px; line-height: 1.5; max-width: 40rem; }
 .c-creds { margin-top: 24px; }
 
 .c-cta { margin-top: 0; }
@@ -76,14 +69,6 @@
 .c-about-more { margin-top: 8px; font-family: var(--font-mono); font-size: var(--step--1); }
 @media (max-width: 480px) { .c-about { grid-template-columns: minmax(0, 1fr); } .c-about img { width: 96px; height: 96px; } }
 
-/* FAQ: heading left (sticky), questions right */
-.c-faq-sec { background: var(--sheet); }
-.c-faq-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px clamp(32px, 6vw, 80px); align-items: start; }
-.c-faq-head { position: sticky; top: 84px; margin-bottom: 0; }
-.c-faq-head .btn { margin-top: 6px; }
-.c-faq-grid .c-faq { max-width: none; }
-.c-faq details[open] summary { color: var(--signal-ink); }
-@media (max-width: 760px) { .c-faq-grid { grid-template-columns: minmax(0, 1fr); } .c-faq-head { position: static; } }
 
 /* Final call to action over the still */
 .c-final { --img-h: clamp(600px, 62vw, 820px); position: relative; overflow: hidden; color: var(--on-band); background: var(--band); padding-block: calc(var(--img-h) * .57) clamp(64px, 10vw, 110px); }
@@ -171,8 +156,6 @@
 .c-from b, .c-bundle-price b { font-weight: 800; }
 .c-price b { font-size: var(--step-4); font-stretch: 112%; font-weight: 800; }
 .c-final h2 { font-stretch: 112%; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
-.c-faq summary { font-size: var(--step-0); font-stretch: 100%; font-weight: 600; }
-.c-faq summary::after { font-size: var(--step-1); font-weight: 400; line-height: 1; }
 .c-cmp-head, .c-cmp h3 small { font-size: var(--step--1); font-weight: 600; letter-spacing: .06em; }
 .c-cmp h3 { font-size: var(--step-1); }
 
@@ -398,7 +381,6 @@
 .bar-off .has-gx .bar { transform: translateY(-101%); visibility: hidden; transition: transform .32s cubic-bezier(.4,0,.8,.4), visibility 0s .32s; }
 @media (prefers-reduced-motion: reduce) { .has-gx .bar, .bar-off .has-gx .bar { transition: none; } }
 html:has(.has-gx) { scroll-padding-top: 12px; }
-.has-gx .c-faq-head { top: 32px; }
 .gx { --stage: #1D1D1F; --bar-h: 53px; position: relative; height: 340vh; background: var(--stage); color: #EDEFEC; }
 .gx-stage { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); height: calc(100svh - var(--bar-h)); overflow: hidden; background: radial-gradient(60% 46% at 50% 56%, #29292c 0%, rgba(41,41,44,0) 100%), var(--stage); }
 .gx-goggles { position: absolute; left: 0; top: 0; width: 2120px; height: 1197px; max-width: none; transform-origin: 0 0; will-change: transform, opacity; user-select: none; pointer-events: none; }
@@ -472,3 +454,26 @@ html:has(.has-gx) { scroll-padding-top: 12px; }
 /* The two lens windows show a small version of the film still (16 KB) until the full one (170 KB) is in; at lens size they look the same. */
 .gx-on .gx-film::before { content: ""; position: absolute; inset: 0; background: url("../fpv/final-s.jpg") center / cover; transition: filter .4s; }
 .gx-on .gx-film.is-lens::before { filter: brightness(1.22) saturate(1.12); }   /* same lift as the full picture gets in the lens */
+
+/* FAQ: a wall of big questions. The one at reading height is in full ink, a tap opens the answer underneath. */
+.fq { --fq-bg: var(--bench); --fq-ink: var(--ink); --fq-dim: var(--muted); --fq-body: var(--ink); background: var(--fq-bg); color: var(--fq-ink); padding-block: clamp(64px, 11vw, 136px); }
+.fq-title { font-size: var(--step-4); font-stretch: 112%; font-weight: 800; letter-spacing: -.02em; line-height: 1; margin-bottom: clamp(28px, 5vw, 56px); }
+.fq-q { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: clamp(1.375rem, 3.1vw, 2.375rem); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; margin: 0; }
+.fq-item summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 20px; padding-block: clamp(9px, 1.1vw, 13px); cursor: pointer; list-style: none; color: var(--fq-ink); transition: color .3s ease; -webkit-tap-highlight-color: transparent; }
+.fq-item summary::-webkit-details-marker { display: none; }
+.fq-item summary:focus-visible { outline-offset: 4px; }
+/* With the script running, questions away from reading height step back */
+.fq.is-live .fq-item:not(.is-near):not([open]) summary { color: var(--fq-dim); }
+@media (hover: hover) { .fq.is-live .fq-item summary:hover { color: var(--fq-ink); } }
+/* Plus that folds into a minus */
+.fq-x { position: relative; width: clamp(18px, 1.9vw, 26px); aspect-ratio: 1; margin-top: calc((clamp(1.375rem, 3.1vw, 2.375rem) * 1.1 - clamp(18px, 1.9vw, 26px)) / 2); }
+.fq-x::before, .fq-x::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1.5px); height: 3px; background: currentColor; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.fq-x::after { transform: rotate(90deg); }
+.fq-item[open]:not(.is-closing) .fq-x::after { transform: rotate(0deg); }
+.fq-a { overflow: hidden; }
+.fq-a p { margin: 0; padding: 6px 0 clamp(22px, 3vw, 36px); max-width: 38rem; font-size: var(--step-1); line-height: 1.5; color: var(--fq-body); }
+.fq-more { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 10px; justify-items: start; }
+.fq-more-sub { margin: 0 0 8px; font-size: var(--step-1); line-height: 1.4; color: var(--fq-dim); max-width: 30rem; }
+.fq-more p { margin: 0; }
+@media (max-width: 560px) { .fq-a p { font-size: 1.1875rem; } }
+@media (prefers-reduced-motion: reduce) { .fq-item summary, .fq-x::before, .fq-x::after { transition: none; } }
