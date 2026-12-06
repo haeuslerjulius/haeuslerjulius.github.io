@@ -3,14 +3,24 @@
 // Der Flug hängt an der Scrollposition: window.gxDrone = {L:{vw,vh,dcx,dcy,dw,hover,mx,my,ex,ey,gx0,gy0,gs}, p, op, update()}.
 import * as THREE from './three.module.min.js';   // three.js r160, MIT-Lizenz (Kopf der Datei)   // three.js r160, MIT-Lizenz (Kopf der Datei)
 
+// Rechner ohne Grafikchip rechnen 3D im Hauptprozessor: jedes Bild der Drohne kostet dort eine Viertelsekunde und hält die ganze Seite an.
+// Dort gilt dasselbe wie ohne WebGL: die Seite kommt ohne die 3D-Drohne aus.
+function softwareGL(renderer) {
+  try {
+    const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+  } catch (e) { return false; }
+}
+
 (function () {
   const S = (window.gxDrone = window.gxDrone || {});
   const canvas = document.getElementById('gxDrone3d');
   if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  } catch (e) { canvas.style.display = 'none'; S.drawn = true; dispatchEvent(new Event('gx:drone')); return; }   // ohne WebGL: der Ladezustand wartet nicht auf die Drohne
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
+    if (softwareGL(renderer)) throw 0;
+  } catch (e) { if (renderer) renderer.dispose(); canvas.style.display = 'none'; S.drawn = true; dispatchEvent(new Event('gx:drone')); return; }   // ohne WebGL: der Ladezustand wartet nicht auf die Drohne
 
   const D2R = Math.PI / 180, FOV = 30, W_EFF = 190;
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
