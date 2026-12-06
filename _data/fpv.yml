@@ -67,7 +67,7 @@ receipt:
 # One quiet sentence between the printer and the three steps (nothing moves there). lead is white, text is grey.
 pause:
   lead: "Ein Preis. Ein Ansprechpartner."
-  text: "Ich plane die Route, fliege und schneide jeden Film selbst."
+  text: "Von der Anfrage bis zur Lieferung sprechen Sie mit dem, der fliegt."
 
 # Section with the floor plan: photos are single viewpoints, the flight is one line through the house.
 idea:

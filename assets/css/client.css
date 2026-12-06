@@ -388,7 +388,7 @@
    the second half in grey. Nothing here moves. */
 .c-pause { background: #1D1D1F; color: #fff; padding-block: clamp(88px, 17vh, 168px); }
 .c-pause p { margin: 0; max-width: 21em; font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.01em; color: #8b9390; text-wrap: balance; }
-.c-pause b { font-weight: inherit; color: #fff; }
+.c-pause b { display: block; font-weight: inherit; color: #fff; }   /* the grey sentence always starts on its own line */
 
 /* ---------- Ablauf: the three steps, told by a phone and the drone ---------- */
 /* Ablauf: a phone and the drone tell the three steps while you scroll (script: assets/js/fpv-ablauf.js, 3D on one canvas).
