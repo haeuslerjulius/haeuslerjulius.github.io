@@ -344,3 +344,25 @@
 .gx:not(.gx-on) .gx-film { position: relative; width: min(100% - 32px, 1120px); aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 6px; }
 .gx:not(.gx-on) .gx-still-film { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .gx:not(.gx-on) .gx-cap { position: static; opacity: 1; width: min(100% - 32px, 1120px); margin: 12px auto 0; padding: 0; text-shadow: none; }
+
+/* ---------- FPV page: loading state of the opening scene ----------
+   Same family as the loaders on /me/, the game and the CV: thin signal-yellow line, small condensed caps, plain percentage, real progress.
+   .gx-loading is set by the one-line script in fpv.html (together with gx-on) and taken away by the loader script below the stage.
+   The cover has the stage's own background, so opening it reads as the scene fading in, in one go. The lines of text above the goggles
+   stand in front of the cover and appear as soon as their fonts are in (.gx-type). Nothing here shows without JavaScript or with reduced motion. */
+.gx-load { display: none; }
+.gx-loading .gx-load { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding-top: 12%; background: radial-gradient(60% 46% at 50% 56%, #1b1c20 0%, rgba(27,28,32,0) 100%), var(--stage); transition: opacity .4s ease; }
+.gx-loading .gx-load.is-done { opacity: 0; pointer-events: none; }
+.gx-load-in { width: min(280px, 60vw); opacity: 0; animation: gx-load-in .25s .25s forwards; }   /* a visit from the cache is done before this shows */
+.gx-load.is-done .gx-load-in { animation: none; opacity: 1; transition: none; }
+.gx-load-in p { display: flex; justify-content: space-between; margin: 0 0 10px; font-family: var(--font-display); font-stretch: 75%; font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; color: #c3c9c6; font-variant-numeric: tabular-nums; }
+.gx-load-line { height: 2px; background: rgba(255,255,255,.14); overflow: hidden; }
+.gx-load-line i { display: block; height: 100%; background: var(--signal); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s ease; }
+@keyframes gx-load-in { to { opacity: 1; } }
+.gx-loading .gx-text { z-index: 7; }
+.gx-on:not(.gx-type) .gx-text { visibility: hidden; }
+.gx-on.gx-type .gx-text { animation: gx-type-in .4s ease both; }
+@keyframes gx-type-in { from { opacity: 0; } }
+/* The two lens windows show a small version of the film still (16 KB) until the full one (170 KB) is in; at lens size they look the same. */
+.gx-on .gx-film::before { content: ""; position: absolute; inset: 0; background: url("../fpv/final-s.jpg") center / cover; transition: filter .4s; }
+.gx-on .gx-film.is-lens::before { filter: brightness(1.22) saturate(1.12); }   /* same lift as the full picture gets in the lens */
