@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" as="image" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/goggles.webp?v=2" fetchpriority="high">
+<link rel="preload" as="image" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/final-s.jpg" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fonts/newsreader-latin-opsz-normal.woff2" crossorigin>
+<link rel="modulepreload" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/js/three.module.min.js">
+<link rel="modulepreload" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/js/fpv-drone3d.js?v=1796594416">
+<link rel="preload" as="font" type="font/woff2" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fonts/archivo-latin-wdth-normal.woff2" crossorigin>
+<title>Immobilienvideo per Drohne · Raum Rosenheim · Julius Häusler</title>
+<meta name="description" content="Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, als Film fürs Exposé und hochkant für Social Media. Raum Rosenheim.">
+<meta property="og:title" content="Immobilienvideo per Drohne · Raum Rosenheim">
+<meta property="og:description" content="Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, als Film fürs Exposé und hochkant für Social Media. Raum Rosenheim.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://xn--huslair-5wa.de/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/">
+<link rel="canonical" href="https://xn--huslair-5wa.de/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/">
+<link rel="icon" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/apple-touch-icon.png" sizes="180x180">
+<meta property="og:image" content="https://xn--huslair-5wa.de/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/css/fonts.css?v=1796594416">
+<link rel="stylesheet" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/css/site.css?v=1796594416">
+<link rel="stylesheet" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/css/client.css?v=1796594416">
+</head>
+<body class="client has-gx">
+<a class="skip" href="#main">Zum Inhalt</a>
+
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/">Julius Häusler · FPV</a>
+    <nav aria-label="Abschnitte">
+      <a href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/#paket">Paket</a>
+      <a href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/#ablauf">Ablauf</a>
+      <a href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/#fragen">Fragen</a>
+      <a class="bar-cta" href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/#anfrage">Anfragen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+
+
+
+<section class="gx" id="gx" aria-label="Einstieg: Blick durch die Videobrille in den Film">
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('gx').className+=' gx-on gx-loading'</script>
+  <div class="gx-stage" id="gxStage">
+    <div class="gx-head" id="gxHead">
+      <h1><span>Ein Flug. </span><span>Das ganze Haus. </span><span>Ohne Schnitt.</span></h1>
+    </div>
+    <canvas class="gx-drone3d" id="gxDrone3d" aria-hidden="true"></canvas>
+    <img class="gx-goggles" id="gxGoggles" src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/goggles.webp?v=2" width="2120" height="1197" alt="Videobrille, Blick in die beiden Sichtfenster" decoding="async" fetchpriority="high">
+    <div class="gx-glow" id="gxGlowL" aria-hidden="true"></div>
+    <div class="gx-glow" id="gxGlow" aria-hidden="true"></div>
+    <div class="gx-film is-lens" id="gxFilmL" aria-hidden="true"><img src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/final.jpg" alt="" fetchpriority="low"></div>
+    <div class="gx-film" id="gxFilm">
+      <img src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/final.jpg" alt="Drohnenflug: Anflug auf ein Einfamilienhaus im Bau" fetchpriority="low">
+      
+    </div>
+    <div class="gx-video" id="gxVideo">
+      
+      <button type="button" class="sound-on">🔊 Ton einschalten</button>
+    </div>
+    <svg class="gx-glass" id="gxGlassL" viewBox="-130 -95 260 190" aria-hidden="true"></svg>
+    <svg class="gx-glass" id="gxGlass" viewBox="-130 -95 260 190" aria-hidden="true"></svg>
+    <p class="gx-cap" id="gxCap"><b>Einfamilienhaus im Bau</b> · 66 Sekunden, ein Flug, kein Schnitt</p>
+    <div class="gx-text" id="gxText">
+      <p class="label">Für Makler, Bauträger und Eigentümer · Raum Rosenheim</p>
+      <p class="gx-lead">Ich fliege mit der Drohne durch Ihre Immobilie.</p>
+      <p class="gx-sub">Ein durchgehender Film durch alle Räume, fürs Exposé und für Social Media. Zum Festpreis, geliefert in 7&nbsp;Werktagen.</p>
+    </div>
+    <div class="gx-hint" id="gxHint"><span>Scrollen und den Beispielfilm ansehen</span><svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <!-- Ladezustand: liegt über der Bühne, bis Brille, Filmbild, Schriften und Drohne da sind (Skript direkt unter der Bühne). Nur mit gx-loading sichtbar. -->
+    <div class="gx-load" id="gxLoad" role="progressbar" aria-label="Seite lädt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="gx-load-in">
+        <p><span>Lädt</span><span id="gxLoadN">0&nbsp;%</span></p>
+        <div class="gx-load-line"><i id="gxLoadBar"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // Ladezustand des Einstiegs. Die Bühne bleibt verdeckt, bis alles da ist, was man im ersten Bild sieht; dann erscheint sie in einem Zug.
+  // Der Fortschritt ist echt: jedes Teil zählt mit seinem Gewicht (etwa seiner Dateigröße), sobald es geladen ist.
+  // Nötig sind Brille, kleines Filmbild, beide Schriften und der Aufbau der Bühne. Auf die 3D-Drohne wartet die Bühne danach höchstens 1,5 s;
+  // kommt sie später, blendet sie sich selbst ein. Spätestens nach 8 s, oder sobald jemand scrollt, geht die Bühne auf, mit dem, was da ist.
+  // window.fpvStageReady und das Ereignis "fpv:stage-ready" melden das Öffnen (der Film beginnt erst dann zu laden).
+  (function(){
+    var sec=document.getElementById('gx'), box=document.getElementById('gxLoad');
+    if(!sec||!box||!sec.classList.contains('gx-loading')){window.fpvStageReady=true;return;}
+    var bar=document.getElementById('gxLoadBar'), num=document.getElementById('gxLoadN'), total=0, got=0, need=0, shown=0, raf=0, over=false, armed=false, capT, graceT;
+    function count(){
+      raf=0; var t=over?1:total?got/total:0; shown+=(t-shown)*.18; if(t-shown<.004) shown=t;
+      num.textContent=Math.round(shown*100)+'\u00a0%';
+      if(shown<t) raf=requestAnimationFrame(count);
+    }
+    function draw(){
+      var t=over?1:got/total;
+      bar.style.transform='scaleX('+t+')'; box.setAttribute('aria-valuenow',Math.round(t*100));
+      if(!raf) raf=requestAnimationFrame(count);
+    }
+    function check(){
+      if(!armed||over) return;
+      if(got>=total) open();
+      else if(!need&&!graceT) graceT=setTimeout(open,1500);
+    }
+    function part(w,extra){
+      total+=w; if(!extra) need++; var hit=false;
+      return function(){if(hit) return; hit=true; got+=w; if(!extra) need--; draw(); check();};
+    }
+    function open(){
+      if(over) return; over=true; clearTimeout(capT); clearTimeout(graceT); removeEventListener('scroll',onScroll);
+      draw();
+      window.fpvStageReady=true; try{dispatchEvent(new Event('fpv:stage-ready'));}catch(e){}
+      sec.classList.add('gx-type'); box.classList.add('is-done');
+      setTimeout(function(){sec.classList.remove('gx-loading');box.hidden=true;},460);
+    }
+    function onScroll(){if(window.pageYOffset>24) open();}
+    function image(el,cb){
+      if(!el) return cb();
+      function ok(){if(el.decode) el.decode().then(cb,cb); else cb();}
+      if(el.complete) ok(); else {el.addEventListener('load',ok);el.addEventListener('error',cb);}
+    }
+    function font(spec,cb){if(document.fonts&&document.fonts.load) document.fonts.load(spec).then(cb,cb); else cb();}
+    // Schriften: Sobald die Überschriftenschrift da ist (höchstens 2,5 s), erscheinen die Zeilen über der Brille, schon während der Rest lädt.
+    var type=function(){sec.classList.add('gx-type');}, f1=part(9), f2=part(13);
+    font('800 1em Archivo',function(){f1();type();});
+    font('1em Newsreader',f2);
+    setTimeout(type,2500);
+    image(document.getElementById('gxGoggles'),part(9));
+    [].forEach.call(sec.querySelectorAll('.gx-film img'),function(im){   // die große Fassung des Filmbilds erst zeigen, wenn sie ganz da ist (sie baut sich sonst unscharf auf)
+      if(im.complete) return; im.style.visibility='hidden';
+      var show=function(){im.style.visibility='';}; im.addEventListener('load',show); im.addEventListener('error',show);
+    });
+    // Vom Filmbild genügt fürs erste Bild die kleine Fassung (final-s.jpg, liegt per CSS in beiden Sichtfenstern); die große lädt dahinter weiter.
+    var small=new Image(); small.src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/final-s.jpg"; image(small,part(2));
+    // Aufbau der Bühne (fpv-intro.js setzt gx-ready) und erstes Bild der 3D-Drohne (fpv-drone3d.js meldet "gx:drone")
+    var placed=part(2), drone=part(18,true), G=window.gxDrone;
+    if(sec.classList.contains('gx-ready')) placed();
+    else if(window.MutationObserver) new MutationObserver(function(m,o){if(sec.classList.contains('gx-ready')){o.disconnect();placed();}}).observe(sec,{attributes:true,attributeFilter:['class']});
+    else placed();
+    if(G&&G.drawn) drone(); else addEventListener('gx:drone',drone);
+    armed=true; check();
+    capT=setTimeout(open,8000);
+    addEventListener('scroll',onScroll,{passive:true});
+  })();
+  </script>
+</section>
+
+<section class="c-hero">
+  <div class="wrap c-hero-grid">
+    <div class="c-hero-text">
+      <h2 class="c-who-head">Für alle, die im Raum Rosenheim ein Haus oder eine Wohnung verkaufen oder vermieten.</h2>
+      <p class="lede">Eine handtellergroße Drohne fliegt in einer einzigen Kamerafahrt durch alle Räume. Ihre Interessenten sehen Grundriss, Licht und Übergänge, bevor sie zur Besichtigung kommen. Zum Festpreis, geliefert in 7&nbsp;Werktagen.</p>
+    </div>
+    <div class="c-offer">
+      <p class="c-offer-price"><s>490&nbsp;€</s> <b>0&nbsp;€</b></p>
+      <p class="c-offer-note">Kostenlos für die ersten drei Kunden</p>
+      <div class="c-offer-btns">
+        <a class="btn btn-solid" href="https://wa.me/491772383924?text=Hallo%20Julius%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20Immobilienvideo%20per%20Drohne.%0AOrt%20%2F%20Adresse%3A%20%0AWohnfl%C3%A4che%20%28ca.%20m%C2%B2%29%3A%20%0AWunschtermin%3A%20%0AIch%20bin%3A%20Makler%20%2F%20Bautr%C3%A4ger%20%2F%20Eigent%C3%BCmer" target="_blank" rel="noopener">Per WhatsApp anfragen</a>
+        <a class="btn" href="mailto:haeuslerjulius@icloud.com?subject=Anfrage%20Immobilienvideo%20per%20Drohne&amp;body=Hallo%20Julius%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20ein%20Immobilienvideo%20per%20Drohne.%0AOrt%20%2F%20Adresse%3A%20%0AWohnfl%C3%A4che%20%28ca.%20m%C2%B2%29%3A%20%0AWunschtermin%3A%20%0AIch%20bin%3A%20Makler%20%2F%20Bautr%C3%A4ger%20%2F%20Eigent%C3%BCmer%0A">Per E-Mail anfragen</a>
+      </div>
+    </div>
+    <div class="c-facts">
+      <div>
+        <h3 class="label">Für wen</h3>
+        <dl class="c-who">
+          <div><dt>Makler</dt><dd>die ein Objekt vermarkten</dd></div>
+          <div><dt>Bauträger</dt><dd>die einen Neubau verkaufen</dd></div>
+          <div><dt>Eigentümer</dt><dd>die selbst verkaufen oder vermieten</dd></div>
+          </dl>
+      </div>
+      <div>
+        <h3 class="label">Was Sie bekommen</h3>
+        <dl class="c-who">
+          <div><dt>Ein Film</dt><dd>45 bis 90 Sekunden, ohne Schnitt</dd></div>
+          <div><dt>Zwei Formate</dt><dd>quer fürs Exposé, hoch für Social Media</dd></div>
+          <div><dt>Lieferung</dt><dd>in 7&nbsp;Werktagen, bereit zum Hochladen</dd></div>
+          </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec c-idea" id="vergleich">
+  <div class="wrap c-idea-grid">
+    <div class="c-idea-text">
+      <p class="label">Der Unterschied</p>
+      <h2>Fotos zeigen Räume.<br>Der Flug zeigt den Weg.</h2>
+      <p class="sub">Ein Foto pro Raum verrät nicht, wie man von der Haustür auf die Terrasse kommt. Eine einzige Kamerafahrt schon.</p>
+    </div>
+    <svg class="c-plan" viewBox="0 0 600 430" role="img" aria-label="Grundriss: Fotos zeigen einzelne Standpunkte, der Flug verbindet alle Räume in einer Linie von der Haustür bis zur Terrasse">
+      <rect class="pl-floor" x="60" y="40" width="380" height="340"/>
+      <rect class="pl-terrace" x="440" y="200" width="130" height="180"/>
+      <g class="pl-wall">
+        <path d="M60 40H440M60 40V380M60 380H110M160 380H440M440 40V240M440 320V380"/>
+        <path d="M60 200H118M166 200H220M220 40V148M220 192V250M220 302V380M220 140H326M374 140H440"/>
+      </g>
+      <g class="pl-name">
+        <text x="76" y="64">Küche</text><text x="76" y="224">Diele</text><text x="238" y="164">Wohnen</text><text x="238" y="64">Schlafen</text><text x="456" y="224">Terrasse</text>
+      </g>
+      <g class="pl-photo">
+        <circle cx="92" cy="170" r="7"/><circle cx="92" cy="350" r="7"/><circle cx="410" cy="350" r="7"/><circle cx="410" cy="70" r="7"/><circle cx="540" cy="352" r="7"/>
+      </g>
+      <path id="pl-route" class="pl-route" d="M135 424C135 350 150 300 142 205C136 150 112 122 142 96C176 68 200 126 222 170C250 216 300 150 350 174C402 198 326 300 382 300C412 300 430 282 446 280C482 278 506 290 528 312"/>
+      <circle class="pl-end" cx="528" cy="312" r="5"/>
+      <g class="pl-drone"><circle r="9"/><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear"><mpath href="#pl-route"/></animateMotion></g>
+      <text class="pl-start" x="150" y="420">Haustür</text>
+    </svg>
+  </div>
+</section>
+
+<section class="sec" id="formate">
+  
+  <div class="wrap c-social">
+    <div class="c-social-text">
+      <header class="sec-head">
+        <p class="label">Hochformat</p>
+        <h2>Dasselbe Haus als Kurzvideo fürs Handy</h2>
+        <p class="sub">Sie erhalten denselben Flug auch im Hochformat, passend für Instagram, Facebook und TikTok. Die Version ist im Preis enthalten, ein zweiter Drehtermin entfällt.</p>
+      </header>
+    </div>
+    <figure class="phone">
+      <div class="phone-stage">
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="ph-video has-poster is-loading">
+            
+            <button type="button" class="sound-on">🔊 Ton einschalten</button>
+          </div>
+          <div class="ph-shade" aria-hidden="true"></div>
+          <div class="ph-status" aria-hidden="true">
+            <span>9:41</span><span class="ph-island"></span>
+            <span class="ph-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".4"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="1.6"/><rect x="23.5" y="4" width="2" height="4" rx="1" opacity=".5"/></svg></span>
+          </div>
+          <div class="ph-actions" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.7-8-10.6C4 7 6 5 8.5 5c1.6 0 2.8.8 3.5 2 .7-1.2 1.9-2 3.5-2C18 5 20 7 20 9.9c0 5.9-8 10.6-8 10.6z"/></svg>836</span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0-6.9 12.1L4 20l4-1.1A8 8 0 1 0 12 4z"/></svg>41</span>
+            <span><svg viewBox="0 0 24 24"><path d="M5 11V9.5A2.5 2.5 0 0 1 7.5 7H18m-3-3 3 3-3 3M19 13v1.5a2.5 2.5 0 0 1-2.5 2.5H6m3 3-3-3 3-3"/></svg>37</span>
+            <span><svg viewBox="0 0 24 24"><path d="M20 4 4 10.5l6.5 2.6L13.5 20zM10.5 13.1 20 4"/></svg>17</span>
+            <span><svg viewBox="0 0 24 24"><path d="M8 9.5h8M5 14.5h14"/></svg></span>
+            <span class="ph-thumb"></span>
+          </div>
+          <div class="ph-caption" aria-hidden="true">
+            <p class="ph-user"><span class="ph-avatar"></span><b>ihr_maklerbüro</b><span class="ph-follow">Folgen</span></p>
+            <p class="ph-text">Neu im Angebot 🏡 Einmal durch alle Räume, in einem Flug.</p>
+          </div>
+          <div class="ph-progress" aria-hidden="true"><span></span></div>
+          <div class="ph-nav" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>
+            <span class="ph-nav-on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="#fff" stroke="none"/><path d="M10 9l5 3-5 3z" fill="#1d2023" stroke="none"/></svg></span>
+            <svg viewBox="0 0 24 24"><path d="M20 4 4 10.5l6.5 2.6L13.5 20zM10.5 13.1 20 4"/></svg>
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <span class="ph-me"></span>
+          </div>
+        </div>
+      </div>
+      </div>
+      <figcaption>Beispielansicht: so kann der Film auf Ihrem Kanal aussehen.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec pq" id="paket">
+  
+  <div class="wrap pq-grid">
+    <div class="pq-text">
+      <p class="label">Paket</p>
+      <h2>Drohnenflug durchs Haus</h2>
+      <p class="sub">Ein Festpreis, alles drin. Kostenlos für die ersten drei Kunden, danach 490&nbsp;€.</p>
+      <div class="pq-why">
+        <h3>Warum kostenlos?</h3>
+        <p>Ich stehe am Anfang und brauche Referenzen. Sie bekommen das volle Paket, ohne Abstriche. Dafür bitte ich Sie um drei Dinge:</p>
+        <ol><li>Ich darf den Film als Referenz zeigen, hier und auf Instagram.</li><li>Sie sagen mir ehrlich, was gut war und was nicht.</li><li>Sind Sie zufrieden, empfehlen Sie mich weiter.</li></ol>
+      </div>
+      <div class="c-actions"><a class="btn btn-solid" href="https://wa.me/491772383924?text=Hallo%20Julius%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20Immobilienvideo%20per%20Drohne.%0AOrt%20%2F%20Adresse%3A%20%0AWohnfl%C3%A4che%20%28ca.%20m%C2%B2%29%3A%20%0AWunschtermin%3A%20%0AIch%20bin%3A%20Makler%20%2F%20Bautr%C3%A4ger%20%2F%20Eigent%C3%BCmer" target="_blank" rel="noopener">Per WhatsApp anfragen</a><a class="btn c-btn-light" href="mailto:haeuslerjulius@icloud.com?subject=Anfrage%20Immobilienvideo%20per%20Drohne&amp;body=Hallo%20Julius%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20ein%20Immobilienvideo%20per%20Drohne.%0AOrt%20%2F%20Adresse%3A%20%0AWohnfl%C3%A4che%20%28ca.%20m%C2%B2%29%3A%20%0AWunschtermin%3A%20%0AIch%20bin%3A%20Makler%20%2F%20Bautr%C3%A4ger%20%2F%20Eigent%C3%BCmer%0A">Per E-Mail</a></div>
+    </div>
+    <div class="pq-col">
+      <div class="pq-print">
+        <div class="pq-sheet rc">
+          <div class="rc-head">
+            <p class="rc-brand">Julius Häusler · FPV</p>
+            <h3 class="rc-title"><span>Drohnenflug</span><span>durchs Haus</span></h3>
+            <p class="rc-meta">Immobilienvideo per Drohne<br>Raum Rosenheim</p>
+          </div>
+          <p class="rc-cap"><span>Im Paket enthalten</span><span>9 Pos.</span></p>
+          <ul class="rc-items"><li>Ein Flug, 45–90 Sekunden</li><li>Querformat in 4K, fürs Exposé</li><li>Hochformat für Social Media</li><li>Ruhiges Bild, natürliche Farben</li><li>Vertonung</li><li>Ihr Logo am Ende</li><li>Eine Korrekturrunde</li><li>Lieferung in 7 Werktagen</li><li>Anfahrt bis 30&nbsp;km inklusive</li></ul>
+          <div class="rc-sum">
+            <div><span>Regulärer Preis</span><span>490&nbsp;€</span></div>
+            <div><span>Kostenlos für die ersten drei Kunden</span><span>−490&nbsp;€</span></div>
+          </div>
+          <div class="rc-total"><span>Ihr Preis</span><b>0&nbsp;€</b></div>
+          <p class="rc-note">Endpreis: Als Kleinunternehmer berechne ich keine Umsatzsteuer. Größere Objekte und Gewerbe auf Anfrage.</p>
+          <div class="rc-stub">
+            <p class="rc-stub-top"><b>Freiflug</b><span class="rc-seats" aria-hidden="true"><i></i><i></i><i></i></span></p>
+            <p class="rc-route"><span>Haustür</span><i></i><span>Terrasse</span></p>
+            <p class="rc-stub-line"><span>Nonstop, ohne Schnitt</span><span>Noch 3 von 3 frei</span></p>
+            
+            <div class="rc-scan" hidden>
+              <a class="rc-qr" href="https://wa.me/491772383924?text=Hallo%20Julius%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20Immobilienvideo%20per%20Drohne.%0AOrt%20%2F%20Adresse%3A%20%0AWohnfl%C3%A4che%20%28ca.%20m%C2%B2%29%3A%20%0AWunschtermin%3A%20%0AIch%20bin%3A%20Makler%20%2F%20Bautr%C3%A4ger%20%2F%20Eigent%C3%BCmer" target="_blank" rel="noopener" aria-label="Per WhatsApp anfragen"></a>
+              <p><b>Scannen oder antippen</b><span>Anfrage per WhatsApp</span><span class="rc-code">1 Flug · 0 Schnitte · 7 Werktage</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="pq-layer pq-front" aria-hidden="true">
+          <div class="pq-img"><div class="pq-cut"><img src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/printer.webp?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"><img class="pq-lit" src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/printer-lit.webp?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"></div>
+            <span class="pq-lcd" data-ready="Bereit" data-busy="Druckt" data-done="Angebot fertig"><b>Bereit</b><i></i></span>
+            <span class="pq-shade"></span>
+          </div>
+        </div>
+        <div class="pq-layer pq-back" aria-hidden="true">
+          <div class="pq-img"><img src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/printer.webp?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"><img class="pq-lit" src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/printer-lit.webp?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="c-pause" aria-label="Kurz gesagt">
+  <div class="wrap">
+    <p><b>Ein Preis. Ein Ansprechpartner.</b> Von der Anfrage bis zur Lieferung sprechen Sie mit dem, der fliegt.</p>
+  </div>
+</section>
+
+<section class="ab" id="ablauf" data-film="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/final.jpg" data-face="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/me/portrait.jpg" data-reel="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/fpv/reel.jpg?v=2">
+  <div class="ab-stage">
+    <canvas class="ab-canvas" id="abCanvas" aria-hidden="true"></canvas>
+    <div class="ab-copy">
+      <header class="ab-head">
+        <p class="label">Ablauf</p>
+        <h2>Drei Schritte bis zum fertigen Film</h2>
+      </header>
+      <div class="ab-frame" aria-hidden="true"></div>
+      <ol class="ab-steps">
+        <li><i class="ab-bar"><b></b></i><div class="ab-body"><span class="ab-when">Heute</span><h3>Anfrage</h3><p>Schreiben Sie mir per WhatsApp oder E-Mail: Adresse, Wohnfläche, Wunschtermin. Ich melde mich innerhalb von 24 Stunden.</p></div></li>
+        <li><i class="ab-bar"><b></b></i><div class="ab-body"><span class="ab-when">ca. 1 Woche später</span><h3>Flugtag</h3><p>Ich bin ein bis zwei Stunden vor Ort. Licht an, Türen offen, Personen und Haustiere außerhalb der Flugroute: mehr brauche ich nicht.</p></div></li>
+        <li><i class="ab-bar"><b></b></i><div class="ab-body"><span class="ab-when">bis 7 Werktage danach</span><h3>Lieferung</h3><p>Innerhalb von 7 Werktagen bekommen Sie den Film quer fürs Exposé und hochkant fürs Handy, bereit zum Hochladen.</p></div></li>
+        
+      </ol>
+    </div>
+  </div>
+  <script type="application/json" id="abData">{"chat":{"clock":"18:42","name":"Julius Häusler","sub":"Immobilienvideo","day":"Heute","input":"Nachricht","ask":["Musterstraße 12, Rosenheim","140 m² Wohnfläche","Am liebsten nächsten Samstag"],"ask_time":"18:42","reply":["Samstag passt.","Ich bin um 10 Uhr bei Ihnen."],"reply_time":"19:05"},"lock":{"day":"Samstag","clock":"10:00","clock2":"11:40","cal_app":"Kalender","cal_when":"10:00","cal_title":"Flugtag","cal_text":"Julius Häusler ist ein bis zwei Stunden vor Ort.","msg_app":"Nachricht","msg_when":"jetzt","msg_title":"Julius Häusler","msg_text":"Fertig, alles im Kasten. Ihr Film kommt in den nächsten Tagen."},"film":{"wide":"Querformat","wide_ratio":"fürs Exposé"},"reel":{"clock":"9:41","title":"Reels","user":"julius.haeusler","follow":"Folgen","caption":"Neubau Höhensteig, ein Flug ohne Schnitt","audio":"♪ Originalton · julius.haeusler"}}</script>
+  <script>/* reserve the tall stage before the 3D script arrives, so the page below does not jump */
+  (function(){var s=document.getElementById('ablauf');if(s&&window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('ab-on');})();</script>
+</section>
+
+<section class="sec c-faq-sec" id="fragen">
+  <div class="wrap c-faq-grid">
+    <header class="sec-head c-faq-head">
+      <h2>FAQs</h2>
+      <p class="sub">Ihre Frage ist nicht dabei? Schreiben Sie mir, ich antworte innerhalb von 24&nbsp;Stunden.</p>
+      <p><a class="btn btn-solid" href="https://wa.me/491772383924?text=Hallo%20Julius%2C%20kurze%20Frage%3A%20" target="_blank" rel="noopener">Frage per WhatsApp</a></p>
+    </header>
+    <div class="c-faq">
+      <details><summary>Was bedeutet FPV?</summary><p>First Person View, also Ich-Perspektive: Ich steuere eine kleine Drohne mit einer Videobrille, als säße ich selbst darin. So fliegt sie in einem Zug durch Türen, Flure und Treppenhäuser. Eine gewöhnliche Kameradrohne kann das nicht.</p></details><details><summary>Ist das im Haus sicher?</summary><p>Ich fliege drinnen mit einer kleinen Drohne, deren Propeller rundum abgedeckt sind. Die Route plane ich vorab, und ich fliege nur, wenn niemand im Weg ist. Für den Fall der Fälle bin ich mit einer Drohnen-Haftpflichtversicherung versichert.</p></details><details><summary>Das Haus ist bewohnt. Geht das trotzdem?</summary><p>Ja. Vorher räumen wir persönliche Dinge aus dem Bild, und wer im Haus ist, bleibt außerhalb der Flugroute. Spiegel und große Glasflächen plane ich in die Route ein. Jemand muss mir aufschließen, dabei sein müssen Sie nicht.</p></details><details><summary>Geht das auch draußen?</summary><p>Ja. Der Flug beginnt in der Regel draußen und führt durch die Haustür ins Haus, wenn das Wetter ruhig ist. Ich habe den EU-Drohnenführerschein (Kompetenznachweis A1/A3) und kläre vor dem Termin, was an Ihrem Standort erlaubt ist. Große Luftaufnahmen vom Grundstück biete ich derzeit nicht an.</p></details><details><summary>Geht das auch im Rohbau?</summary><p>Ja. Der Film oben ist in einem Haus im Bau entstanden. Für Bauträger eignet sich das gut, um Baufortschritt und Raumgefühl früh zu zeigen.</p></details><details><summary>Wie weit im Voraus muss ich buchen?</summary><p>Am besten etwa eine Woche vorher. Ich fliege nachmittags und am Wochenende.</p></details><details><summary>Ist der Preis ein Endpreis?</summary><p>Ja. Als Kleinunternehmer berechne ich keine Umsatzsteuer, der angegebene Preis ist der Endpreis. Sie bekommen eine Rechnung. Anfahrt bis 30 km um Rosenheim ist inklusive, bis 60 km kommen pauschal 30&nbsp;€ dazu.</p></details><details><summary>Gibt es Musik?</summary><p>Ich vertone den Film mit eigenen Aufnahmen und frei nutzbaren Klängen, die Sie auch für Anzeigen verwenden dürfen. Oder Sie bekommen ihn ohne Ton und legen Ihre eigene Musik darunter.</p></details><details><summary>Kann mein Logo in den Film?</summary><p>Ja. Ihr Logo und Ihre Kontaktdaten kommen auf Wunsch ans Ende des Films, ohne Aufpreis.</p></details><details><summary>Was umfasst die Korrekturrunde?</summary><p>Änderungen am Schnitt: Länge, Farbe, Ton und Texte. Ein neuer Flug ist nicht enthalten, den biete ich auf Anfrage an.</p></details><details><summary>Wem gehören die Aufnahmen?</summary><p>Sie bekommen die Nutzungsrechte für die Vermarktung des Objekts. Ich darf den Film als Referenz zeigen, wenn Sie nichts dagegen haben.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="c-final" id="anfrage">
+  <div class="wrap c-final-in">
+    <p class="label">Anfrage</p>
+    <h2>Termin für Ihr Objekt anfragen</h2>
+    <p class="c-final-sub">Adresse, Wohnfläche und Wunschtermin genügen. Antwort innerhalb von 24&nbsp;Stunden.</p>
+    <div class="c-actions"><a class="btn btn-solid" href="https://wa.me/491772383924?text=Hallo%20Julius%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20Immobilienvideo%20per%20Drohne.%0AOrt%20%2F%20Adresse%3A%20%0AWohnfl%C3%A4che%20%28ca.%20m%C2%B2%29%3A%20%0AWunschtermin%3A%20%0AIch%20bin%3A%20Makler%20%2F%20Bautr%C3%A4ger%20%2F%20Eigent%C3%BCmer" target="_blank" rel="noopener">Per WhatsApp anfragen</a><a class="btn c-btn-light" href="mailto:haeuslerjulius@icloud.com?subject=Anfrage%20Immobilienvideo%20per%20Drohne&amp;body=Hallo%20Julius%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20ein%20Immobilienvideo%20per%20Drohne.%0AOrt%20%2F%20Adresse%3A%20%0AWohnfl%C3%A4che%20%28ca.%20m%C2%B2%29%3A%20%0AWunschtermin%3A%20%0AIch%20bin%3A%20Makler%20%2F%20Bautr%C3%A4ger%20%2F%20Eigent%C3%BCmer%0A">Per E-Mail anfragen</a></div>
+    <div class="c-pilot">
+      <img src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/me/portrait.jpg" alt="Julius Häusler" width="160" height="160" loading="lazy">
+      <div>
+        <p class="label">Ihr Pilot</p>
+        <h3>Julius Häusler</h3>
+        <p>Ich bin Julius Häusler, 18, aus Stephanskirchen. Ich fliege Drohnen mit Videobrille, seit ich 15 bin, und habe bei den SOCCACUP-Jugendturnieren in Regensburg und Rovinj Videos und Fotos produziert. Ihr Ansprechpartner bin ich selbst: Ich plane, fliege und schneide jeden Film persönlich.</p>
+        <ul class="tags"><li>EU-Drohnenführerschein A1/A3</li><li>Drohnen-Haftpflicht versichert</li><li>Angemeldetes Gewerbe</li><li>Raum Rosenheim</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-contact">
+      <p class="label">Kontakt</p>
+      <p class="mail"><span class="copy-text">haeuslerjulius@icloud.com</span> <button type="button" class="copy" data-copy="haeuslerjulius@icloud.com" data-done="Kopiert">Kopieren</button></p>
+      <p><a href="https://wa.me/491772383924?text=Hallo%20Julius%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20Immobilienvideo%20per%20Drohne.%0AOrt%20%2F%20Adresse%3A%20%0AWohnfl%C3%A4che%20%28ca.%20m%C2%B2%29%3A%20%0AWunschtermin%3A%20%0AIch%20bin%3A%20Makler%20%2F%20Bautr%C3%A4ger%20%2F%20Eigent%C3%BCmer" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:haeuslerjulius@icloud.com?subject=Anfrage%20Immobilienvideo%20per%20Drohne">E-Mail schreiben</a></p>
+      <p class="foot-legal"><a href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/me/">Über mich</a> · <a href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/impressum/">Impressum</a> · <a href="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/datenschutz/">Datenschutz</a></p>
+    </div>
+  </div>
+</footer>
+<script src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/js/site.js?v=1796594416" defer></script>
+<script>/* top bar: only while the opening film is in view */
+(function(){var gx=document.getElementById('gx'),bar=document.querySelector('.bar'),root=document.documentElement;if(!gx||!bar||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){var r=e[e.length-1];root.classList.toggle('bar-off',!r.isIntersecting&&r.boundingClientRect.top<0);}).observe(gx);})();
+</script>
+<script src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/js/fpv-intro.js?v=1796594416" defer></script>
+<script type="module" src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/js/fpv-drone3d.js?v=1796594416"></script>
+<script src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/js/qrcode.min.js?v=1796594416" defer></script>
+<script src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/js/fpv-printer.js?v=1796594416" defer></script>
+<script type="module" src="/haeuslerjulius/haeuslerjulius.github.io/claude-psi-lab/b/assets/js/fpv-ablauf.js?v=1796594416" onerror="var s=document.getElementById('ablauf');if(s)s.classList.remove('ab-on')"></script>
+</body>
+</html>

@@ -1,0 +1,537 @@
+/* Client page /fpv/ and the legal pages. Builds on site.css. */
+
+.client .bar nav { align-items: center; }
+.bar nav .bar-cta { background: var(--signal); color: var(--on-signal); padding: 7px 16px; line-height: 1.2; white-space: nowrap; border-radius: 4px; text-decoration: none; font-weight: 600; }
+.bar nav .bar-cta:hover { background: var(--ink); color: var(--bench); text-decoration: none !important; }
+@media (max-width: 520px) { .client .bar nav a:not(.bar-cta):not(:first-child) { display: none; } .client .bar-in { justify-content: space-between; flex-wrap: nowrap; } .client .mark { display: inline; font-size: .95rem; } }
+
+.c-hero { padding-block: clamp(28px, 6vw, 64px) clamp(40px, 7vw, 72px); border-bottom: 1px solid var(--rule); }
+.c-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.c-from { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.c-from b { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: var(--step-1); color: var(--ink); }
+.c-for { color: var(--muted); }
+
+.c-three { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(16px, 3vw, 28px); }
+.c-three .panel { display: grid; gap: 8px; align-content: start; margin-top: 0; }
+.c-three h2 { font-size: var(--step-1); }
+.c-three p { line-height: 1.45; }
+@media (max-width: 760px) { .c-three { grid-template-columns: minmax(0, 1fr); } }
+
+.c-package { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px clamp(24px, 5vw, 64px); align-items: start; }
+.c-package .sec-head { margin-bottom: 0; }
+.c-price { font-family: var(--font-mono); color: var(--muted); }
+.c-price b { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: var(--step-3); color: var(--ink); line-height: 1; }
+@media (max-width: 760px) { .c-package { grid-template-columns: minmax(0, 1fr); } }
+.c-checks { list-style: none; margin: 0; padding: 0; display: grid; }
+.c-checks li { position: relative; padding: 10px 0 10px 1.8em; border-top: 1px solid var(--rule); line-height: 1.4; }
+.c-checks li:first-child { border-top: 0; padding-top: 0; }
+.c-checks li:first-child::before { top: 0; }
+.c-checks li::before { content: "✓"; position: absolute; left: 0; top: 10px; font-family: var(--font-mono); font-weight: 600; color: var(--good); }
+
+.c-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(16px, 3vw, 28px); }
+.c-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; }
+.c-steps h3 { font-size: var(--step-1); margin-bottom: 6px; }
+.c-steps p { line-height: 1.45; }
+.c-num { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--signal); color: var(--on-signal); font-family: var(--font-mono); font-weight: 600; }
+@media (max-width: 760px) { .c-steps { grid-template-columns: minmax(0, 1fr); } }
+
+.c-faq { display: grid; max-width: 46rem; border-top: 1px solid var(--rule); }
+.c-faq details { border-bottom: 1px solid var(--rule); padding-block: 14px; }
+.c-faq summary { cursor: pointer; font-family: var(--font-display); font-stretch: 105%; font-weight: 700; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.c-faq summary::-webkit-details-marker { display: none; }
+.c-faq summary::after { content: "+"; font-family: var(--font-mono); color: var(--muted); }
+.c-faq details[open] summary::after { content: "−"; }
+.c-faq details p { margin-top: 10px; line-height: 1.5; max-width: 40rem; }
+.c-creds { margin-top: 24px; }
+
+.c-cta { margin-top: 0; }
+.c-cta-sub { display: block; margin-top: 8px; color: color-mix(in srgb, var(--on-band) 70%, transparent); max-width: 32rem; }
+.c-btn-light { border-color: var(--on-band); color: var(--on-band); }
+.c-btn-light:hover { background: var(--on-band); color: var(--band); }
+.c-who { margin-top: 20px; color: var(--muted); max-width: 40rem; }
+
+
+
+/* Legal pages */
+.legal h2 { font-size: var(--step-1); margin-top: 1.8em; }
+.legal address { font-style: normal; }
+.legal .todo { background: color-mix(in srgb, var(--signal) 30%, transparent); padding: 0 4px; border-radius: 2px; }
+
+.c-price s, .c-from s { color: var(--muted); font-weight: 400; text-decoration-thickness: 2px; }
+.c-price s { font-size: var(--step-1); margin-right: 6px; }
+.c-intro { font-family: var(--font-mono); font-size: var(--step--1); color: var(--signal-ink); font-weight: 600; }
+.c-bundle { margin-top: 18px; display: grid; gap: 6px; }
+.c-bundle-price b { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: var(--step-2); }
+
+
+.c-pk-actions { margin-top: 14px; }
+.c-creds-top { margin-top: 14px; }
+.c-about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 24px; align-items: center; margin-top: 28px; max-width: 46rem; }
+.c-about img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); }
+.c-about p { line-height: 1.5; }
+.c-about .label { margin-bottom: 6px; }
+.c-about-more { margin-top: 8px; font-family: var(--font-mono); font-size: var(--step--1); }
+@media (max-width: 480px) { .c-about { grid-template-columns: minmax(0, 1fr); } .c-about img { width: 96px; height: 96px; } }
+
+/* FAQ: heading left (sticky), questions right */
+.c-faq-sec { background: var(--sheet); }
+.c-faq-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px clamp(32px, 6vw, 80px); align-items: start; }
+.c-faq-head { position: sticky; top: 84px; margin-bottom: 0; }
+.c-faq-head .btn { margin-top: 6px; }
+.c-faq-grid .c-faq { max-width: none; }
+.c-faq details[open] summary { color: var(--signal-ink); }
+@media (max-width: 760px) { .c-faq-grid { grid-template-columns: minmax(0, 1fr); } .c-faq-head { position: static; } }
+
+/* Final call to action over the still */
+.c-final { --img-h: clamp(600px, 62vw, 820px); position: relative; overflow: hidden; color: var(--on-band); background: var(--band); padding-block: calc(var(--img-h) * .57) clamp(64px, 10vw, 110px); }
+/* The house photo sits at the top, clearly visible, and fades into the band colour so the card below sits on the same dark as the footer */
+.c-final::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--img-h); background: linear-gradient(180deg, rgba(14,17,16,.30) 0%, rgba(14,17,16,.08) 22%, rgba(14,17,16,.15) 48%, rgba(29,29,31,.8) 74%, var(--band) 97%), url("../fpv/final.jpg") center 42% / cover; }
+@media (max-width: 760px) {
+  /* Phones: shorter photo area, zoomed in on the house, text starts below it */
+  .c-final { --img-h: 470px; padding-top: calc(var(--img-h) * .6); }
+  .c-final::before { background-size: 100% 100%, auto 132%; background-position: 0 0, 57% 80%; }
+}
+.c-final-in { position: relative; z-index: 2; display: grid; gap: 14px; justify-items: start; }
+.c-final .label { color: var(--signal); }
+.c-final h2 { font-size: var(--step-4); font-stretch: 125%; font-weight: 900; line-height: .95; letter-spacing: -.03em; max-width: 13ch; color: #fff; }
+.c-final-sub { font-size: var(--step-1); max-width: 34rem; color: rgba(255,255,255,.85); }
+.c-final .c-actions { margin-top: 8px; }
+
+/* Pilot card */
+.c-about-sec { border-bottom: 0; }
+.c-pilot { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px clamp(20px, 4vw, 40px); align-items: center; max-width: 52rem; padding: clamp(20px, 4vw, 36px); background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.c-pilot img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--bench), 0 0 0 6px var(--signal); }
+.c-pilot h3 { font-size: var(--step-2); margin: 2px 0 10px; }
+.c-pilot p { line-height: 1.55; }
+.c-pilot .tags { margin-top: 14px; }
+@media (max-width: 560px) { .c-pilot { grid-template-columns: minmax(0, 1fr); padding: 38px 24px 40px; } .c-pilot img { width: 110px; height: 110px; } }
+
+/* Pilot card inside the dark final section */
+.c-final .c-pilot { margin-top: clamp(56px, 9vw, 104px); justify-self: stretch; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); color: var(--on-band); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.c-final .c-pilot .label { color: var(--signal); }
+.c-final .c-pilot h3 { color: #fff; }
+.c-final .c-pilot p { color: rgba(255,255,255,.84); }
+.c-final .c-pilot img { box-shadow: 0 0 0 4px rgba(10,12,12,.9), 0 0 0 6px var(--signal); }
+.c-final .c-pilot .tags li { background: transparent; border-color: rgba(255,255,255,.26); color: rgba(255,255,255,.9); }
+.c-final .c-about-more a { color: #fff; }
+
+
+/* Comparison of formats, directly under the film (#vergleich).
+   Wide: one table-like sheet with three columns. Narrow: one card per format. */
+.c-compare { background: var(--sheet); }
+.c-cmp { border: 1px solid var(--rule); border-radius: 6px; background: var(--bench); overflow: hidden; }
+.c-cmp ul { list-style: none; margin: 0; padding: 0; }
+.c-cmp-head, .c-cmp li { display: grid; grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr) minmax(0, 1fr); gap: 6px clamp(16px, 3vw, 36px); padding: 16px clamp(14px, 2.4vw, 24px); }
+.c-cmp-head { padding-block: 11px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--rule); }
+.c-cmp li { align-items: start; border-top: 1px solid var(--rule); }
+.c-cmp li:first-child { border-top: 0; }
+.c-cmp h3 { font-size: 1.15rem; line-height: 1.2; }
+.c-cmp h3 small { display: block; margin-top: 4px; font-family: var(--font-mono); font-stretch: normal; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.c-cmp dl { display: contents; }
+.c-cmp dl > div { min-width: 0; }
+.c-cmp dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.c-cmp dd { margin: 0; line-height: 1.45; }
+.c-cmp-no dd { color: var(--muted); }
+.c-cmp li.is-own { background: color-mix(in srgb, var(--signal) 20%, var(--sheet)); }
+.c-cmp li.is-own h3 { font-size: var(--step-1); }
+.c-cmp li.is-own h3 small { color: var(--signal-ink); font-weight: 600; }
+.c-cmp li.is-own .c-cmp-yes dd { font-weight: 600; }
+.c-cmp li.is-own .c-cmp-no dd { color: var(--ink); }
+.c-cmp-foot { margin-top: 18px; font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.c-cmp-foot a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (max-width: 760px) {
+  .c-cmp-head { display: none; }
+  .c-cmp li { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 18px; }
+  .c-cmp h3 small { display: inline; margin: 0 0 0 6px; }
+  .c-cmp dl { display: grid; gap: 8px; }
+  .c-cmp dl > div { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); align-items: baseline; }
+  .c-cmp dl > div::before { font-family: var(--font-mono); font-weight: 600; line-height: 1.45; }
+  .c-cmp-yes::before { content: "✓"; color: var(--good); }
+  .c-cmp-no::before { content: "–"; color: var(--muted); }
+}
+
+
+/* ---------- Type system for the client pages ----------
+   Two families (Archivo for headings and interface, Newsreader for reading text),
+   six sizes (--step--1 … --step-4), three weights (400, 600, 800; the page headline alone is 900) and one heading width (112%).
+   site.css uses a monospace label font for the portfolio; client pages don't. */
+.client { --font-mono: var(--font-display); --step-4: clamp(2.1rem, 5.4vw, 4.25rem); }
+.client .label { letter-spacing: .06em; }
+.client .mark { font-size: var(--step-0); font-stretch: 112%; font-weight: 800; }
+.client .bar nav, .client .btn, .client .tags li, .client .copy, .client .sound-on, .client .foot-legal { font-size: var(--step--1); }
+.client .panel > .tab { font-size: var(--step--1); letter-spacing: .06em; }
+.client .mail { font-size: var(--step-2); }
+@media (max-width: 520px) { .client .mail { font-size: var(--step-1); } }
+/* Notes and captions are reading text */
+.c-from, .c-intro, .c-cmp-foot, .phone figcaption { font-family: var(--font-body); font-size: var(--step-0); }
+.c-from b, .c-bundle-price b { font-weight: 800; }
+.c-price b { font-size: var(--step-4); font-stretch: 112%; font-weight: 800; }
+.c-final h2 { font-stretch: 112%; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.c-faq summary { font-size: var(--step-0); font-stretch: 100%; font-weight: 600; }
+.c-faq summary::after { font-size: var(--step-1); font-weight: 400; line-height: 1; }
+.c-cmp-head, .c-cmp h3 small { font-size: var(--step--1); font-weight: 600; letter-spacing: .06em; }
+.c-cmp h3 { font-size: var(--step-1); }
+
+/* Pilot credit directly under the first film */
+/* Text block under the film: on the left who it is for and what it is, on the right the price with the two ways to ask,
+   underneath one quiet line about the pilot. Everything sits on the same left edge; on narrow screens it is one column. */
+.c-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; column-gap: clamp(32px, 6vw, 88px); row-gap: clamp(28px, 4vw, 44px); align-items: start; }
+.c-hero-text { display: grid; gap: 14px; }
+.c-hero .lede { font-size: var(--step-1); line-height: 1.45; max-width: 38rem; text-wrap: pretty; }
+.c-who-head { font-size: var(--step-2); max-width: 34rem; }
+.c-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(32px, 6vw, 88px); border-top: 1px solid var(--rule); padding-top: clamp(20px, 2.6vw, 28px); }
+.c-facts .label { font-size: var(--step--1); font-stretch: normal; line-height: 1.4; }
+.c-who { margin: 8px 0 0; display: grid; gap: 4px; color: var(--ink); max-width: none; }
+.c-who div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 0 12px; align-items: baseline; line-height: 1.45; }
+.c-who dt { font-family: var(--font-display); font-weight: 600; color: var(--ink); }
+.c-who dd { margin: 0; }
+@media (max-width: 820px) { .c-facts { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+.c-offer { display: grid; gap: 6px; border-left: 1px solid var(--rule); padding-left: clamp(24px, 3vw, 40px); }
+.c-offer-price { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: var(--step-3); line-height: 1; color: var(--ink); }
+.c-offer-price s { font-size: var(--step-1); font-weight: 400; color: var(--muted); text-decoration-thickness: 2px; margin-right: 6px; }
+.c-offer-note { color: var(--muted); }
+.c-offer-btns { display: grid; gap: 10px; margin-top: 14px; }
+.c-offer-btns .btn { text-align: center; padding-block: 12px; }
+@media (max-width: 820px) {
+  .c-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .c-offer { border-left: 0; padding-left: 0; }
+  .c-offer-btns { max-width: 26rem; }
+}
+
+/* Vertical film: text + a drawn phone playing it like a Reel. Generic interface on purpose: no app logos. */
+.c-social { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px clamp(32px, 6vw, 80px); align-items: center; }
+/* Wide screens: the phone sits on the left, so the page alternates right, left, right. Phones keep text first. */
+@media (min-width: 760px) { .c-social { grid-template-columns: auto minmax(0, 1fr); } .c-social > :last-child { order: -1; } }
+.c-social .sec-head { margin-bottom: 0; }
+.phone { margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.phone figcaption { max-width: min(76vw, 300px); font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); text-align: center; }
+
+.phone-body { width: min(76vw, 300px); padding: 9px; border-radius: 48px; background: #0d0f0f; box-shadow: 0 0 0 2px #2b302e, 0 24px 60px rgba(0,0,0,.28); }
+.phone-screen { container-type: inline-size; position: relative; aspect-ratio: 9 / 19.5; border-radius: 39px; overflow: hidden; background: #111; color: #fff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; isolation: isolate; }
+/* The film fills the whole screen up to the rounded corners (9:16 film in a 9:19.5 screen: full height, sides cropped) */
+.ph-video { position: absolute; inset: 0; }
+.ph-video iframe { position: absolute; top: 0; left: 50%; height: 100%; width: 121.9cqw; transform: translateX(-50%); border: 0; }
+.ph-video .sound-on { top: 40%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; font-size: 3.8cqw; padding: 2.4cqw 4cqw; z-index: 5; }
+.ph-shade { position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(rgba(0,0,0,.28), transparent 12%, transparent 62%, rgba(0,0,0,.55) 88%, rgba(0,0,0,.7)); }
+.ph-status { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 4.2cqw 8cqw 0 9cqw; font-size: 4.4cqw; font-weight: 600; pointer-events: none; }
+.ph-island { width: 30cqw; height: 8.6cqw; border-radius: 99px; background: #000; }
+.ph-sys { display: flex; align-items: center; gap: 1.4cqw; }
+.ph-sys svg { height: 3.6cqw; width: auto; fill: #fff; }
+.ph-actions { position: absolute; right: 1.6cqw; bottom: 15.5%; z-index: 2; width: 13cqw; display: grid; gap: 3.4cqw; justify-items: center; pointer-events: none; }
+.ph-actions span { display: grid; justify-items: center; gap: .8cqw; font-size: 3.4cqw; font-weight: 500; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+.ph-actions svg { width: 8.2cqw; height: 8.2cqw; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ph-thumb { width: 7.6cqw; height: 7.6cqw; border-radius: 1.8cqw; border: .6cqw solid #fff; background: url("../fpv/share.jpg") center / cover; margin-top: 1.4cqw; }
+.ph-caption { position: absolute; left: 4cqw; right: 18cqw; bottom: 14.6%; z-index: 2; display: grid; gap: 2cqw; pointer-events: none; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+.ph-caption p { margin: 0; }
+.ph-user { display: flex; align-items: center; gap: 2.4cqw; font-size: 4cqw; }
+.ph-avatar { width: 8.4cqw; height: 8.4cqw; border-radius: 50%; background: url("../fpv/share.jpg") 30% center / cover; flex: none; box-shadow: 0 0 0 .4cqw rgba(255,255,255,.25); }
+.ph-follow { border: 1px solid rgba(255,255,255,.75); border-radius: 2.2cqw; padding: .6cqw 2.8cqw; font-size: 3.5cqw; font-weight: 600; }
+.ph-text { font-size: 3.6cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-progress { position: absolute; left: 4cqw; right: 4cqw; bottom: 11.4%; height: .5cqw; border-radius: 1cqw; background: rgba(255,255,255,.3); z-index: 2; overflow: hidden; }
+.ph-progress span { display: block; height: 100%; width: 0; background: #fff; transition: width .3s linear; }   /* width is set by site.js from the film's position */
+.ph-nav { position: absolute; left: 13cqw; right: 13cqw; bottom: 2.6%; z-index: 2; height: 15.6cqw; border-radius: 99px; background: rgba(28,31,34,.86); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); display: flex; justify-content: space-around; align-items: center; padding: 0 2cqw; pointer-events: none; }
+.ph-nav svg { width: 7cqw; height: 7cqw; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ph-nav-on { display: grid; place-items: center; width: 15cqw; height: 10.6cqw; border-radius: 99px; background: rgba(255,255,255,.16); }
+.ph-me { width: 7.2cqw; height: 7.2cqw; border-radius: 50%; background: linear-gradient(135deg, var(--signal), #e07b39); position: relative; }
+.ph-me::after { content: ""; position: absolute; right: -.6cqw; bottom: -.2cqw; width: 2cqw; height: 2cqw; border-radius: 50%; background: #ff3040; }
+@media (max-width: 759px) { .c-social { grid-template-columns: minmax(0, 1fr); } }
+
+/* Yellow slab behind the phone so it stands out from the bench.
+   The phone is taller than the slab and overlaps it at the top and bottom. */
+.phone-stage { --over: clamp(18px, 3vw, 28px); margin-block: var(--over); padding-inline: clamp(22px, 5vw, 56px); border-radius: 28px; background: var(--signal); display: grid; justify-items: center; }
+.phone-stage .phone-body { margin-block: calc(var(--over) * -1); box-shadow: 0 0 0 2px #2b302e, 0 26px 50px rgba(0,0,0,.38); }
+@media (max-width: 759px) { .phone { width: 100%; } .phone-stage { justify-self: stretch; } }
+
+/* ---------- Floor plan: photos are points, the flight is a line ---------- */
+.c-idea-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(28px, 5vw, 72px); align-items: center; }
+.c-idea h2 { font-size: var(--step-3); }
+.c-idea .sub { margin-top: 14px; }
+.c-plan { width: 100%; height: auto; display: block; overflow: visible; }
+.pl-floor { fill: var(--paper, #F7F7F5); }
+.pl-terrace { fill: none; stroke: var(--rule); stroke-width: 2; stroke-dasharray: 7 7; }
+.pl-wall path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: square; }
+.pl-name text, .pl-start { font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; fill: var(--muted); }
+.pl-photo circle { fill: var(--muted); }
+.pl-route { fill: none; stroke: var(--signal); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.pl-end { fill: var(--signal); }
+.pl-drone circle { fill: var(--ink); stroke: var(--signal); stroke-width: 4; }
+@media (prefers-reduced-motion: reduce) { .pl-drone { display: none; } }
+@media (max-width: 759px) { .c-idea-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Paket: the receipt is printed while you scroll ----------
+   The receipt (.pq-sheet) is ordinary page content and scrolls up as usual. The printer is one render (assets/fpv/printer.webp)
+   in two layers that stick to the bottom of the window: .pq-back lies behind the sheet, .pq-front (everything below the paper
+   slot) in front of it. So whatever is still "inside" the printer is covered, and scrolling back feeds the sheet in again.
+   No script moves anything; fpv-printer.js only writes the small display, fades in the paper's reflection on the lid and draws the code.
+   Browsers without container units show the receipt alone, without the printer (the @supports block below). */
+/* Dark surfaces of the client pages share one colour: #1D1D1F (stages, closing band, footer) */
+.client { --band: #1D1D1F; }
+.pq { --stage: #1D1D1F; background: var(--stage); color: #EDEFEC; border-bottom: 0; }
+.pq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(24px, 4vw, 56px); align-items: start; }
+.pq-text { position: sticky; z-index: 4; top: max(84px, calc(50vh - 270px)); display: grid; gap: 16px; justify-items: start; padding-bottom: 48px; }
+.pq-text .label { color: #9aa3a0; }
+.pq-text h2 { font-size: var(--step-3); color: #fff; }
+.pq-text .sub { color: #c3c9c6; max-width: 28rem; }
+/* Why the intro flights are free and what is asked in return (words: _data/fpv.yml, intro_why) */
+.pq-why { display: grid; gap: 8px; max-width: 28rem; border-top: 1px solid rgba(255,255,255,.16); padding-top: 16px; color: #c3c9c6; font-size: .9375rem; line-height: 1.45; }
+.pq-why h3 { font-size: var(--step-0); color: #fff; }
+.pq-why ol { list-style: none; counter-reset: ask; display: grid; gap: 6px; padding: 0; margin: 0; }
+.pq-why li { counter-increment: ask; display: grid; grid-template-columns: 1.4em minmax(0, 1fr); }
+.pq-why li::before { content: counter(ask); font-family: var(--font-mono); font-size: .8125em; line-height: 1.8; color: #9aa3a0; }
+.pq-text .btn-solid:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.pq-sheet { position: relative; z-index: 2; width: min(100%, 520px); margin-inline: auto; box-sizing: border-box; }
+.pq-layer { display: none; }
+@supports (container-type: inline-size) and (overflow: clip) {
+  .pq { padding-bottom: 0; overflow-x: clip; }
+  .pq-col { container-type: inline-size; }
+  .pq-print {
+    --paper-frac: .50375; --img-ratio: .4375; --slot-frac: .36054;   /* measured from the render: sheet width / picture width, picture height / width, slot lip / picture height */
+    --lcd-l: 55.377%; --lcd-t: 67.76%; --lcd-w: 15.81%; --lcd-h: 7.032%;   /* the display on the front, in the picture */
+    --sw: 78cqw;                                   /* sheet width */
+    --iw: calc(var(--sw) / var(--paper-frac));     /* picture width: the sheet fills the slot */
+    --ih: calc(var(--iw) * var(--img-ratio));
+    --slot: calc(var(--ih) * var(--slot-frac));    /* from the top of the picture down to the front lip of the slot */
+    padding-top: var(--slot);
+    display: flex; flex-direction: column;         /* flex: the layers' negative margins must add up, not collapse */
+  }
+  .pq-sheet { width: var(--sw); }
+  /* Both layers have the same box and the same margins, so they stick and stop at exactly the same place.
+     The front one takes no room in the flow (its bottom margin pulls the next layer back up). */
+  /* --sink: how far the picture reaches below the window's bottom edge while it sticks, so more of the sheet fits above it.
+     17 % of the picture's height would put the printer's base on the edge; 19px (half a centimetre) less leaves a strip of
+     floor under it. The rest of the floor comes into view when the section scrolls on. */
+  .pq-layer { --sink: calc(var(--ih) * .17 - 19px); display: block; position: sticky; bottom: calc(var(--sink) * -1); height: var(--ih); margin-top: calc(var(--slot) * -1); pointer-events: none; }
+  .pq-front { z-index: 3; margin-bottom: calc(var(--slot) - var(--ih)); }
+  .pq-back { z-index: 1; }
+  /* One column: the sheet is as wide as the printer's body allows, so the whole printer stays inside the window
+     (the body is 68.85 % of the picture's width, the sheet 50.375 %: body = sheet x 1.367; 6px of air on each side). */
+  @media (max-width: 860px) { .pq-print { --body-frac: .6885; --sw: min((100cqw - 12px) * var(--paper-frac) / var(--body-frac), 460px); } }
+}
+.pq-img { position: absolute; top: 0; left: 50%; width: var(--iw); height: var(--ih); margin-left: calc(var(--iw) / -2); }
+.pq-img img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; }
+/* Front layer: only what is in front of the paper; the rest comes from the back layer, so the soft edges are not doubled.
+   The floor in the picture fades to nothing, so the sheet behind it gets a cover in the exact stage colour (the background
+   of .pq-cut): with it the floor in front of the sheet looks the same as the floor beside it. .pq-cut is a real box with
+   hidden overflow, not a clip-path: browsers snap such a box to whole pixels, so its sides cannot leave a hairline. */
+.pq-front .pq-cut { --side: calc((var(--iw) - var(--sw)) / 2 - 3px); --top: calc(var(--slot) - 1px); position: absolute; top: var(--top); bottom: 0; left: var(--side); right: var(--side); overflow: hidden; background: var(--stage); }
+.pq-front .pq-cut img { inset: auto; top: calc(var(--top) * -1); left: calc(var(--side) * -1); width: var(--iw); height: var(--ih); }
+.pq-lit { opacity: var(--lit, 0); }   /* same render, lit by the sheet standing in the slot */
+/* contact shadow where the sheet leaves the slot: lies on the paper */
+.pq-shade { position: absolute; left: calc(50% - var(--sw) / 2); width: var(--sw); bottom: calc(100% - var(--slot)); height: calc(var(--ih) * .1); background: linear-gradient(to top, rgba(8,9,10,.34), rgba(8,9,10,.1) 38%, rgba(8,9,10,0)); opacity: var(--lit, 0); }
+.pq-lcd { position: absolute; left: var(--lcd-l); top: var(--lcd-t); width: var(--lcd-w); height: var(--lcd-h); display: flex; align-items: center; justify-content: space-between; gap: .6em; padding: 0 .7em; box-sizing: border-box;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: calc(var(--ih) * .034); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1; color: #cfe3ee; white-space: nowrap; }
+.pq-lcd b { font-weight: 600; }
+.pq-lcd i { font-style: normal; font-variant-numeric: tabular-nums; }
+/* The sheet is a till receipt: one typewriter face, dashed rules, the price as the last and biggest line. */
+.rc { --rc-ink: #1a1b1c; --rc-dash: repeating-linear-gradient(90deg, var(--rc-ink) 0 6px, transparent 6px 11px);
+  padding: 34px 28px 40px; padding: 34px clamp(20px, 7cqw, 44px) 40px; background: #fbfbf8; color: var(--rc-ink);
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .9375rem; line-height: 1.5;
+  /* serrated tear-off edge at the top, as cut by the printer */
+  -webkit-mask: conic-gradient(from -45deg at 50% 5px, transparent 90deg, #000 0) 0 0 / 10px 100%;
+          mask: conic-gradient(from -45deg at 50% 5px, transparent 90deg, #000 0) 0 0 / 10px 100%; }
+.rc p, .rc ul { margin: 0; padding: 0; }
+.rc-head { text-align: center; padding-bottom: 20px; }
+.rc-brand { font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.rc-title { margin: 12px 0 12px; font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: 1.8rem; font-size: clamp(1.3rem, 7.5cqw, 2.55rem); line-height: .9; letter-spacing: -.02em; text-transform: uppercase; }
+.rc-title span { display: block; white-space: nowrap; transform: skewX(-9deg); }   /* each line slanted around its own centre, so both stay centred */
+.rc-meta { font-size: .8125rem; line-height: 1.45; text-transform: uppercase; letter-spacing: .06em; }
+.rc-cap, .rc-sum, .rc-total, .rc-note { background: var(--rc-dash) 0 0 / 100% 1.5px no-repeat; }
+.rc-cap { display: flex; justify-content: space-between; gap: 12px; padding: 18px 0 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .8125rem; }
+.rc-items { list-style: none; padding-bottom: 14px; }
+.rc-items li { padding: 1px 0; }
+.rc-sum { display: grid; gap: 2px; padding: 12px 0; }
+.rc-sum > div, .rc-total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.rc-sum span:last-child { white-space: nowrap; font-weight: 600; }
+.rc-total { padding: 14px 0 12px; background-size: 100% 3px; background-image: linear-gradient(var(--rc-ink) 0 0); }
+.rc-total span { font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 1.125rem; }
+.rc-total b { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: 2.6rem; font-size: clamp(2.2rem, 13cqw, 3.4rem); line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
+.rc-note { padding-top: 12px; font-size: .75rem; line-height: 1.5; }
+/* Tear-off stub under the price: the free flight as a boarding pass, then the code that opens WhatsApp */
+.rc-stub { margin-top: 22px; padding-top: 22px; background: radial-gradient(circle, var(--rc-ink) 1.3px, transparent 1.6px) 0 0 / 9px 3px repeat-x; }
+.rc-stub-top, .rc-stub-line, .rc-route { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.rc-stub-top b { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: 1.5rem; line-height: 1; letter-spacing: -.01em; text-transform: uppercase; transform: skewX(-9deg); transform-origin: 0 100%; }
+.rc-seats { display: flex; gap: 6px; }
+.rc-seats i { width: 15px; height: 15px; border: 2px solid var(--rc-ink); box-sizing: border-box; }
+.rc-seats i.is-taken { background: var(--rc-ink); }
+.rc-route { margin-top: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.rc-route i { flex: 1; height: 9px; background: linear-gradient(var(--rc-ink) 0 0) 0 50% / calc(100% - 6px) 1.5px no-repeat, conic-gradient(from 240deg at 100% 50%, var(--rc-ink) 60deg, transparent 0) 100% 50% / 9px 9px no-repeat; }
+.rc-stub-line { margin-top: 4px; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+.rc-stub-line + .rc-scan { margin-top: 18px; }
+.rc-scan { display: flex; align-items: center; gap: 18px; }
+.rc-scan[hidden] { display: none; }
+.rc-qr { flex: none; display: block; width: 148px; height: 148px; }
+.rc-qr svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+.rc-scan p { display: grid; gap: 2px; font-size: .8125rem; line-height: 1.4; text-transform: uppercase; letter-spacing: .06em; }
+.rc-scan b { font-weight: 600; }
+.rc-code { margin-top: 10px; font-size: .75rem; }
+@media (max-width: 860px) {
+  .pq-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .pq-text { position: relative; top: auto; padding-bottom: 0; }
+  .rc { font-size: .875rem; padding-inline: 18px; }
+  .rc-stub-line { font-size: .6875rem; letter-spacing: .02em; white-space: nowrap; }
+  .rc-scan { gap: 14px; }
+  .rc-qr { width: 132px; height: 132px; }
+  .rc-scan p { font-size: .75rem; letter-spacing: .03em; }
+}
+/* Phones: the sheet is narrow there (see --sw above), so its type follows the sheet's width: the longest list line
+   (32 characters) still fits on one line. Sizes in em from here on, and the code stands above its caption. */
+@supports (container-type: inline-size) and (overflow: clip) {
+  @media (max-width: 640px) {
+    .rc { font-size: min(calc(var(--sw) * .0468), .9375rem); padding: 28px calc(var(--sw) * .042) 34px; }
+    .rc-head { padding-bottom: 16px; }
+    .rc-brand, .rc-meta, .rc-cap { font-size: .93em; }
+    .rc-title { font-size: calc(var(--sw) * .086); margin: 10px 0; }
+    .rc-total span { font-size: 1.2em; }
+    .rc-total b { font-size: calc(var(--sw) * .15); }
+    .rc-note, .rc-code { font-size: .88em; }
+    .rc-stub-top b { font-size: 1.6em; }
+    .rc-stub-line { font-size: .84em; flex-wrap: wrap; gap: 0 12px; }
+    .rc-scan { flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+    .rc-qr { width: min(calc(var(--sw) * .5), 148px); height: min(calc(var(--sw) * .5), 148px); }
+    .rc-scan p { font-size: .88em; justify-items: center; }
+  }
+}
+
+/* ---------- Pause between Paket and Ablauf ----------
+   Two scroll scenes in a row need air and a change of colour between them: one still sentence on a band a step lighter
+   than the stages, set like a headline, the first sentence in white, the second in grey. Nothing here moves. */
+.c-pause { background: #2C2C2F; padding-block: clamp(88px, 17vh, 168px); }
+.c-pause p { margin: 0; max-width: 21em; font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.01em; color: #9aa19e; text-wrap: balance; }
+.c-pause b { display: block; font-weight: inherit; color: #fff; }   /* the grey sentence always starts on its own line */
+
+/* ---------- Ablauf: the three steps, told by a phone and the drone ---------- */
+/* Ablauf: a phone and the drone tell the three steps while you scroll (script: assets/js/fpv-ablauf.js, 3D on one canvas).
+   .ab is a tall section, .ab-stage sticks to the window; the canvas fills the stage and the scene is framed to .ab-frame.
+   Without .ab-on (no WebGL, reduced motion, no script) the three steps stand as a plain dark list. */
+.ab { --stage: #1D1D1F; position: relative; background: var(--stage); color: #EDEFEC; }
+.ab-stage { padding: clamp(48px, 9vw, 96px) 0; }
+.ab-canvas, .ab-frame { display: none; }
+.ab-copy { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
+.ab-head { display: grid; gap: 10px; margin-bottom: 34px; max-width: 30rem; }
+.ab-head .label { color: #9CA5A1; }
+.ab-head h2 { font-size: var(--step-3); }
+.ab-steps { list-style: none; margin: 0; padding: 0; max-width: 30rem; }
+.ab-steps li { padding: 0 0 24px; }
+.ab-bar { display: block; height: 2px; background: rgba(255,255,255,.16); margin-bottom: 18px; }
+.ab-bar b { display: block; height: 100%; background: #EDEFEC; transform-origin: 0 50%; }
+.ab-when { display: block; font-family: var(--font-display); font-stretch: 75%; font-weight: 700; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: #9CA5A1; margin-bottom: 6px; }
+.ab-steps h3 { font-size: var(--step-2); }
+.ab-steps p { color: #B9C0BD; line-height: 1.5; margin-top: 8px; }
+
+.ab-on { height: 460vh; height: 460svh; }
+/* One composition at every width: headline top left, the scene in the middle, three progress bars with the active step below.
+   .ab-frame is the free room between headline and bars; the script frames the scene to it. */
+.ab-on .ab-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
+.ab-on .ab-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; }
+.ab-on.ab-drawn .ab-canvas { opacity: 1; }
+.ab-on .ab-copy { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; padding-top: clamp(22px, 4.4vh, 44px); padding-bottom: max(clamp(22px, 4.4vh, 44px), env(safe-area-inset-bottom, 0px)); }
+.ab-on .ab-head { margin-bottom: 0; gap: 6px; max-width: none; }
+.ab-on .ab-head h2 { font-size: clamp(1.75rem, 4.8vh, 2.75rem); }
+.ab-on .ab-frame { display: block; flex: 1 1 0; min-height: 0; align-self: center; width: 100vw; visibility: hidden; pointer-events: none; }   /* as wide as the window, not as the text column */
+.ab-on .ab-steps { max-width: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12px; align-content: start; }
+.ab-on .ab-steps li { display: contents; }
+.ab-on .ab-bar { grid-row: 1; margin-bottom: 16px; }
+.ab-on .ab-bar b { transform: scaleX(0); will-change: transform; }
+.ab-on .ab-body { grid-row: 2; grid-column: 1 / -1; max-width: 40rem; opacity: 0; transition: opacity .3s ease; }
+.ab-on .ab-steps li.is-on .ab-body { opacity: 1; }
+.ab-on .ab-steps h3 { font-size: var(--step-1); }
+.ab-on .ab-steps p { font-size: 1rem; line-height: 1.42; margin-top: 6px; }
+.ab-on .ab-when { margin-bottom: 4px; }
+
+@media (max-width: 860px) {
+  .ab-on .ab-copy { justify-content: space-between; padding-top: 22px; padding-bottom: max(22px, env(safe-area-inset-bottom, 0px)); }
+  .ab-on .ab-head h2 { font-size: clamp(1.6rem, 7.4vw, 2.1rem); max-width: 30rem; }
+  .ab-on .ab-frame { position: absolute; left: 0; width: 100%; top: 100px; height: calc(100% - 100px - 200px); }
+  .ab-on .ab-steps { column-gap: 8px; min-height: 174px; }
+  .ab-on .ab-bar { margin-bottom: 14px; }
+}
+@media (max-width: 860px) and (max-height: 620px) {
+  .ab-on .ab-frame { top: 92px; height: calc(100% - 92px - 178px); }
+}
+
+/* ---------- Opening scene of /fpv/: scroll through the video goggles into the film ----------
+   .gx is a tall section, .gx-stage sticks under the top bar while you scroll through it. fpv-intro.js moves one goggles
+   image towards its right lens window and lets the film grow out of that window; fpv-drone3d.js draws the drone.
+   The class gx-on is set by a one-line script in fpv.html unless the visitor prefers reduced motion. Without it
+   (reduced motion, or no JavaScript) the headline and the film simply stand there. */
+.has-gx .bar { background: var(--bench); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* the dark stage must not shine through the bar */
+/* The bar belongs to the opening scene only: once the film has scrolled out, it slides away (class set by a short script in the client layout), and comes back when you scroll up into the film again. Everything below therefore needs no room for it. */
+.has-gx .bar { transition: transform .32s cubic-bezier(.3,.7,.2,1), visibility 0s; }
+.bar-off .has-gx .bar { transform: translateY(-101%); visibility: hidden; transition: transform .32s cubic-bezier(.4,0,.8,.4), visibility 0s .32s; }
+@media (prefers-reduced-motion: reduce) { .has-gx .bar, .bar-off .has-gx .bar { transition: none; } }
+html:has(.has-gx) { scroll-padding-top: 12px; }
+.has-gx .c-faq-head { top: 32px; }
+.gx { --stage: #1D1D1F; --bar-h: 53px; position: relative; height: 340vh; background: var(--stage); color: #EDEFEC; }
+.gx-stage { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); height: calc(100svh - var(--bar-h)); overflow: hidden; background: radial-gradient(60% 46% at 50% 56%, #29292c 0%, rgba(41,41,44,0) 100%), var(--stage); }
+.gx-goggles { position: absolute; left: 0; top: 0; width: 2120px; height: 1197px; max-width: none; transform-origin: 0 0; will-change: transform, opacity; user-select: none; pointer-events: none; }
+.gx-film { position: absolute; left: 0; top: 0; overflow: hidden; background: #0e1110; transform-origin: 50% 50%; will-change: transform, clip-path, opacity; }
+.gx-film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .4s; }   /* stands still at its exact size: the film takes over from this very picture */
+.gx-film.is-lens img { filter: brightness(1.22) saturate(1.12); }   /* the lens windows shine a little brighter than the full-screen film */
+.gx-still-film { display: none; }
+.gx-glass { position: absolute; left: 0; top: 0; width: 260px; height: 190px; margin: -95px 0 0 -130px; pointer-events: none; will-change: transform, opacity; opacity: 0; overflow: visible; }
+.gx-glow { position: absolute; left: 0; top: 0; width: 296px; height: 200px; margin: -100px 0 0 -148px; border-radius: 50%; pointer-events: none; will-change: transform, opacity; }
+.gx-glow::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(214,236,255,.95) 0%, rgba(150,205,255,.55) 34%, rgba(120,185,255,.18) 58%, rgba(120,185,255,0) 72%); opacity: .85; }
+/* The drone: a 3D model drawn live. A depth mask in the shape of the goggles hides it while it flies behind them. */
+.gx-drone3d { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 0; transform-origin: 0 0; will-change: transform, opacity; }
+.gx-on:not(.gx-ready) :is(.gx-goggles, .gx-film, .gx-glow) { visibility: hidden; }   /* nothing shows before the script has placed it */
+/* Words above the goggles, the big headline over the film at the end */
+.gx-text { position: absolute; left: 0; right: 0; top: 0; padding: clamp(18px, 4.5vh, 48px) 16px 0; text-align: center; pointer-events: none; will-change: opacity, transform; }
+.gx-text .label { color: #9aa3a0; }
+.gx-lead { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: clamp(1.7rem, 3.9vw, 3rem); line-height: 1.04; letter-spacing: -.02em; color: #fff; margin-top: 10px; text-wrap: balance; max-width: 22em; margin-inline: auto; }   /* a full sentence that says the service: two lines on a desktop */
+.gx-sub { font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.4; color: #c3c9c6; max-width: 40rem; margin: 12px auto 0; text-wrap: balance; }
+@media (max-width: 759px) { .gx-on .gx-sub { display: none; } }   /* phones: the first screen carries only the small line and the headline; the same facts follow under the film */
+.gx-head { position: absolute; left: 0; right: 0; top: 0; z-index: 3; padding: clamp(18px, 4.5vh, 44px) 16px clamp(60px, 12vh, 120px); text-align: center; background: linear-gradient(rgba(8,10,12,.62), rgba(8,10,12,.38) 55%, rgba(8,10,12,0)); opacity: 0; pointer-events: none; will-change: opacity, transform; }
+.gx-head h1 { font-size: clamp(2rem, 6.4vw, 4.6rem); font-weight: 900; line-height: 1; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.35); }   /* the one place that uses the heaviest weight */
+.gx-head h1 span { display: inline-block; margin-right: .22em; }   /* lines break between the sentences, never inside one */
+@media (max-width: 759px) { .gx-head h1 span { display: block; margin-right: 0; } }   /* phones: one sentence per line */
+.gx-hint { position: absolute; left: 0; right: 0; bottom: clamp(14px, 4vh, 34px); display: grid; justify-items: center; gap: 8px; font-family: var(--font-display); font-size: .9rem; font-weight: 600; color: #fff; pointer-events: none; will-change: opacity; }   /* faded out later, must never sit in front of the sound button */
+.gx-hint svg { color: var(--signal); animation: gx-arrow 1.5s ease-in-out infinite; }
+@keyframes gx-arrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+/* The real film: it lies over the still once the film fills the stage, and only shows while it actually plays.
+   No pointer events on the player, so scrolling over it always scrolls the page; the sound button is ours. */
+.gx-video { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* The film lies exactly on the still of the right lens window (same place, size and outline, set by fpv-intro.js). It shows while it
+   waits on its start frame (is-parked) and, once the window is as tall as the screen (is-shown), while it plays (is-open). */
+.gx-video iframe { position: absolute; border: 0; opacity: 0; transition: opacity .6s ease, filter .4s; pointer-events: none; will-change: transform, clip-path, opacity; }
+.gx-video iframe.is-parked, .gx-video.is-shown iframe.is-open.is-playing { opacity: 1; }
+.gx-video iframe.is-lens { filter: brightness(1.22) saturate(1.12); }
+.gx-video::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 18vh, 150px); background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.55)); opacity: var(--end, 0); }   /* keeps the caption readable; only on the end frame */
+.gx-video .sound-on { display: none; top: auto; left: auto; right: var(--gutter-r); bottom: clamp(14px, 3vh, 26px); }
+.gx-video.is-on iframe.is-playing ~ .sound-on { display: block; pointer-events: auto; }
+.gx-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 190px clamp(20px, calc(3vh + 6px), 32px) var(--gutter-l); font-family: var(--font-display); font-size: var(--step--1); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.5); opacity: 0; pointer-events: none; will-change: opacity; }
+.gx-cap b { font-weight: 600; }
+@media (max-width: 520px) {
+  .gx-cap { padding-right: var(--gutter-r); padding-bottom: 64px; }
+  .gx-video .sound-on { right: auto; left: var(--gutter-l); }
+  .gx-video::after { height: 150px; }
+}
+/* Without the animation: headline, then the film in the page width */
+.gx:not(.gx-on) { height: auto; }
+.gx:not(.gx-on) .gx-stage { position: relative; top: 0; height: auto; padding: 24px 0 28px; display: flex; flex-direction: column; }
+.gx:not(.gx-on) :is(.gx-goggles, .gx-glass, .gx-glow, .gx-drone3d, .gx-hint, .gx-text, .gx-video, #gxFilmL) { display: none; }
+.gx:not(.gx-on) .gx-head { position: static; opacity: 1; background: none; padding-bottom: 20px; }
+.gx:not(.gx-on) .gx-film { position: relative; width: min(100% - 32px, 1120px); aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 6px; }
+.gx:not(.gx-on) .gx-still-film { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.gx:not(.gx-on) .gx-cap { position: static; opacity: 1; width: min(100% - 32px, 1120px); margin: 12px auto 0; padding: 0; text-shadow: none; }
+
+/* ---------- FPV page: loading state of the opening scene ----------
+   Same family as the loaders on /me/, the game and the CV: thin signal-yellow line, small condensed caps, plain percentage, real progress.
+   .gx-loading is set by the one-line script in fpv.html (together with gx-on) and taken away by the loader script below the stage.
+   The cover has the stage's own background, so opening it reads as the scene fading in, in one go. The lines of text above the goggles
+   stand in front of the cover and appear as soon as their fonts are in (.gx-type). Nothing here shows without JavaScript or with reduced motion. */
+.gx-load { display: none; }
+.gx-loading .gx-load { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding-top: 12%; background: radial-gradient(60% 46% at 50% 56%, #29292c 0%, rgba(41,41,44,0) 100%), var(--stage); transition: opacity .4s ease; }
+.gx-loading .gx-load.is-done { opacity: 0; pointer-events: none; }
+.gx-load-in { width: min(280px, 60vw); opacity: 0; animation: gx-load-in .25s .25s forwards; }   /* a visit from the cache is done before this shows */
+.gx-load.is-done .gx-load-in { animation: none; opacity: 1; transition: none; }
+.gx-load-in p { display: flex; justify-content: space-between; margin: 0 0 10px; font-family: var(--font-display); font-stretch: 75%; font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; color: #c3c9c6; font-variant-numeric: tabular-nums; }
+.gx-load-line { height: 2px; background: rgba(255,255,255,.14); overflow: hidden; }
+.gx-load-line i { display: block; height: 100%; background: var(--signal); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s ease; }
+@keyframes gx-load-in { to { opacity: 1; } }
+.gx-loading .gx-text { z-index: 7; }
+.gx-on:not(.gx-type) .gx-text { visibility: hidden; }
+.gx-on.gx-type .gx-text { animation: gx-type-in .4s ease both; }
+@keyframes gx-type-in { from { opacity: 0; } }
+/* The two lens windows show a small version of the film still (16 KB) until the full one (170 KB) is in; at lens size they look the same. */
+.gx-on .gx-film::before { content: ""; position: absolute; inset: 0; background: url("../fpv/final-s.jpg") center / cover; transition: filter .4s; }
+.gx-on .gx-film.is-lens::before { filter: brightness(1.22) saturate(1.12); }   /* same lift as the full picture gets in the lens */
