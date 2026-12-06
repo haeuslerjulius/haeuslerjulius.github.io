@@ -26,6 +26,8 @@
   });
   var pR=-1,snapFrom=.85,vw,vh,stickTop=0,rCover,base,Wf,Hf,cf,start,r0,zMax,z1,portrait,ticking=false;
   function clamp(v){return v<0?0:v>1?1:v}
+  // Zum Prüfen: ?gxp=0.99 in der Adresse stellt den Einstieg fest auf diese Stelle (0 = Anfang, 1 = Ende), ohne zu scrollen.
+  var forced=(function(m){return m?Math.min(1,Math.max(0,parseFloat(m[1]))):-1})(/[?&]gxp=([0-9.]+)/.exec(location.search));
   function smooth(t){return t*t*(3-2*t)}
   function lerp(a,b,t){return a+(b-a)*t}
   function measure(){
@@ -79,6 +81,7 @@
     ticking=false;
     var rect=sec.getBoundingClientRect();
     var pt=clamp((stickTop-rect.top)/Math.max(1,sec.offsetHeight-vh));
+    if(forced>=0) pt=forced;
     // weiches Nachziehen: die Darstellung gleitet der Scrollposition hinterher, statt zu springen
     if(pR<0||Math.abs(pt-pR)<.0005) pR=pt; else {pR+=(pt-pR)*.22;ticking=true;requestAnimationFrame(render);}
     var p=pR;
@@ -103,12 +106,12 @@
     var hd=smooth(clamp((p-.91)/.08));
     head.style.opacity=hd;
     head.style.transform='translate3d(0,'+(14*(1-hd))+'px,0)';
-    // Am Ende läuft der echte Film über dem Standbild. Er startet schon vorher verdeckt (ab der Hälfte, wenn die Drohne weg ist),
-    // damit er beim Ankommen spielt. Spielt er nicht, bleibt das Standbild stehen.
+    // Am Ende läuft der echte Film über dem Standbild. Er startet verdeckt schon mit dem ersten Scrollen,
+    // damit er beim Ankommen sicher spielt (Vimeo braucht ein paar Sekunden zum Anlaufen). Spielt er nicht, bleibt das Standbild stehen.
     if(vid){
       var vo=clamp((p-.9)/.06);
       vid.style.opacity=vo; vid.classList.toggle('is-on',vo>.6);
-      if(vf&&window.fpvFilmGate) window.fpvFilmGate(vf,p>.45);
+      if(vf&&window.fpvFilmGate) window.fpvFilmGate(vf,p>.012);
     }
   }
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(render);}snapWatch();}
@@ -125,7 +128,7 @@
     clearTimeout(idleT); idleT=setTimeout(snapGo,150);
   }
   function snapGo(){
-    if(anim) return;
+    if(anim||forced>=0) return;
     if(touching){idleT=setTimeout(snapGo,150);return;}
     var b=bounds(), y=window.pageYOffset, range=b[1]-b[0], prog=(y-b[0])/range;
     if(dir<0||y>=b[1]-2) return;
