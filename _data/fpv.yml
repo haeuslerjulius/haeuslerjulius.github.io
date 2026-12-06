@@ -93,6 +93,41 @@ steps:
     when: "bis 7 Werktage danach"
     text: "Innerhalb von 7 Werktagen bekommen Sie Querformat und Hochformat, bereit zum Hochladen."
 
+# Ablauf scene: what the phone shows while the three steps play (illustration, not real data)
+steps_scene:
+  chat:
+    clock: "18:42"
+    name: "Julius Häusler"
+    sub: "FPV-Durchflug"
+    day: "Heute"
+    input: "Nachricht"
+    ask: ["Musterstraße 12, Rosenheim", "140 m² Wohnfläche", "Am liebsten nächsten Samstag"]
+    ask_time: "18:42"
+    reply: ["Samstag passt.", "Ich bin um 10 Uhr bei Ihnen."]
+    reply_time: "19:05"
+  lock:
+    day: "Samstag"
+    clock: "10:00"
+    clock2: "11:40"
+    cal_app: "Kalender"
+    cal_when: "10:00"
+    cal_title: "Flugtag"
+    cal_text: "Julius Häusler ist ein bis zwei Stunden vor Ort."
+    msg_app: "Nachricht"
+    msg_when: "jetzt"
+    msg_title: "Julius Häusler"
+    msg_text: "Fertig, alles im Kasten. Ihr Film kommt in den nächsten Tagen."
+  film:
+    wide: "Querformat"
+    wide_ratio: "16:9"
+  reel:
+    clock: "9:41"
+    title: "Reels"
+    user: "julius.haeusler"      # same handle as instagram in _config.yml
+    follow: "Folgen"
+    caption: "Neubau Höhensteig, ein Flug in einem Take"
+    audio: "♪ Originalton · julius.haeusler"
+
 faq:
   - q: "Was ist ein FPV-Durchflug?"
     a: "FPV heißt First Person View: Ich steuere eine kleine Drohne mit einer Videobrille, als säße ich selbst darin. So fliegt sie in einem Zug durch Türen, Flure und Treppenhäuser. Das geht mit einer Standard-Drohne nicht."
