@@ -106,11 +106,20 @@
     var hd=smooth(clamp((p-.91)/.08));
     head.style.opacity=hd;
     head.style.transform='translate3d(0,'+(14*(1-hd))+'px,0)';
-    // Am Ende läuft der echte Film über dem Standbild. Er startet verdeckt schon mit dem ersten Scrollen,
-    // damit er beim Ankommen sicher spielt (Vimeo braucht ein paar Sekunden zum Anlaufen). Spielt er nicht, bleibt das Standbild stehen.
+    // Der echte Film übernimmt vom Standbild, sobald das Sichtfenster so hoch ist wie der Bildschirm: ab da steht das Standbild schon in
+    // Endlage und Endgröße, nur das Fenster wächst noch. Der Film bekommt denselben Fensterausschnitt und wächst mit ihm auf das ganze Bild.
+    // Er startet verdeckt schon mit dem ersten Scrollen (Vimeo braucht ein paar Sekunden zum Anlaufen). Spielt er nicht, bleibt das Standbild stehen.
     if(vid){
-      var vo=clamp((p-.9)/.06);
-      vid.style.opacity=vo; vid.classList.toggle('is-on',vo>.6);
+      var rV=Math.max(Math.min(vw,vh)/2,Hf/2.6)*1.02, vo=clamp((r-rV)/(rV*.18));
+      vid.style.opacity=vo;
+      if(vo<=0||r*.97>=rCover) vid.style.clipPath='none';
+      else{
+        var qv=r/LENS_R, av=[];
+        for(var i=0;i<LP.length;i++) av.push((cf.x+LP[i][0]*qv).toFixed(1)+'px '+(cf.y+LP[i][1]*qv).toFixed(1)+'px');
+        vid.style.clipPath='polygon('+av.join(',')+')';
+      }
+      var end=clamp((p-.9)/.06);                        // Endbild: Verlauf unter der Bildzeile und Tonknopf
+      vid.style.setProperty('--end',end); vid.classList.toggle('is-on',end>.6);
       if(vf&&window.fpvFilmGate) window.fpvFilmGate(vf,p>.012);
     }
   }
