@@ -291,3 +291,16 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
 .has-poster { background: #0e1110 url("../fpv/share.jpg") center / cover; }
 .has-poster iframe { transition: opacity .5s ease; }
 .is-loading iframe { opacity: 0; }
+
+/* CV loading: while the turnaround frames arrive, a label with a count and a thin signal line sit at the
+   bottom of the photo. Same loader as on the other pages (2px line, condensed caps, shown only after 250 ms
+   so a cached visit never flashes it, gone in 400 ms). */
+.turn-load { position: absolute; left: 14px; right: 14px; bottom: 14px; display: grid; gap: 7px; opacity: 0; transition: opacity .4s ease; pointer-events: none; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.turn-load-row { display: flex; justify-content: space-between; font-family: var(--font-display); font-stretch: 75%; font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.turn-load-line { display: block; height: 2px; background: rgba(255,255,255,.35); }
+.turn-load-line i { display: block; height: 100%; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.turn-osd .osd-br, .turn-osd::after { transition: opacity .4s ease; }
+.turn.is-loading { cursor: progress; }
+.turn.is-loading .turn-load { opacity: 1; transition-delay: .25s; }
+.turn.is-loading .osd-br, .turn.is-loading .turn-osd::after { opacity: 0; transition-duration: 0s; }
+@media (prefers-reduced-motion: reduce) { .turn-load, .turn-load-line i { transition-duration: 0s; } }

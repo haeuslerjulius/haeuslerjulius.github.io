@@ -2,7 +2,7 @@
 <li class="card">
   <a href="{% if p.external %}{{ p.external | relative_url }}{% else %}{{ p.url | relative_url }}{% endif %}">
     <div class="card-img">
-      {% if p.cover %}<img src="{{ p.cover | relative_url }}" alt="" loading="lazy">
+      {% if p.cover %}<img src="{{ p.cover | relative_url }}" alt="" loading="lazy" decoding="async">
       {% else %}{% assign glyph = p.glyph %}{% unless glyph %}{% assign glyph = p.title | slice: 0, 2 %}{% endunless %}<span class="card-glyph" aria-hidden="true">{{ glyph }}</span>{% endif %}
     </div>
     <div class="card-body">
