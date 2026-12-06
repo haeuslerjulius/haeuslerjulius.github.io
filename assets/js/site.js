@@ -1,55 +1,81 @@
 // Turnaround: drag (or swipe) across the photo to turn. Frames are
-// assets/me/turn/01.jpg ... NN.jpg, count set in _data/me.yml (turn_frames).
+// assets/me/turn/01 ... NN (file ending in data-ext), count set in _data/me.yml (turn_frames).
+// Loading: the first frame is in the page itself and comes first. The other frames
+// follow three at a time once it is there; meanwhile the photo shows a thin line
+// and a count ("Loading 12/24"). It starts turning when every frame has arrived.
 (function () {
   var fig = document.querySelector('.turn');
   if (!fig) return;
   var n = parseInt(fig.getAttribute('data-frames'), 10) || 0;
   if (n < 2) return;
   var path = fig.getAttribute('data-path');
+  var ext = fig.getAttribute('data-ext') || 'jpg';
   var img = fig.querySelector('.turn-img');
   var readout = fig.querySelector('.turn-readout');
+  var bar = fig.querySelector('.turn-load-line i'), count = fig.querySelector('.turn-count');
   var frames = [], preload = [];
-  for (var i = 1; i <= n; i++) {
-    var src = path + (i < 10 ? '0' + i : i) + '.jpg';
-    var im = new Image();
-    im.src = src;
-    frames.push(src);
-    preload.push(im);
-  }
+  for (var i = 1; i <= n; i++) frames.push(path + (i < 10 ? '0' + i : i) + '.' + ext);
   var cur = 0;
   function show(k) {
     cur = ((k % n) + n) % n;
     img.src = frames[cur];
     if (readout) readout.textContent = 'frame ' + (cur + 1) + '/' + n + ' · ' + Math.round(cur * 360 / n) + '°';
   }
-  show(0);
 
   // Loops like a GIF. Pauses while someone drags or uses the arrow keys,
   // picks up again 2.5 s later. Stays still if the visitor prefers less motion.
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FRAME_MS = 110;
-  var auto = null, resumeT = null;
-  function play() { if (!reduce && !auto) auto = setInterval(function () { show(cur + 1); }, FRAME_MS); }
+  var auto = null, resumeT = null, onScreen = true;
+  function play() { if (!reduce && !auto && loaded === n && onScreen) auto = setInterval(function () { show(cur + 1); }, FRAME_MS); }
   function pause() { clearInterval(auto); auto = null; clearTimeout(resumeT); }
   function resumeLater() { clearTimeout(resumeT); resumeT = setTimeout(play, 2500); }
 
-  // Start looping once every frame is loaded, so it never flickers.
-  var loaded = 0;
-  preload.forEach(function (im) {
-    var done = function () { if (++loaded === n) play(); };
-    if (im.complete) done(); else { im.onload = done; im.onerror = done; }
-  });
+  var loaded = 0, next = 1, started = false;
+  function progress() {
+    if (bar) bar.style.transform = 'scaleX(' + (loaded / n) + ')';
+    if (count) count.textContent = loaded + '/' + n;
+    if (loaded < n) return;
+    fig.classList.remove('is-loading');
+    if (readout) readout.textContent = 'drag to turn';
+    play();
+  }
+  function fetchNext() {
+    if (next >= n) return;
+    var im = new Image();
+    var done = function () { loaded++; progress(); fetchNext(); };
+    im.onload = done; im.onerror = done;
+    im.src = frames[next++];
+    preload.push(im);
+  }
+  function loadRest() {
+    if (started) return;
+    started = true;
+    loaded = 1;
+    fig.classList.add('is-loading');
+    progress();
+    for (var k = 0; k < 3; k++) fetchNext();
+  }
+  // Visitors who asked their phone to save data get the other frames only when they touch the photo.
+  var saver = navigator.connection && navigator.connection.saveData;
+  function afterFirst() {
+    if (!saver) return loadRest();
+    ['pointerenter', 'pointerdown', 'focus'].forEach(function (ev) { fig.addEventListener(ev, loadRest); });
+  }
+  if (img.complete && img.naturalWidth) afterFirst();
+  else { img.addEventListener('load', afterFirst, { once: true }); img.addEventListener('error', afterFirst, { once: true }); }
 
   // Don't burn battery while the photo is off screen.
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { if (loaded === n && startX === null) play(); } else pause(); });
+      es.forEach(function (e) { onScreen = e.isIntersecting; if (onScreen) { if (startX === null) play(); } else pause(); });
     }).observe(fig);
   }
 
   var startX = null, startFrame = 0;
   var pxPerFrame = function () { return Math.max(6, fig.clientWidth / n); };
   fig.addEventListener('pointerdown', function (e) {
+    if (loaded < n) return;
     pause();
     startX = e.clientX; startFrame = cur;
     fig.classList.add('dragging');
@@ -69,6 +95,7 @@
   fig.tabIndex = 0;
   fig.setAttribute('aria-label', img.alt + '. Use left and right arrow keys or drag to turn.');
   fig.addEventListener('keydown', function (e) {
+    if (loaded < n) return;
     if (e.key === 'ArrowLeft') { pause(); show(cur - 1); resumeLater(); e.preventDefault(); }
     if (e.key === 'ArrowRight') { pause(); show(cur + 1); resumeLater(); e.preventDefault(); }
   });
@@ -296,12 +323,17 @@ function select(b) {
   function loadOne(f) {
     if (f.src) return;
     f.src = f.getAttribute('data-src');
+    loadApi();
     setup(f);
   }
   function isVisible(f) { var r = f.getBoundingClientRect(); return r.bottom > 0 && r.top < (window.innerHeight || 0); }
-  function loadDeferred() { deferred.forEach(loadOne); deferred = []; }
+  // A film marked data-lazy as well (the two on the CV, far down the page) is left alone by the timer
+  // and loads only when it comes near the screen. A page whose films are all lazy asks Vimeo for nothing until then.
+  var canWatch = 'IntersectionObserver' in window;
+  function eager(f) { return !canWatch || !f.hasAttribute('data-lazy'); }
+  function loadDeferred() { deferred = deferred.filter(function (f) { if (!eager(f)) return true; loadOne(f); return false; }); }
   if (deferred.length) {
-    setTimeout(loadDeferred, 8000);
+    if (deferred.some(eager)) setTimeout(loadDeferred, 8000);
     if ('IntersectionObserver' in window) {
       var near = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); loadOne(e.target); } });
@@ -310,6 +342,10 @@ function select(b) {
     }
   }
 
+  var asked = false;
+  function loadApi() {
+  if (asked) return;
+  asked = true;
   var s = document.createElement('script');
   s.src = 'https://player.vimeo.com/api/player.js';
   s.onload = function () {
@@ -326,4 +362,6 @@ function select(b) {
   };
   s.onerror = function () { document.querySelectorAll('.is-loading').forEach(function (b) { b.classList.remove('is-loading'); }); };
   document.head.appendChild(s);
+  }
+  if (document.querySelector('iframe[src*="player.vimeo.com"]') || deferred.some(eager)) loadApi();
 })();

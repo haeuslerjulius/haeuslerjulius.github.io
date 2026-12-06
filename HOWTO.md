@@ -74,10 +74,15 @@ Anything not tagged `builds` shows up in the Log.
 
 Phone on a tripod at chest height, stand on one marked spot, turn about 15°
 between shots: 24 photos for a full turn, same light (overcast or indoors).
-Crop them all to the same 2:3 frame (e.g. 800 × 1200), name them `01.jpg` … `24.jpg`
-and copy them over the stand-in frames in `assets/me/turn/`. Then set
-`turn_placeholder: false` in `_data/me.yml`. If you shoot a different number of
-photos, change `turn_frames` to match.
+Crop them all to the same 2:3 frame (e.g. 800 × 1200), name them `01` … `24`
+and replace the frames in `assets/me/turn/`. The current frames are WebP
+(`01.webp` …), which is about a third of the JPG size. If you copy in JPGs
+(`01.jpg` …), delete the old `.webp` files and set `turn_ext: jpg` in
+`_data/me.yml`. If you shoot a different number of photos, change `turn_frames`
+to match.
+
+While the frames load, the photo shows the first frame, a thin yellow line and
+a count ("Loading 12/24"); it starts turning when all of them are there.
 
 It loops like a GIF. Visitors can drag across it (or use the arrow keys) to turn
 it by hand, and it starts looping again 2.5 s after they let go. To change the
