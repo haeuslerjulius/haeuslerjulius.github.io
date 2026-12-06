@@ -16,17 +16,27 @@
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}" sizes="180x180">
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
 {% unless include.game %}{% comment %}/me/ landing loading: the two cards are plain HTML and show at once. These fetch the
-fonts of the yellow card early so its text does not jump, get the classic CV ready for the click, and mark the
-page as loading so the window onto the city shows a loading line until the city has drawn (rules in lobby.css).{% endcomment %}
+fonts of the yellow card early so its text does not jump and mark the page as loading: the game card shows a
+still of the city (assets/lobby/preview.webp) with a loading line until the live city has drawn (rules in lobby.css).
+At the same time the script fetches the classic CV page and the files it needs, so that card opens at once.{% endcomment %}
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/newsreader-latin-opsz-normal.woff2' | relative_url }}" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/jetbrains-mono-latin-400-normal.woff2' | relative_url }}" crossorigin>
-<link rel="prefetch" href="{{ '/me/cv/' | relative_url }}">
 <script>(function(){var d=document,h=d.documentElement;h.classList.add("me-loading");
 function done(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.body.classList.add("city-ready")})})}
 d.addEventListener("DOMContentLoaded",function(){var m=d.getElementById("maphint");if(!m)return;
 // lobby.js fills this label at the end of building the city, just before its first frame
 if(getComputedStyle(h).getPropertyValue("--load"))h.classList.add("has-load"); // lobby.js reports real progress
-if(m.textContent)return done();new MutationObserver(function(r,o){o.disconnect();done()}).observe(m,{childList:true})})})()</script>
+if(m.textContent)return done();new MutationObserver(function(r,o){o.disconnect();done()}).observe(m,{childList:true})});
+// classic CV in the background: its page, then its own styles, scripts and first pictures (same site only)
+var cv=new URL({{ '/me/cv/' | relative_url | jsonify }},location.href);
+if(window.fetch&&window.DOMParser&&!(navigator.connection&&navigator.connection.saveData))fetch(cv.href,{credentials:"same-origin"}).then(function(r){return r.ok?r.text():""}).then(function(t){
+var p=new DOMParser().parseFromString(t,"text/html"),seen={};
+function pre(u,as,el){try{u=new URL(u,cv)}catch(e){return}if(u.origin!==location.origin||seen[u.href])return;seen[u.href]=1;
+var l=d.createElement("link");l.rel="preload";l.as=as;l.href=u.href;if(el&&el.getAttribute("type"))l.type=el.getAttribute("type");if(as==="font")l.crossOrigin="anonymous";d.head.appendChild(l)}
+[].forEach.call(p.querySelectorAll('link[rel="stylesheet"][href]'),function(e){pre(e.getAttribute("href"),"style")});
+[].forEach.call(p.querySelectorAll("script[src]"),function(e){pre(e.getAttribute("src"),"script")});
+[].forEach.call(p.querySelectorAll('link[rel="preload"][href][as]'),function(e){pre(e.getAttribute("href"),e.getAttribute("as"),e)});
+[].forEach.call(p.querySelectorAll('img[src]:not([loading="lazy"])'),function(e){pre(e.getAttribute("src"),"image")})}).catch(function(){})})()</script>
 {% endunless %}<link rel="preload" as="fetch" href="{{ '/assets/lobby/three.min.js' | relative_url }}" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/lobby/lobby.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -80,7 +90,7 @@ if(m.textContent)return done();new MutationObserver(function(r,o){o.disconnect()
       </span>
     </a>
     <a class="tile game" id="go" href="{{ '/me/game/' | relative_url }}">
-      {% unless include.game %}<span class="ld" aria-hidden="true"><b>Loading the city</b><i></i></span>{% endunless %}
+      {% unless include.game %}<img class="pv" src="{{ '/assets/lobby/preview.webp' | relative_url }}" alt="" width="900" height="1204" decoding="async" fetchpriority="high"><span class="ld" aria-hidden="true"><b>Loading the city</b><i></i></span>{% endunless %}
       <span class="txt">
         <span class="hl">The lobby.</span>
         <span class="sl">My CV as a small city at night.</span>
