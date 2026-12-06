@@ -11,7 +11,6 @@
 <link rel="modulepreload" href="{{ '/assets/js/fpv-drone3d.js' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% endif %}{% if page.films %}{% unless page.goggles %}<link rel="preload" as="image" href="{{ '/assets/fpv/share.jpg' | relative_url }}" fetchpriority="high">
 {% endunless %}<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
-<link rel="preload" as="script" href="https://player.vimeo.com/api/player.js">
 {% endif %}<link rel="preconnect" href="https://player.vimeo.com">
 <link rel="preconnect" href="https://f.vimeocdn.com">
 <link rel="preconnect" href="https://i.vimeocdn.com">
