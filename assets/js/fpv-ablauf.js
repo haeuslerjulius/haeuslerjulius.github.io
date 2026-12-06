@@ -10,8 +10,13 @@ import { buildDrone } from './fpv-drone-model.js';
   const canvas = document.getElementById('abCanvas');
   if (!sec || !canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' }); }
-  catch (e) { sec.classList.remove('ab-on'); return; }      // ohne WebGL bleibt die ruhige Liste stehen
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
+    // Ohne Grafikchip (3D im Hauptprozessor) würde jedes Bild die Seite anhalten: dann gilt dasselbe wie ohne WebGL.
+    const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) throw 0;
+  }
+  catch (e) { if (renderer) renderer.dispose(); sec.classList.remove('ab-on'); return; }      // ohne WebGL bleibt die ruhige Liste stehen
 
   const D2R = Math.PI / 180, FOV = 30;
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
