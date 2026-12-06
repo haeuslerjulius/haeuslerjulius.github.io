@@ -5,16 +5,35 @@
 import * as THREE from './three.module.min.js';   // three.js r160, MIT-Lizenz (Kopf der Datei)
 import { buildDrone } from './fpv-drone-model.js';
 
+// WebGL-Kontext nur mit Grafikchip (ohne ihn würde jedes Bild die Seite anhalten: dann gilt dasselbe wie ohne WebGL).
+// Dieselbe Funktion wie in fpv-drone3d.js, dort steht die Erklärung; ?gx3d in der Adresse zeichnet zum Prüfen trotzdem.
+function gpuContext(canvas) {
+  const force = /[?&]gx3d\b/.test(location.search);
+  if (window.fpvNo3d && !force) return null;
+  const opt = { alpha: true, antialias: true, depth: true, stencil: true, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !force };
+  let gl = null;
+  try { gl = canvas.getContext('webgl2', opt) || canvas.getContext('webgl', opt); } catch (e) {}
+  if (gl && !force) {
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) {
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      gl = null;
+    }
+  }
+  if (!gl) window.fpvNo3d = true;
+  return gl;
+}
+
 (function () {
   const sec = document.getElementById('ablauf');
   const canvas = document.getElementById('abCanvas');
   if (!sec || !canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
-    // Ohne Grafikchip (3D im Hauptprozessor) würde jedes Bild die Seite anhalten: dann gilt dasselbe wie ohne WebGL.
-    const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
-    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) throw 0;
+    const gl = gpuContext(canvas);
+    if (!gl) throw 0;
+    renderer = new THREE.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true, powerPreference: 'high-performance' });
   }
   catch (e) { if (renderer) renderer.dispose(); sec.classList.remove('ab-on'); return; }      // ohne WebGL bleibt die ruhige Liste stehen
 
