@@ -370,6 +370,12 @@
    The class gx-on is set by a one-line script in fpv.html unless the visitor prefers reduced motion. Without it
    (reduced motion, or no JavaScript) the headline and the film simply stand there. */
 .has-gx .bar { background: var(--bench); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* the dark stage must not shine through the bar */
+/* The bar belongs to the opening scene only: once the film has scrolled out, it slides away (class set by a short script in the client layout), and comes back when you scroll up into the film again. Everything below therefore needs no room for it. */
+.has-gx .bar { transition: transform .32s cubic-bezier(.3,.7,.2,1), visibility 0s; }
+.bar-off .has-gx .bar { transform: translateY(-101%); visibility: hidden; transition: transform .32s cubic-bezier(.4,0,.8,.4), visibility 0s .32s; }
+@media (prefers-reduced-motion: reduce) { .has-gx .bar, .bar-off .has-gx .bar { transition: none; } }
+html:has(.has-gx) { scroll-padding-top: 12px; }
+.has-gx .c-faq-head { top: 32px; }
 .gx { --stage: #0d0e0f; --bar-h: 53px; position: relative; height: 340vh; background: var(--stage); color: #EDEFEC; }
 .gx-stage { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); height: calc(100svh - var(--bar-h)); overflow: hidden; background: radial-gradient(60% 46% at 50% 56%, #1b1c20 0%, rgba(27,28,32,0) 100%), var(--stage); }
 .gx-goggles { position: absolute; left: 0; top: 0; width: 2120px; height: 1197px; max-width: none; transform-origin: 0 0; will-change: transform, opacity; user-select: none; pointer-events: none; }
