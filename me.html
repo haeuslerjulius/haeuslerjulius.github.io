@@ -1,6 +1,7 @@
 ---
 layout: null
 title: Julius Häusler
+permalink: /me/
 summary: "Julius Häusler's CV, two ways: read it as a classic page, or walk through it as a small 3D city at night."
 ---
 <!doctype html>
@@ -23,7 +24,7 @@ summary: "Julius Häusler's CV, two ways: read it as a classic page, or walk thr
 <link rel="stylesheet" href="{{ '/assets/lobby/lobby.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
-<noscript><p style="padding:24px;font:18px/1.5 Georgia,serif;color:#fff">The lobby needs JavaScript. <a style="color:#F2C230" href="{{ '/cv/' | relative_url }}">Read the classic CV instead.</a></p></noscript>
+<noscript><p style="padding:24px;font:18px/1.5 Georgia,serif;color:#fff">The lobby needs JavaScript. <a style="color:#F2C230" href="{{ '/me/cv/' | relative_url }}">Read the classic CV instead.</a></p></noscript>
 <canvas id="c" tabindex="0" aria-label="3D night city you can walk around. Each building is a part of Julius Häusler's CV."></canvas>
 
 <div id="hud">
@@ -40,7 +41,7 @@ summary: "Julius Häusler's CV, two ways: read it as a classic page, or walk thr
 <div id="bigmap">
   <div class="maptitle">Map <span>pick a place and I'll walk you there</span></div>
   <div class="mapbox"><canvas id="mapL" width="900" height="900"></canvas><div id="pins"></div></div>
-  <p class="mapfoot">Leave the lobby: <a class="tl" id="mClassic" href="{{ '/cv/' | relative_url }}">classic CV</a> · <button class="tl" id="mStart">start screen</button><span id="mapkeys"></span></p>
+  <p class="mapfoot">Leave the lobby: <a class="tl" id="mClassic" href="{{ '/me/cv/' | relative_url }}">classic CV</a> · <button class="tl" id="mStart">start screen</button><span id="mapkeys"></span></p>
 </div>
 
 <div id="panel">
@@ -55,7 +56,7 @@ summary: "Julius Häusler's CV, two ways: read it as a classic page, or walk thr
 <div id="start">
   <div class="bar"><b>JULIUS HÄUSLER</b><span>stephanskirchen, bavaria</span></div>
   <div class="duo">
-    <a class="tile cv" id="skip" href="{{ '/cv/' | relative_url }}">
+    <a class="tile cv" id="skip" href="{{ '/me/cv/' | relative_url }}">
       <span class="sheet">
         <span class="mk">Me · Stephanskirchen, Bavaria</span>
         <span class="mh">Julius Häusler</span>

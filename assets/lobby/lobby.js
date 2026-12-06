@@ -20,7 +20,7 @@ const STATIONS = [
     {h:"Facts", rows:[["Business","Registered business, since Nov 2026"],["Licence","EU A1/A3"],["Based in","Rosenheim area"]]},
     {h:"Work so far", rows:[["2026","New-build house flythrough","One continuous indoor flight through a house under construction, 16:9 film plus 9:16 cut"],["2026","SOCCACUP Regensburg","Content production, national youth tournament"],["2026","SOCCACUP Rovinj","Content production, international youth tournament"]]},
     {h:"How I got into it", p:["Speed has always fascinated me. The pure focus and risk management brings calm to my mind. Around the age of five I came into contact with drones. My dad had a DJI Phantom 3 Pro for his company. Shortly before my 15th birthday I watched the first and second Top Gun films and I wished for a small analog FPV drone. My dad then gifted me a BetaFPV Cetus X Kit. That was my start."]},
-    {links:[["Films, prices and booking",SITE+"/fpv/"]]}
+    {links:[["Films, prices and booking",SITE+"/"]]}
    ]},
  { id:"fleet", name:"Fleet & kit", sign:"FLEET & KIT", color:"#3dffc0", angle:102.86,
    kick:"What I fly and film with", lead:"Four aircraft, from an 85 mm indoor whoop to long-range builds.",
