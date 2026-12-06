@@ -27,10 +27,11 @@ d.addEventListener("DOMContentLoaded",function(){var m=d.getElementById("maphint
 // lobby.js fills this label at the end of building the city, just before its first frame
 if(getComputedStyle(h).getPropertyValue("--load"))h.classList.add("has-load"); // lobby.js reports real progress
 if(m.textContent)return done();new MutationObserver(function(r,o){o.disconnect();done()}).observe(m,{childList:true})})})()</script>
-{% endunless %}<link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% endunless %}<link rel="preload" as="fetch" href="{{ '/assets/lobby/three.min.js' | relative_url }}" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/lobby/lobby.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body data-lobby="{{ '/me/' | relative_url }}" data-game="{{ '/me/game/' | relative_url }}"{% if include.game %} class="game"{% endif %}>
+<body data-lobby="{{ '/me/' | relative_url }}" data-game="{{ '/me/game/' | relative_url }}" data-three="{{ '/assets/lobby/three.min.js' | relative_url }}"{% if include.game %} class="game"{% endif %}>
 <noscript><p style="padding:24px;font:18px/1.5 Georgia,serif;color:#fff">The lobby needs JavaScript. <a style="color:#F2C230" href="{{ '/me/cv/' | relative_url }}">Read the classic CV instead.</a></p></noscript>
 <canvas id="c" tabindex="0" aria-label="3D night city you can walk around. Each building is a part of Julius Häusler's CV."></canvas>
 
@@ -89,7 +90,18 @@ if(m.textContent)return done();new MutationObserver(function(r,o){o.disconnect()
   </div>
 </div>
 
-<script src="{{ '/assets/lobby/three.min.js' | relative_url }}"></script>
+{% comment %}Loading screen of the game. Shown from the first moment on /me/game/, and on /me/ when
+"Walk in" is pressed before the city is ready. lobby.js moves the line and fades it out.{% endcomment %}
+<div id="load"{% if include.game %} class="on"{% else %} hidden{% endif %} role="status" aria-live="polite">
+  <div class="lbox">
+    <span class="hl">The lobby.</span>
+    <div class="lrow"><span id="loadStep">Loading</span><span id="loadPct">0%</span></div>
+    <div class="lline"><i></i></div>
+    <p class="lkeys"></p>
+    <p class="lout"><button class="tl" id="loadRetry">Try again</button><a class="tl" href="{{ '/me/cv/' | relative_url }}">Read the classic CV instead</a></p>
+  </div>
+</div>
+
 <script src="{{ '/assets/lobby/lobby.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
