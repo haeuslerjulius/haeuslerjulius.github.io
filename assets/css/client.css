@@ -282,9 +282,10 @@
   .pq-sheet { width: var(--sw); }
   /* Both layers have the same box and the same margins, so they stick and stop at exactly the same place.
      The front one takes no room in the flow (its bottom margin pulls the next layer back up). */
-  /* --sink: how far the printer stands below the window's bottom edge while it sticks, so more of the sheet fits above it.
-     The display stays visible; the floor and the printer's base come into view when the section scrolls on. */
-  .pq-layer { --sink: calc(var(--ih) * .17); display: block; position: sticky; bottom: calc(var(--sink) * -1); height: var(--ih); margin-top: calc(var(--slot) * -1); pointer-events: none; }
+  /* --sink: how far the picture reaches below the window's bottom edge while it sticks, so more of the sheet fits above it.
+     17 % of the picture's height would put the printer's base on the edge; 19px (half a centimetre) less leaves a strip of
+     floor under it. The rest of the floor comes into view when the section scrolls on. */
+  .pq-layer { --sink: calc(var(--ih) * .17 - 19px); display: block; position: sticky; bottom: calc(var(--sink) * -1); height: var(--ih); margin-top: calc(var(--slot) * -1); pointer-events: none; }
   .pq-front { z-index: 3; margin-bottom: calc(var(--slot) - var(--ih)); }
   .pq-back { z-index: 1; }
   @media (max-width: 860px) { .pq-print { --sw: min(100cqw - 12px, 460px); } }
