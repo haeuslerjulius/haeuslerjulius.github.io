@@ -373,6 +373,7 @@ import { buildDrone } from './fpv-drone-model.js';
   const CC = { tx: 46, ty: 62, tz: 0, el: 7, az: 1, d: 465 };
   const CI = { tx: 16, ty: 82, tz: 0, el: 8, az: 1, d: 850 };      // Tablet quer: Kamera etwas zurück
   const cam = {}; let fit = 1, aspect = 1;
+  const ZOOM = .85;      // breites Fenster: die Szene nutzt die Höhe zwischen Überschrift und Balken, auf großen Bildschirmen wächst sie nicht endlos mit
   function placeCamera(p) {
     const d = sstep(T.down[0] - .02, T.down[1], p), u = sstep(T.up[0] - .03, T.up[1] - .01, p);
     const a = u > 0 ? CB : CA, b = u > 0 ? CC : CB, t = u > 0 ? u : d;
@@ -429,13 +430,13 @@ import { buildDrone } from './fpv-drone-model.js';
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
     // Die Szene ist auf den Rahmen (.ab-frame) eingerichtet; die Leinwand füllt die ganze Bühne, damit Boden und Licht nirgends abgeschnitten enden.
     camera.aspect = aspect; camera.setViewOffset(f.width, f.height, r.left - f.left, r.top - f.top, W, H);
-    // Hoher Rahmen (Telefone und die meisten Bildschirme, weil der Text links steht): Drohne rückt hinter das Gerät, die Runde wird enger,
-    // und die Kamera steht so weit weg, dass die Szene die Breite des Rahmens füllt. Auf Telefonen etwas weiter, dort ist kein Rand übrig.
+    // Hoher Rahmen (Telefone): Drohne rückt hinter das Gerät, die Runde wird enger, und die Kamera steht so weit weg,
+    // dass die Szene die Breite des Rahmens füllt. Breiter Rahmen (Bildschirme): die Höhe ist das Maß, das Tablet darf näher heran.
     const compact = aspect < 1.05, small = innerWidth <= 860;
     REST.set(compact ? 112 : 116, 0, compact ? -96 : -46); LOOP_R = compact ? 66 : 78; LOOP_C.set(REST.x - LOOP_R, 0, REST.z);
     KA.x = compact ? -46 : -38; KB.x = compact ? -40 : -34; KC.x = compact ? -40 : -82; KD.x = compact ? -42 : -34;
-    CA.tx = CC.tx = compact ? (small ? 28 : 37) : 40; CB.tx = compact ? (small ? 30 : 36) : 38; CI.tx = compact ? 2 : -10; CI.d = compact ? (small ? 640 : 690) : 800;
-    fit = compact ? Math.max(.9, (small ? 1.14 : 1.05) / aspect) : Math.max(1, 1.12 / aspect);
+    CA.tx = CC.tx = compact ? (small ? 28 : 37) : 40; CB.tx = compact ? (small ? 30 : 36) : 38; CB.ty = !compact && !small ? 54 : 34; CI.tx = compact ? 2 : -10; CI.d = compact ? (small ? 640 : 690) : (!small && aspect > 1.6 ? 560 : 800);
+    fit = compact ? Math.max(.9, (small ? 1.14 : 1.05) / aspect) : Math.max(small ? 1 : Math.max(ZOOM, f.height / 800), 1.12 / aspect);
     dirty = true; kick();
   }
   function progress() {
