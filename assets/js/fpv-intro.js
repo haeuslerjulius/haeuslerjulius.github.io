@@ -137,7 +137,9 @@
   function filmLoad(){
     if(!nat||vf._src) return;
     var small=vf.getAttribute('data-src-small');
-    vf._src=(small&&window.matchMedia&&matchMedia('(max-width: 820px)').matches)?small:vf.getAttribute('data-src');
+    // Die kleinere Datei für Handys und für langsame oder sparsame Verbindungen
+    var c=navigator.connection, slow=!!c&&(c.saveData||c.downlink<5||/2g|3g/.test(c.effectiveType||''));
+    vf._src=(small&&(slow||(window.matchMedia&&matchMedia('(max-width: 820px)').matches)))?small:vf.getAttribute('data-src');
     vf.preload='auto';
     vf.src=vf._src+(T>0?'#t='+T:'');   // #t= lässt auch iPhones gleich das Startbild zeigen
     vf.load();
