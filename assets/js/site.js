@@ -97,6 +97,7 @@ function select(b) {
 // near the screen, or after 8 s, and they play in 4K from the start. If a film
 // really stalls (buffering longer than 0.8 s), it steps down one quality
 // (4K → 2K → 1080p), never below 1080p.
+// A film that Vimeo refuses to show (set to private, for example) stays hidden behind its still.
 // Autoplay films (class "vimeo-auto") show a still (poster) until they play,
 // start muted when a quarter is on screen, pause when scrolled away, and show a
 // "sound on" button. The film in the goggles intro (data-gate) also waits for its gate. No autoplay for people who ask for reduced motion.
@@ -197,7 +198,14 @@ function select(b) {
     var p = new Vimeo.Player(f);
     f._vp = p;
     players.push(p);
-    setTimeout(function () { reveal(f); }, 5000);
+    // The still (poster) gives way to the player once the film plays, or after 5 s in case autoplay is blocked.
+    // But only after Vimeo has confirmed that it can show the film. If it cannot (for example because the film
+    // was set to private), the still stays and the sound button stays hidden, instead of Vimeo's sign-in message.
+    var usable = false, due = false, btn = f.parentNode.querySelector('.sound-on');
+    if (btn) btn.hidden = true;
+    function show() { due = true; if (usable) reveal(f); }
+    p.ready().then(function () { usable = true; f.classList.add('is-usable'); if (btn) btn.hidden = false; if (due) reveal(f); }).catch(function () {});
+    setTimeout(show, 5000);
     // Phone preview: the thin bar above the tab icons follows the film, as in a social app.
     var phone = f.closest('.phone'), bar = phone && phone.querySelector('.ph-progress span');
     if (bar) {
@@ -225,8 +233,7 @@ function select(b) {
       }).catch(function () {});
     }
 
-  var btn = f.parentNode.querySelector('.sound-on');
-    if (!f.classList.contains('vimeo-auto') || still || !io) { if (btn) btn.remove(); reveal(f); return; }
+    if (!f.classList.contains('vimeo-auto') || still || !io) { if (btn) { btn.remove(); btn = null; } show(); return; }
     io.observe(f);
     if (!btn) return;
     var label = btn.textContent;
