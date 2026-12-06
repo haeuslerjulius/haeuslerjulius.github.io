@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{% if page.goggles %}{% comment %}Opening scene: everything its first picture needs starts loading at once, in parallel (the loader in fpv.html waits for these).{% endcomment %}<link rel="preload" as="image" href="{{ '/assets/fpv/goggles.webp' | relative_url }}" fetchpriority="high">
+{% if page.goggles %}{% comment %}Opening scene: everything its first picture needs starts loading at once, in parallel (the loader in fpv.html waits for these).{% endcomment %}<link rel="preload" as="image" href="{{ '/assets/fpv/goggles.webp' | relative_url }}?v=2" fetchpriority="high">
 <link rel="preload" as="image" href="{{ '/assets/fpv/final-s.jpg' | relative_url }}" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/newsreader-latin-opsz-normal.woff2' | relative_url }}" crossorigin>
 <link rel="modulepreload" href="{{ '/assets/js/three.module.min.js' | relative_url }}">

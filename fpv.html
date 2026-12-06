@@ -21,7 +21,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
       <h1>{% assign hs = f.headline | split: '. ' %}{% for part in hs %}<span>{{ part }}{% unless forloop.last %}. {% endunless %}</span>{% endfor %}</h1>
     </div>
     <canvas class="gx-drone3d" id="gxDrone3d" aria-hidden="true"></canvas>
-    <img class="gx-goggles" id="gxGoggles" src="{{ '/assets/fpv/goggles.webp' | relative_url }}" width="2120" height="1197" alt="FPV-Videobrille, Blick in die beiden Sichtfenster" decoding="async" fetchpriority="high">
+    <img class="gx-goggles" id="gxGoggles" src="{{ '/assets/fpv/goggles.webp' | relative_url }}?v=2" width="2120" height="1197" alt="FPV-Videobrille, Blick in die beiden Sichtfenster" decoding="async" fetchpriority="high">
     <div class="gx-glow" id="gxGlowL" aria-hidden="true"></div>
     <div class="gx-glow" id="gxGlow" aria-hidden="true"></div>
     <div class="gx-film is-lens" id="gxFilmL" aria-hidden="true"><img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="" fetchpriority="low"></div>

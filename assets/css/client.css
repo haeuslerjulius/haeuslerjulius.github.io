@@ -87,8 +87,8 @@
 
 /* Final call to action over the still */
 .c-final { --img-h: clamp(600px, 62vw, 820px); position: relative; overflow: hidden; color: var(--on-band); background: var(--band); padding-block: calc(var(--img-h) * .57) clamp(64px, 10vw, 110px); }
-/* The house photo sits at the top, clearly visible, and fades to black so the card below sits on solid black like the footer */
-.c-final::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--img-h); background: linear-gradient(180deg, rgba(14,17,16,.30) 0%, rgba(14,17,16,.08) 22%, rgba(14,17,16,.15) 48%, rgba(22,26,25,.8) 74%, var(--band) 97%), url("../fpv/final.jpg") center 42% / cover; }
+/* The house photo sits at the top, clearly visible, and fades into the band colour so the card below sits on the same dark as the footer */
+.c-final::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--img-h); background: linear-gradient(180deg, rgba(14,17,16,.30) 0%, rgba(14,17,16,.08) 22%, rgba(14,17,16,.15) 48%, rgba(29,29,31,.8) 74%, var(--band) 97%), url("../fpv/final.jpg") center 42% / cover; }
 @media (max-width: 760px) {
   /* Phones: shorter photo area, zoomed in on the house, text starts below it */
   .c-final { --img-h: 470px; padding-top: calc(var(--img-h) * .6); }
@@ -257,7 +257,9 @@
    slot) in front of it. So whatever is still "inside" the printer is covered, and scrolling back feeds the sheet in again.
    No script moves anything; fpv-printer.js only writes the small display, fades in the paper's reflection on the lid and draws the code.
    Browsers without container units show the receipt alone, without the printer (the @supports block below). */
-.pq { --stage: #0d0e0f; background: var(--stage); color: #EDEFEC; border-bottom: 0; }
+/* Dark surfaces of the client pages share one colour: #1D1D1F (stages, closing band, footer) */
+.client { --band: #1D1D1F; }
+.pq { --stage: #1D1D1F; background: var(--stage); color: #EDEFEC; border-bottom: 0; }
 .pq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(24px, 4vw, 56px); align-items: start; }
 .pq-text { position: sticky; z-index: 4; top: max(84px, calc(50vh - 150px)); display: grid; gap: 16px; justify-items: start; padding-bottom: 48px; }
 .pq-text .label { color: #9aa3a0; }
@@ -377,8 +379,8 @@
 @media (prefers-reduced-motion: reduce) { .has-gx .bar, .bar-off .has-gx .bar { transition: none; } }
 html:has(.has-gx) { scroll-padding-top: 12px; }
 .has-gx .c-faq-head { top: 32px; }
-.gx { --stage: #0d0e0f; --bar-h: 53px; position: relative; height: 340vh; background: var(--stage); color: #EDEFEC; }
-.gx-stage { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); height: calc(100svh - var(--bar-h)); overflow: hidden; background: radial-gradient(60% 46% at 50% 56%, #1b1c20 0%, rgba(27,28,32,0) 100%), var(--stage); }
+.gx { --stage: #1D1D1F; --bar-h: 53px; position: relative; height: 340vh; background: var(--stage); color: #EDEFEC; }
+.gx-stage { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); height: calc(100svh - var(--bar-h)); overflow: hidden; background: radial-gradient(60% 46% at 50% 56%, #29292c 0%, rgba(41,41,44,0) 100%), var(--stage); }
 .gx-goggles { position: absolute; left: 0; top: 0; width: 2120px; height: 1197px; max-width: none; transform-origin: 0 0; will-change: transform, opacity; user-select: none; pointer-events: none; }
 .gx-film { position: absolute; left: 0; top: 0; overflow: hidden; background: #0e1110; transform-origin: 50% 50%; will-change: transform, clip-path, opacity; }
 .gx-film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .4s; }   /* stands still at its exact size: the film takes over from this very picture */
@@ -435,7 +437,7 @@ html:has(.has-gx) { scroll-padding-top: 12px; }
    The cover has the stage's own background, so opening it reads as the scene fading in, in one go. The lines of text above the goggles
    stand in front of the cover and appear as soon as their fonts are in (.gx-type). Nothing here shows without JavaScript or with reduced motion. */
 .gx-load { display: none; }
-.gx-loading .gx-load { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding-top: 12%; background: radial-gradient(60% 46% at 50% 56%, #1b1c20 0%, rgba(27,28,32,0) 100%), var(--stage); transition: opacity .4s ease; }
+.gx-loading .gx-load { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding-top: 12%; background: radial-gradient(60% 46% at 50% 56%, #29292c 0%, rgba(41,41,44,0) 100%), var(--stage); transition: opacity .4s ease; }
 .gx-loading .gx-load.is-done { opacity: 0; pointer-events: none; }
 .gx-load-in { width: min(280px, 60vw); opacity: 0; animation: gx-load-in .25s .25s forwards; }   /* a visit from the cache is done before this shows */
 .gx-load.is-done .gx-load-in { animation: none; opacity: 1; transition: none; }
