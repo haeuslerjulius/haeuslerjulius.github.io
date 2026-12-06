@@ -64,7 +64,7 @@ receipt:
   display_busy: "Druckt"
   display_done: "Angebot fertig"
 
-# One quiet sentence between the printer and the three steps (nothing moves there). lead is yellow, text is grey.
+# One quiet sentence between the printer and the three steps (nothing moves there). lead is white, text is grey.
 pause:
   lead: "Ein Preis. Ein Ansprechpartner."
   text: "Von der Anfrage bis zur Lieferung sprechen Sie mit dem, der fliegt."
