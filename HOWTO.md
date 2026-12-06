@@ -8,10 +8,12 @@ GitHub Pages rebuilds the site about a minute after every commit.
 The home page of häuslair.de (`/`) is the FPV page for clients (`fpv.html`).
 Everything about me is under `/me/`: `/me/` is the lobby (`me.html`), two cards, one
 to the classic CV and one into a small 3D city you can walk around. The classic CV
-lives at `/me/cv/` (`cv.html`). The old addresses `/fpv/` and `/cv/` forward to the
+lives at `/me/cv/` (`cv.html`). The game also has its own address, `/me/game/`
+(`me-game.html`), which opens straight in the city; both pages share
+`_includes/lobby.html`. The old addresses `/fpv/` and `/cv/` forward to the
 new ones (`old/fpv.html`, `old/cv.html`).
 
-- The four lines on the yellow card are in `me.html`.
+- The four lines on the yellow card are in `_includes/lobby.html`.
 - The texts inside the buildings are written by hand in `assets/lobby/lobby.js`
   (the `STATIONS` list at the top). They are not read from `_data/`, so when you
   change something in `_data/`, change it there too.

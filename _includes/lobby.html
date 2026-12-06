@@ -1,0 +1,82 @@
+{% comment %}The lobby page. Used twice: me.html (/me/, opens on the two cards) and me-game.html
+(/me/game/, opens straight in the game). Code in assets/lobby/.{% endcomment %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>{% if include.game %}The lobby · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.summary | xml_escape }}">
+<meta property="og:title" content="{{ site.title | xml_escape }}">
+<meta property="og:description" content="{{ page.summary | xml_escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/me/portrait.jpg' | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}" sizes="180x180">
+<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/lobby/lobby.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body data-lobby="{{ '/me/' | relative_url }}" data-game="{{ '/me/game/' | relative_url }}"{% if include.game %} class="game"{% endif %}>
+<noscript><p style="padding:24px;font:18px/1.5 Georgia,serif;color:#fff">The lobby needs JavaScript. <a style="color:#F2C230" href="{{ '/me/cv/' | relative_url }}">Read the classic CV instead.</a></p></noscript>
+<canvas id="c" tabindex="0" aria-label="3D night city you can walk around. Each building is a part of Julius Häusler's CV."></canvas>
+
+<div id="hud">
+  <div id="badge"><button id="exit" aria-label="Back to the start screen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 2.5 4 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg><em>Back</em></button><div class="who"><b>JULIUS HÄUSLER</b><span>CV lobby · <i id="count">0/7</i> places found</span></div></div>
+  <canvas id="map" width="248" height="248" role="button" tabindex="0" aria-label="Open the map"></canvas>
+  <div id="maphint"></div>
+  <button id="prompt"></button>
+  <div id="hint"></div>
+  <div id="toast" role="status"></div>
+  <div id="stick"><i></i></div>
+  <button id="jump" aria-label="Jump">JUMP</button>
+</div>
+
+<div id="bigmap">
+  <div class="maptitle">Map <span>pick a place and I'll walk you there</span></div>
+  <div class="mapbox"><canvas id="mapL" width="900" height="900"></canvas><div id="pins"></div></div>
+  <p class="mapfoot">Leave the lobby: <a class="tl" id="mClassic" href="{{ '/me/cv/' | relative_url }}">classic CV</a> · <button class="tl" id="mStart">start screen</button><span id="mapkeys"></span></p>
+</div>
+
+<div id="panel">
+  <div class="card" id="pcard" role="dialog" aria-modal="true" aria-labelledby="pt" tabindex="-1">
+    <header><div class="kick" id="pk"></div><h2 id="pt"></h2><p class="lead" id="pl"></p>
+      <button id="close" aria-label="Leave this place">Esc ✕</button></header>
+    <div id="body"></div>
+    <footer><span id="plinks"></span><span class="keysh" id="pkeys"></span></footer>
+  </div>
+</div>
+
+<div id="start">
+  <div class="bar"><b>JULIUS HÄUSLER</b><span>stephanskirchen, bavaria</span></div>
+  <div class="duo">
+    <a class="tile cv" id="skip" href="{{ '/me/cv/' | relative_url }}">
+      <span class="sheet">
+        <span class="mk">Me · Stephanskirchen, Bavaria</span>
+        <span class="mh">Julius Häusler</span>
+        <span class="ml"><i>2028</i>Abitur</span>
+        <span class="ml"><i>since 2026</i>Founder in Germany</span>
+        <span class="ml"><i>2026</i>Media team, SOCCACUP Croatia</span>
+        <span class="ml"><i>EU A1/A3</i>EU-certified drone pilot</span>
+      </span>
+      <span class="txt">
+        <span class="hl">Classic CV.</span>
+        <span class="sl">Everything on one page.</span>
+        <span class="bt">Read it <svg viewBox="0 0 30 12" width="30" height="12" aria-hidden="true"><path d="M0 6h28M23 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      </span>
+    </a>
+    <a class="tile game" id="go" href="{{ '/me/game/' | relative_url }}">
+      <span class="txt">
+        <span class="hl">The lobby.</span>
+        <span class="sl">My CV as a small city at night.</span>
+        <span class="bt">Walk in <svg viewBox="0 0 30 12" width="30" height="12" aria-hidden="true"><path d="M0 6h28M23 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<script src="{{ '/assets/lobby/three.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/lobby/lobby.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>

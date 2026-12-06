@@ -131,6 +131,7 @@ a{color:var(--cyan)}
 /* start: white header, two edge-to-edge tiles, boxed labels */
 #start{position:fixed;inset:0;display:flex;flex-direction:column;overflow-y:auto;transition:opacity .5s}
 #start.off{opacity:0;pointer-events:none}
+body.game #start{opacity:0;pointer-events:none;transition:none} /* /me/game/ opens without showing the cards first */
 .bar{flex:none;position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;color:#000;
   padding:calc(16px + var(--sat)) calc(clamp(18px,3vw,44px) + var(--sar)) 16px calc(clamp(18px,3vw,44px) + var(--sal))}
 .bar b{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(19px,2.2vw,26px);letter-spacing:-.01em;line-height:1}
