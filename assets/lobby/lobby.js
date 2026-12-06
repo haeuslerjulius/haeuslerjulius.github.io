@@ -644,10 +644,16 @@ $("maphint").textContent = TOUCH ? "tap for map" : "M · map";
 $("mapkeys").textContent = TOUCH ? "" : "  ·  1–7 jump to a place  ·  M or Esc closes";
 $("pins").onclick=e=>{ const b=e.target.closest("button"); if(b) travel(+b.dataset.i); };
 $("bigmap").addEventListener("pointerdown",e=>{ if(e.target===$("bigmap")) closeMap(); });
-function toStart(){ if(open) closeStation(); closeMap(); for(const k in keys) keys[k]=false; started=false; auto=null; hud.classList.remove("on"); $("start").classList.remove("off"); attract(); }
-$("mStart").onclick=toStart; $("exit").onclick=toStart;
-function start(){ if(started) return; started=true; camera.clearViewOffset(); resize(); $("start").classList.add("off"); hud.classList.add("on"); canvas.focus({preventScroll:true}); setTimeout(()=>hint.classList.add("off"),12000); }
-$("go").onclick=start;
+// The game has its own address (/me/game/), the two cards have theirs (/me/). Both are this
+// same page, so walking in or going back only swaps the address, without a reload.
+const LOBBY_URL=document.body.dataset.lobby, GAME_URL=document.body.dataset.game, TITLE=document.title.replace(/^The lobby · /,"");
+function setUrl(u,t){ document.title=t; if(u && location.pathname!==u){ try{ history.pushState(null,"",u); }catch(e){} } }
+function toStart(nav){ if(open) closeStation(); closeMap(); for(const k in keys) keys[k]=false; started=false; auto=null; hud.classList.remove("on"); $("start").classList.remove("off"); attract(); if(nav!==true) setUrl(LOBBY_URL,TITLE); else document.title=TITLE; }
+$("mStart").onclick=()=>toStart(); $("exit").onclick=()=>toStart();
+function start(nav){ if(started) return; started=true; camera.clearViewOffset(); resize(); $("start").classList.add("off"); hud.classList.add("on"); canvas.focus({preventScroll:true}); setTimeout(()=>hint.classList.add("off"),12000);
+  if(nav!==true) setUrl(GAME_URL,"The lobby · "+TITLE); else document.title="The lobby · "+TITLE; }
+$("go").onclick=e=>{ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); start(); };
+addEventListener("popstate",()=>{ const g=location.pathname===GAME_URL; if(g&&!started) start(true); else if(!g&&started) toStart(true); });
 
 addEventListener("keydown",e=>{ const k=e.key.toLowerCase();
   if(!started){ if(k==="enter"||k===" "){ if(document.activeElement===$("skip")) return; e.preventDefault(); start(); } return; }
@@ -680,6 +686,7 @@ $("jump").addEventListener("pointerdown",e=>{ e.preventDefault(); keys[" "]=true
 function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w<h?72:58; camera.updateProjectionMatrix(); }
 function attract(){ if(started) return; const r=$("go").getBoundingClientRect(), w=innerWidth, h=innerHeight; camera.setViewOffset(w,h,w/2-(r.left+r.width/2),h/2-(r.top+r.height*.42),w,h); }
 addEventListener("resize",()=>{ resize(); attract(); }); resize(); attract(); setTimeout(attract,400);
+if(document.body.classList.contains("game")){ start(true); requestAnimationFrame(()=>document.body.classList.remove("game")); }
 
 /* ---------- collisions */
 function collide(pr){ const d=Math.hypot(P.x,P.z); if(d>WORLD-pr){ P.x*= (WORLD-pr)/d; P.z*=(WORLD-pr)/d; }
