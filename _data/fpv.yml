@@ -9,7 +9,7 @@ email_body: "Hallo Julius,\n\nich interessiere mich für ein Immobilienvideo per
 
 label: "Immobilienvideo per Drohne · Raum Rosenheim"
 headline: "Ein Flug. Das ganze Haus. Ohne Schnitt."
-lede: "Eine handtellergroße Drohne fliegt in einer einzigen Kamerafahrt durch alle Räume. Ihre Interessenten sehen Grundriss, Licht und Übergänge, bevor sie zur Besichtigung kommen. Zum Festpreis, geliefert in 7&nbsp;Werktagen."
+lede: "Eine handtellergroße Drohne fliegt in einer einzigen Kamerafahrt durch alle Räume. Ihre Interessenten sehen Grundriss, Licht und Übergänge der Immobilie, bevor sie zur Besichtigung kommen. Zum Festpreis, geliefert in 7&nbsp;Werktagen."
 # Who the offer is for: the heading of the text block under the film and one line per kind of customer.
 for_whom: "Für alle, die im Raum Rosenheim ein Haus oder eine Wohnung verkaufen oder vermieten."
 who:
@@ -31,7 +31,7 @@ product:
     text: "in 7&nbsp;Werktagen, bereit zum Hochladen"
 
 # Opening scene at the top of the page: the visitor scrolls through the video goggles into the film.
-# The big headline above (headline) appears once the film fills the screen.
+# The big line above (headline) appears once the film fills the screen. The page's h1 (what search engines read as the main heading) is goggles.lead.
 goggles:
   label: "Für Makler, Bauträger und Eigentümer · Raum Rosenheim"   # small line above the big one
   lead: "Ich fliege mit der Drohne durch Ihre Immobilie."            # says the service at first sight
@@ -170,7 +170,7 @@ faq:
   - q: "Was umfasst die Korrekturrunde?"
     a: "Änderungen am Schnitt: Länge, Farbe, Ton und Texte. Ein neuer Flug ist nicht enthalten, den biete ich auf Anfrage an."
   - q: "Wem gehören die Aufnahmen?"
-    a: "Sie bekommen die Nutzungsrechte für die Vermarktung des Objekts. Ich darf den Film als Referenz zeigen, wenn Sie nichts dagegen haben."
+    a: "Sie bekommen die Nutzungsrechte für die Vermarktung Ihrer Immobilie. Ich darf den Film als Referenz zeigen, wenn Sie nichts dagegen haben."
 
 credentials:
   - "EU-Drohnenführerschein A1/A3"
