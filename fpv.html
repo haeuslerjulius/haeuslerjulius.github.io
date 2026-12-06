@@ -5,6 +5,7 @@ permalink: /
 films: true
 goggles: true      # opening scene: scroll through the video goggles into the film (layout loads its scripts)
 printer: true      # Paket: the receipt is printed while you scroll (layout loads its scripts)
+ablauf: true       # Ablauf: a phone and the drone tell the three steps while you scroll (layout loads its script)
 cover: /assets/fpv/share.jpg
 summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objekt, als Film fürs Exposé und als Reel für Social Media. Raum Rosenheim."
 ---
@@ -272,16 +273,24 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
   </div>
 </section>
 
-<section class="sec" id="ablauf">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="label">Ablauf</p>
-      <h2>Drei Schritte bis zum fertigen Film</h2>
-    </header>
-    <ol class="c-sched">
-      {% for st in f.steps %}<li><span class="c-sched-when">{{ st.when }}</span><h3>{{ st.title }}</h3><p>{{ st.text }}</p></li>{% endfor %}
-    </ol>
+<section class="ab" id="ablauf" data-film="{{ '/assets/fpv/final.jpg' | relative_url }}" data-face="{{ f.about.photo | relative_url }}" data-reel="{{ '/assets/fpv/reel.jpg' | relative_url }}">
+  <div class="ab-stage">
+    <canvas class="ab-canvas" id="abCanvas" aria-hidden="true"></canvas>
+    <div class="ab-frame" aria-hidden="true"></div>
+    <div class="ab-copy">
+      <header class="ab-head">
+        <p class="label">Ablauf</p>
+        <h2>Drei Schritte bis zum fertigen Film</h2>
+      </header>
+      <ol class="ab-steps">
+        {% for st in f.steps %}<li><i class="ab-bar"><b></b></i><div class="ab-body"><span class="ab-when">{{ st.when }}</span><h3>{{ st.title }}</h3><p>{{ st.text }}</p></div></li>
+        {% endfor %}
+      </ol>
+    </div>
   </div>
+  <script type="application/json" id="abData">{{ f.steps_scene | jsonify }}</script>
+  <script>/* reserve the tall stage before the 3D script arrives, so the page below does not jump */
+  (function(){var s=document.getElementById('ablauf');if(s&&window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('ab-on');})();</script>
 </section>
 
 <section class="fq" id="fragen">
