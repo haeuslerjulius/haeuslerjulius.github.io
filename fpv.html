@@ -314,7 +314,6 @@ Words: _data/fpv.yml, key pause. Styles: "Pause between Paket and Ablauf" in cli
       <p><a class="btn btn-solid" href="{{ wa_q }}" target="_blank" rel="noopener">Frage per WhatsApp</a></p>
     </header>
     <div class="c-faq">
-      {% if f.intro_left > 0 and why %}<details><summary>{{ why.title | replace: "kostenlos", "ist der Durchflug kostenlos" }}</summary><p>{{ why.text }}</p><ol>{% for a in why.asks %}<li>{{ a }}</li>{% endfor %}</ol></details>{% endif %}
       {% for q in f.faq %}<details><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
     </div>
   </div>

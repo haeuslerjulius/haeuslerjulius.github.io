@@ -29,7 +29,7 @@ intro_price: "0&nbsp;€"             # the first three customers pay nothing; s
 intro_left: 3
 intro_total: 3                     # how many free flights there were at the start; the receipt shows one box each and fills the taken ones
 intro_note: "Kostenlos für die ersten drei Kunden"
-# Why the first flights are free and what you ask for in return. Shown beside the receipt (Paket) and as the first FAQ entry,
+# Why the first flights are free and what you ask for in return. Shown beside the receipt (Paket),
 # only while intro_left > 0. asks: one short line each.
 intro_why:
   title: "Warum kostenlos?"
