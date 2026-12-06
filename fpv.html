@@ -38,7 +38,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
     <svg class="gx-glass" id="gxGlass" viewBox="-130 -95 260 190" aria-hidden="true"></svg>
     <p class="gx-cap" id="gxCap"><b>{{ g.caption }}</b> · {{ g.caption_note }}</p>
     <div class="gx-text" id="gxText">
-      <p class="label">{{ f.label }}</p>
+      <p class="label">{{ g.label | default: f.label }}</p>
       <p class="gx-lead">{{ g.lead }}</p>
       <p class="gx-sub">{{ g.text }}</p>
     </div>
