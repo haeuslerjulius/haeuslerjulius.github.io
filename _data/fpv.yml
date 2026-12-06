@@ -17,9 +17,10 @@ for_whom: "Für Makler, Bauträger und Eigentümer, die verkaufen oder vermieten
 # Opening scene at the top of the page: the visitor scrolls through the video goggles into the film.
 # The big headline above (headline) appears once the film fills the screen.
 goggles:
-  lead: "Fliegen Sie einmal mit."
-  text: "Mit dieser Videobrille steuere ich die Drohne durch Ihr Objekt."
-  hint: "Scrollen und durch die Brille schauen"
+  label: "Für Makler, Bauträger und Eigentümer · Raum Rosenheim"   # small line above the big one
+  lead: "Ich fliege mit der Drohne durch Ihre Immobilie."            # says the service at first sight
+  text: "Ein durchgehender Film durch alle Räume, fürs Exposé und für Social Media. Zum Festpreis, geliefert in 7&nbsp;Werktagen."   # not shown on phones, the first screen stays light there
+  hint: "Scrollen und den Beispielfilm ansehen"
   caption: "Einfamilienhaus im Bau"                 # bottom left on the film
   caption_note: "66 Sekunden, ein Flug, kein Schnitt"
   film_start: 8.4                               # second of the film that the still in the goggles (assets/fpv/final.jpg) shows; the film waits there and continues from it
