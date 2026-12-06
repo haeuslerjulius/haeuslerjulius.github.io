@@ -282,14 +282,21 @@
   .pq-sheet { width: var(--sw); }
   /* Both layers have the same box and the same margins, so they stick and stop at exactly the same place.
      The front one takes no room in the flow (its bottom margin pulls the next layer back up). */
-  .pq-layer { display: block; position: sticky; bottom: 0; height: var(--ih); margin-top: calc(var(--slot) * -1); pointer-events: none; }
+  /* --sink: how far the printer stands below the window's bottom edge while it sticks, so more of the sheet fits above it.
+     The display stays visible; the floor and the printer's base come into view when the section scrolls on. */
+  .pq-layer { --sink: calc(var(--ih) * .17); display: block; position: sticky; bottom: calc(var(--sink) * -1); height: var(--ih); margin-top: calc(var(--slot) * -1); pointer-events: none; }
   .pq-front { z-index: 3; margin-bottom: calc(var(--slot) - var(--ih)); }
   .pq-back { z-index: 1; }
   @media (max-width: 860px) { .pq-print { --sw: min(100cqw - 12px, 460px); } }
 }
 .pq-img { position: absolute; top: 0; left: 50%; width: var(--iw); height: var(--ih); margin-left: calc(var(--iw) / -2); }
 .pq-img img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; }
-.pq-front .pq-img img { --side: calc((var(--iw) - var(--sw)) / 2 - 3px); clip-path: inset(calc(var(--slot) - 1px) var(--side) 0 var(--side)); }   /* only what is in front of the paper; the rest comes from the back layer, so the soft edges are not doubled */
+/* Front layer: only what is in front of the paper; the rest comes from the back layer, so the soft edges are not doubled.
+   The floor in the picture fades to nothing, so the sheet behind it gets a cover in the exact stage colour (the background
+   of .pq-cut): with it the floor in front of the sheet looks the same as the floor beside it. .pq-cut is a real box with
+   hidden overflow, not a clip-path: browsers snap such a box to whole pixels, so its sides cannot leave a hairline. */
+.pq-front .pq-cut { --side: calc((var(--iw) - var(--sw)) / 2 - 3px); --top: calc(var(--slot) - 1px); position: absolute; top: var(--top); bottom: 0; left: var(--side); right: var(--side); overflow: hidden; background: var(--stage); }
+.pq-front .pq-cut img { inset: auto; top: calc(var(--top) * -1); left: calc(var(--side) * -1); width: var(--iw); height: var(--ih); }
 .pq-lit { opacity: var(--lit, 0); }   /* same render, lit by the sheet standing in the slot */
 /* contact shadow where the sheet leaves the slot: lies on the paper */
 .pq-shade { position: absolute; left: calc(50% - var(--sw) / 2); width: var(--sw); bottom: calc(100% - var(--slot)); height: calc(var(--ih) * .1); background: linear-gradient(to top, rgba(8,9,10,.34), rgba(8,9,10,.1) 38%, rgba(8,9,10,0)); opacity: var(--lit, 0); }
