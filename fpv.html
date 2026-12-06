@@ -4,10 +4,11 @@ title: "Immobilienvideo per Drohne – FPV-Durchflug Raum Rosenheim"
 permalink: /
 films: true
 goggles: true      # opening scene: scroll through the video goggles into the film (layout loads its scripts)
+printer: true      # Paket: the receipt is printed while you scroll (layout loads its scripts)
 cover: /assets/fpv/share.jpg
 summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objekt, als Film fürs Exposé und als Reel für Social Media. Raum Rosenheim."
 ---
-{% assign f = site.data.fpv %}{% assign d = site.data.drones %}
+{% assign f = site.data.fpv %}{% assign d = site.data.drones %}{% assign rc = f.receipt %}
 {% capture wa %}https://wa.me/{{ f.whatsapp }}?text={{ f.whatsapp_text | url_encode | replace: '+', '%20' }}{% endcapture %}
 {% capture wa_q %}https://wa.me/{{ f.whatsapp }}?text={{ f.whatsapp_question | url_encode | replace: '+', '%20' }}{% endcapture %}
 {% capture mail %}mailto:{{ site.email }}?subject={{ f.email_subject | url_encode | replace: '+', '%20' }}&amp;body={{ f.email_body | url_encode | replace: '+', '%20' }}{% endcapture %}
@@ -226,23 +227,53 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
   </div>
 </section>
 
-<section class="sec" id="paket">
-  <div class="wrap c-offer">
-    <div class="c-offer-text">
+<section class="sec pq" id="paket">
+  {% comment %}The receipt is normal page content; the printer is one render in two layers that stick to the bottom of the window
+  (styles: "Paket: the receipt is printed while you scroll" in client.css, script: assets/js/fpv-printer.js).{% endcomment %}
+  <div class="wrap pq-grid">
+    <div class="pq-text">
       <p class="label">Paket</p>
       <h2>Durchflug Immobilie</h2>
       <p class="sub">{{ f.package_lead }}{% if f.intro_left > 0 %} {{ f.intro_note }}, danach {{ f.price }}.{% endif %}</p>
-      <div class="c-actions"><a class="btn btn-solid" href="{{ wa }}">Per WhatsApp anfragen</a><a class="btn" href="{{ mail }}">Per E-Mail</a></div>
+      <div class="c-actions"><a class="btn btn-solid" href="{{ wa }}">Per WhatsApp anfragen</a><a class="btn c-btn-light" href="{{ mail }}">Per E-Mail</a></div>
     </div>
-    <div class="c-quote">
-      <div class="c-quote-top"><h3>Durchflug Immobilie</h3><span>Im Paket enthalten</span></div>
-      <ul class="c-quote-items">{% for p in f.package %}<li>{{ p }}<span>inklusive</span></li>{% endfor %}</ul>
-      <div class="c-quote-sum">
-        {% if f.intro_left > 0 %}<div><span>Regulärer Preis</span><span class="c-quote-n">{{ f.price }}</span></div>
-        <div class="c-quote-off"><span>{{ f.intro_note }}</span><span class="c-quote-n">−{{ f.price }}</span></div>
-        <div class="c-quote-total"><span>Ihr Preis</span><b>{{ f.intro_price }}</b></div>{% else %}<div class="c-quote-total"><span>Ihr Preis</span><b>{{ f.price }}</b></div>{% endif %}
+    <div class="pq-col">
+      <div class="pq-print">
+        <div class="pq-sheet rc">
+          <div class="rc-head">
+            <p class="rc-brand">{{ rc.brand }}</p>
+            <h3 class="rc-title"><span>Durchflug</span><span>Immobilie</span></h3>
+            <p class="rc-meta">{{ rc.line_1 }}<br>{{ rc.line_2 }}</p>
+          </div>
+          <p class="rc-cap"><span>{{ rc.list_title }}</span><span>{{ f.package | size }} Pos.</span></p>
+          <ul class="rc-items">{% for p in f.package %}<li>{{ p }}</li>{% endfor %}</ul>
+          {% if f.intro_left > 0 %}<div class="rc-sum">
+            <div><span>Regulärer Preis</span><span>{{ f.price }}</span></div>
+            <div><span>{{ f.intro_note }}</span><span>−{{ f.price }}</span></div>
+          </div>
+          <div class="rc-total"><span>Ihr Preis</span><b>{{ f.intro_price }}</b></div>{% else %}<div class="rc-total"><span>Ihr Preis</span><b>{{ f.price }}</b></div>{% endif %}
+          <p class="rc-note">{{ f.price_note }}</p>
+          <div class="rc-stub">
+            {% if f.intro_left > 0 %}<p class="rc-stub-top"><b>{{ rc.ticket }}</b><span class="rc-seats" aria-hidden="true">{% for n in (1..f.intro_total) %}<i{% if n > f.intro_left %} class="is-taken"{% endif %}></i>{% endfor %}</span></p>
+            <p class="rc-route"><span>{{ rc.from }}</span><i></i><span>{{ rc.to }}</span></p>
+            <p class="rc-stub-line"><span>{{ rc.ticket_note }}</span><span>Noch {{ f.intro_left }} von {{ f.intro_total }} frei</span></p>{% endif %}
+            {% comment %}The code is drawn by fpv-printer.js from this link's address, so it always matches the WhatsApp button. Hidden until it is drawn.{% endcomment %}
+            <div class="rc-scan" hidden>
+              <a class="rc-qr" href="{{ wa }}" aria-label="Per WhatsApp anfragen"></a>
+              <p><b>{{ rc.scan }}</b><span>{{ rc.scan_note }}</span><span class="rc-code">{{ rc.facts }}</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="pq-layer pq-front" aria-hidden="true">
+          <div class="pq-img"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}" alt="" width="1920" height="840" loading="lazy" decoding="async"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}" alt="" width="1920" height="840" loading="lazy" decoding="async">
+            <span class="pq-lcd" data-ready="{{ rc.display_ready }}" data-busy="{{ rc.display_busy }}" data-done="{{ rc.display_done }}"><b>{{ rc.display_ready }}</b><i></i></span>
+            <span class="pq-shade"></span>
+          </div>
+        </div>
+        <div class="pq-layer pq-back" aria-hidden="true">
+          <div class="pq-img"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}" alt="" width="1920" height="840" loading="lazy" decoding="async"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}" alt="" width="1920" height="840" loading="lazy" decoding="async"></div>
+        </div>
       </div>
-      <p class="c-quote-note">{{ f.price_note }}</p>
     </div>
   </div>
 </section>
