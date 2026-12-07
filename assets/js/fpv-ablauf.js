@@ -7,15 +7,17 @@ import { buildDrone } from './fpv-drone-model.js';
 
 // WebGL-Kontext nur mit Grafikchip (ohne ihn würde jedes Bild die Seite anhalten: dann gilt dasselbe wie ohne WebGL).
 // Dieselbe Funktion wie in fpv-drone3d.js, dort steht die Erklärung; ?gx3d in der Adresse zeichnet zum Prüfen trotzdem.
+let gpuName = '';
 function gpuContext(canvas) {
   const force = /[?&]gx3d\b/.test(location.search);
   if (window.fpvNo3d && !force) return null;
   const opt = { alpha: true, antialias: true, depth: true, stencil: true, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !force };
   let gl = null;
   try { gl = canvas.getContext('webgl2', opt) || canvas.getContext('webgl', opt); } catch (e) {}
-  if (gl && !force) {
+  if (gl) {
     const ext = gl.getExtension('WEBGL_debug_renderer_info');
-    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) {
+    gpuName = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    if (!force && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpuName)) {
       const lose = gl.getExtension('WEBGL_lose_context');
       if (lose) lose.loseContext();
       gl = null;
@@ -342,13 +344,36 @@ function gpuContext(canvas) {
 
   /* ---------- Drohne ---------- */
   const DR = buildDrone(THREE, renderer), drone = DR.drone, DS = DR.S;
+  // Die Drohne besteht aus rund 150 Einzelteilen, jedes ein eigener Zeichenaufruf (und noch einer für den Schatten).
+  // Alles, was sich nie gegeneinander bewegt, wird je Material zu einem Netz verschmolzen: gleiches Bild, ein Bruchteil der Aufrufe.
+  (function (root, loose) {
+    root.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), m = new THREE.Matrix4(), sets = new Map(), gone = [];
+    const free = o => { for (let p = o; p && p !== root; p = p.parent) if (loose.indexOf(p) >= 0) return true; return false; };
+    root.traverse(o => {
+      if (!o.isMesh || Array.isArray(o.material) || o.material.transparent || !o.castShadow || !o.receiveShadow || o.renderOrder || free(o)) return;
+      const a = o.geometry.attributes; if (!a.position || !a.normal) return;
+      const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      geo.applyMatrix4(m.multiplyMatrices(inv, o.matrixWorld));
+      let set = sets.get(o.material); if (!set) sets.set(o.material, set = { n: 0, list: [] });
+      set.list.push(geo); set.n += geo.attributes.position.count; gone.push(o);
+    });
+    gone.forEach(o => o.parent.remove(o));
+    sets.forEach((set, mat) => {
+      const P = new Float32Array(set.n * 3), N = new Float32Array(set.n * 3), U = new Float32Array(set.n * 2); let k = 0;
+      set.list.forEach(geo => { const a = geo.attributes; P.set(a.position.array, k * 3); N.set(a.normal.array, k * 3); if (a.uv) U.set(a.uv.array, k * 2); k += a.position.count; geo.dispose(); });
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(U, 2));
+      const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = mesh.receiveShadow = true; root.add(mesh);
+    });
+  })(drone, DR.props.map(pr => pr.g).concat([DS._ledG, DS._ledB]));
   const rig = new THREE.Group(); rig.add(drone); scene.add(rig);
   const REST = new THREE.Vector3(128, 0, -42), REST_YAW = -.5;
   const LOOP_C = new THREE.Vector3(); let LOOP_R = 78;
 
   /* ---------- Licht, Umgebung, Boden ---------- */
   const key = new THREE.DirectionalLight(0xfff3e4, 4.4); key.position.set(-170, 460, 280); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 4; key.shadow.blurSamples = 16; key.shadow.bias = -.0004;
+  key.shadow.bias = -.0004;
   Object.assign(key.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300, near: 100, far: 1300 }); scene.add(key, key.target);
   key.target.position.set(40, 0, -30);
   const rim = new THREE.DirectionalLight(0xbcd6ff, 2.4); rim.position.set(-320, 150, -300); scene.add(rim);
@@ -369,6 +394,49 @@ function gpuContext(canvas) {
   pool.rotation.x = -Math.PI / 2; pool.position.set(40, -.06, -30); pool.renderOrder = 1; scene.add(pool);
   const shadowM = new THREE.ShadowMaterial({ opacity: .8, depthWrite: false });
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), shadowM); sh.rotation.x = -Math.PI / 2; sh.position.y = -.04; sh.receiveShadow = true; sh.renderOrder = 2; scene.add(sh);
+
+  /* ---------- Qualitätsstufen ----------
+     Stufe 0 ist das volle Bild. Schafft der Grafikchip es nicht flüssig, geht es stufenweise herunter: zuerst die Schattenkarte
+     (der weiche Schatten ist das Teuerste an der Szene: zwei Weichzeichner-Durchgänge über die ganze Karte in jedem Bild) und die Bildpunkte
+     auf sehr dichten oder sehr großen Bildschirmen, dann die Auflösung der Leinwand. Der Weichzeichner-Radius zählt in Kartenpunkten,
+     darum halbiert er sich mit der Karte: der Schatten bleibt gleich weich.
+     px = Obergrenze der gezeichneten Bildpunkte, dpr = Obergrenze des Pixelverhältnisses. */
+  const TIERS = [
+    { map: 2048, radius: 4, samples: 8, dpr: 2, px: Infinity },
+    { map: 1024, radius: 2, samples: 6, dpr: 1.5, px: 3.2e6 },
+    { map: 1024, radius: 2, samples: 6, dpr: 1, px: 2.1e6 },
+    { map: 512, radius: 1, samples: 4, dpr: 1, px: 1.2e6 }
+  ];
+  const forced = (/[?&]abq=(\d)/.exec(location.search) || [])[1];
+  let tier = 0, tier0 = 0;
+  if (forced !== undefined) tier = Math.min(3, +forced);
+  else {
+    let saved = null; try { saved = sessionStorage.getItem('abTier'); } catch (e) {}
+    // Eingebaute Intel-Grafik (nicht Arc) beginnt eine Stufe tiefer, damit das Ruckeln gar nicht erst zu sehen ist
+    tier = saved !== null ? clamp(+saved || 0, 0, 3) : (/intel/i.test(gpuName) && /(u?hd|iris)/i.test(gpuName) && !/arc/i.test(gpuName) ? 1 : 0);
+  }
+  tier0 = tier;
+  function applyTier() {
+    const q = TIERS[tier], s = key.shadow;
+    s.mapSize.set(q.map, q.map); s.radius = q.radius; s.blurSamples = q.samples;
+    if (s.map) { s.map.dispose(); s.map = null; } if (s.mapPass) { s.mapPass.dispose(); s.mapPass = null; }
+  }
+  applyTier();
+  // Wächter: misst beim Scrollen die Abstände zwischen den Bildern. Liegt der mittlere Abstand über 24 ms (unter etwa 42 Bildern je Sekunde),
+  // geht es eine Stufe herunter. Hilft auch die unterste Stufe nicht (der Browser drosselt selbst, etwa im Stromsparmodus), gilt wieder die Anfangsstufe.
+  const gov = { on: forced === undefined, skip: 20, buf: [], base: 0, last: 0 };
+  function govern(ms) {
+    if (!gov.on) return;
+    if (gov.skip > 0) { gov.skip--; return; }
+    gov.buf.push(ms); if (gov.buf.length < 20) return;
+    gov.buf.sort((a, b) => a - b); const med = gov.last = gov.buf[10]; gov.buf.length = 0;
+    if (!gov.base) gov.base = med;
+    if (med <= 24) return;
+    if (tier < 3) tier++;
+    else { gov.on = false; if (med > gov.base * .9) tier = tier0; else return; }
+    try { sessionStorage.setItem('abTier', tier); } catch (e) {}
+    gov.skip = 12; applyTier(); layout();
+  }
 
   /* ---------- Lage des Telefons ----------
      Es steht immer auf dem Boden: Standpunkt (x, z), Drehung um die Hochachse (yaw), Neigung nach hinten (tilt, -90° = liegt),
@@ -451,7 +519,9 @@ function gpuContext(canvas) {
   function layout() {
     const r = canvas.getBoundingClientRect(), f = (frame || canvas).getBoundingClientRect(); if (!r.width || !r.height || !f.width || !f.height) return;
     W = r.width; H = r.height; aspect = f.width / f.height;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
+    const q = TIERS[tier]; let pr = Math.min(window.devicePixelRatio || 1, q.dpr);
+    if (W * H * pr * pr > q.px) pr = Math.sqrt(q.px / (W * H));
+    renderer.setPixelRatio(pr); renderer.setSize(W, H, false);
     // Die Szene ist auf den Rahmen (.ab-frame) eingerichtet; die Leinwand füllt die ganze Bühne, damit Boden und Licht nirgends abgeschnitten enden.
     camera.aspect = aspect; camera.setViewOffset(f.width, f.height, r.left - f.left, r.top - f.top, W, H);
     // Hoher Rahmen (Telefone): Drohne rückt hinter das Gerät, die Runde wird enger, und die Kamera steht so weit weg,
@@ -475,6 +545,7 @@ function gpuContext(canvas) {
   }
   function tick(now) {
     raf = 0; if (!ready || !visible) { lastT = 0; return; }
+    if (lastT) govern(now - lastT);
     const dt = Math.min(.05, lastT ? (now - lastT) / 1000 : .016); lastT = now;
     const d = target - P; P = Math.abs(d) < .0004 ? target : P + d * Math.min(1, dt * 9);
     setSteps(P);
@@ -486,7 +557,8 @@ function gpuContext(canvas) {
       dirty = false; lastLed = F.led; renderer.render(scene, camera);
       if (!shown) { shown = true; sec.classList.add('ab-drawn'); }
     }
-    if (moving) raf = requestAnimationFrame(tick); else { lastT = 0; clearTimeout(slowT); slowT = setTimeout(kick, 140); }
+    if (moving) { if (!raf) raf = requestAnimationFrame(tick); }      // der Wächter kann über layout() schon ein Bild angefordert haben
+    else { lastT = 0; clearTimeout(slowT); slowT = setTimeout(kick, 140); }
   }
   let slowT = 0;
   function kick() { if (!raf && !document.hidden) raf = requestAnimationFrame(tick); }
@@ -524,5 +596,12 @@ function gpuContext(canvas) {
   const fontsIn = () => { scrKey = ''; kick(); };
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('500 40px Archivo'), document.fonts.load('800 40px Archivo')]).then(fontsIn, fontsIn);
   requestAnimationFrame(start);
-  window.abStage = { T, set: v => { target = P = v; dirty = true; kick(); }, get p() { return P; } };
+  window.abStage = { T, set: v => { target = P = v; dirty = true; kick(); }, get p() { return P; }, get tier() { return tier; }, get gpu() { return gpuName; }, get ms() { return gov.last; }, get calls() { return renderer.info.render.calls; } };
+  // ?abinfo in der Adresse blendet eine Zeile ein: Grafikchip, Stufe, Leinwandgröße, Bildabstand. Zum Nachfragen, wenn es irgendwo ruckelt.
+  if (/[?&]abinfo\b/.test(location.search)) {
+    const el = document.createElement('div');
+    el.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;max-width:calc(100vw - 16px);padding:6px 9px;border-radius:6px;background:rgba(0,0,0,.78);color:#fff;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;pointer-events:none';
+    document.body.appendChild(el);
+    setInterval(() => { el.textContent = gpuName + ' | Stufe ' + tier + (gov.on ? '' : ' fest') + ' | ' + canvas.width + 'x' + canvas.height + ' (Fenster ' + innerWidth + 'x' + innerHeight + ' @' + (devicePixelRatio || 1) + ') | ' + (gov.last ? gov.last.toFixed(1) + ' ms' : 'noch keine Messung'); }, 500);
+  }
 })();
