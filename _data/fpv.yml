@@ -60,7 +60,7 @@ intro_why:
 price_note: "Endpreis: Als Kleinunternehmer berechne ich keine Umsatzsteuer. Größere Objekte und Gewerbe auf Anfrage."
 
 # What the package contains: short phrases, one line each on the receipt that the printer prints (fpv.html, #paket).
-# Details such as travel beyond 30 km are in the FAQ.
+# Travel beyond 30 km (up to 60 km: 30 € flat) is no longer on the page since the FAQ rework of 7 Dec 2026.
 package_lead: "Ein Festpreis, alles drin."   # first sentence beside the receipt; the intro offer is added after it while intro_left > 0
 package:
   - "Ein Flug, 45–90 Sekunden"
@@ -68,7 +68,7 @@ package:
   - "Hochformat für Social Media"
   - "Ruhiges Bild, natürliche Farben"
   - "Vertonung"
-  - "Ihr Logo am Ende"
+  - "Ihr Logo im Film"
   - "Eine Korrekturrunde"
   - "Lieferung in 7 Werktagen"
   - "Anfahrt bis 30&nbsp;km inklusive"
@@ -161,27 +161,25 @@ steps_scene:
 
 faq:
   - q: "Was bedeutet FPV?"
-    a: "First Person View, also Ich-Perspektive: Ich steuere eine kleine Drohne mit einer Videobrille, als säße ich selbst darin. So fliegt sie in einem Zug durch Türen, Flure und Treppenhäuser. Eine gewöhnliche Kameradrohne kann das nicht."
+    a: "FPV steht für First Person View, also Ich-Perspektive: Ich steuere eine kleine Drohne über eine Videobrille, als säße ich selbst darin. So fliegt sie in einem Zug durch Türen, Flure und Treppenhäuser. Eine gewöhnliche Kameradrohne kann das nicht."
   - q: "Ist das im Haus sicher?"
-    a: "Ich fliege drinnen mit einer kleinen Drohne, deren Propeller rundum abgedeckt sind. Die Route plane ich vorab, und ich fliege nur, wenn niemand im Weg ist. Für den Fall der Fälle bin ich mit einer Drohnen-Haftpflichtversicherung versichert."
+    a: "Ja. Ich fliege drinnen mit einer kleinen, leichten Drohne, deren Propeller rundum geschützt sind. Die Route plane ich vorab, und ich fliege nur, wenn niemand im Weg ist. Für den Fall der Fälle habe ich eine Drohnen-Haftpflichtversicherung."
   - q: "Das Haus ist bewohnt. Geht das trotzdem?"
-    a: "Ja. Vorher räumen wir persönliche Dinge aus dem Bild, und wer im Haus ist, bleibt außerhalb der Flugroute. Spiegel und große Glasflächen plane ich in die Route ein. Jemand muss mir aufschließen, dabei sein müssen Sie nicht."
-  - q: "Geht das auch draußen?"
-    a: "Ja. Der Flug beginnt in der Regel draußen und führt durch die Haustür ins Haus, wenn das Wetter ruhig ist. Ich habe den EU-Drohnenführerschein (Kompetenznachweis A1/A3) und kläre vor dem Termin, was an Ihrem Standort erlaubt ist. Große Luftaufnahmen vom Grundstück biete ich derzeit nicht an."
-  - q: "Geht das auch im Rohbau?"
-    a: "Ja. Der Film oben ist in einem Haus im Bau entstanden. Für Bauträger eignet sich das gut, um Baufortschritt und Raumgefühl früh zu zeigen."
-  - q: "Wie weit im Voraus muss ich buchen?"
-    a: "Am besten etwa eine Woche vorher. Ich fliege nachmittags und am Wochenende."
-  - q: "Ist der Preis ein Endpreis?"
-    a: "Ja. Als Kleinunternehmer berechne ich keine Umsatzsteuer, der angegebene Preis ist der Endpreis. Sie bekommen eine Rechnung. Anfahrt bis 30 km um Rosenheim ist inklusive, bis 60 km kommen pauschal 30&nbsp;€ dazu."
-  - q: "Gibt es Musik?"
-    a: "Ich vertone den Film mit eigenen Aufnahmen und frei nutzbaren Klängen, die Sie auch für Anzeigen verwenden dürfen. Oder Sie bekommen ihn ohne Ton und legen Ihre eigene Musik darunter."
+    a: "Ja. Persönliche Dinge wie Familienfotos oder Post räumen wir vorher aus dem Bild, und wer im Haus ist, bleibt außerhalb der Flugroute. Auf Spiegel und große Glasflächen achte ich bei der Planung, damit niemand ungewollt im Bild ist. Jemand muss mir aufschließen, dabei sein müssen Sie nicht."
+  - q: "Wird auch außen gefilmt?"
+    a: "Ja. Bei ruhigem Wetter beginnt der Flug vor dem Haus und führt durch die Haustür hinein. Ich habe den EU-Drohnenführerschein (Kompetenznachweis A1/A3) und kläre vor dem Termin, was an Ihrem Standort erlaubt ist. Luftaufnahmen aus großer Höhe vom ganzen Grundstück biete ich derzeit nicht an."
+  - q: "Was passiert bei schlechtem Wetter?"
+    a: "Im Haus fliege ich bei jedem Wetter. Nur für den Teil vor dem Haus brauche ich ruhiges, trockenes Wetter. Passt es am Flugtag nicht, verschieben wir den Termin, ohne dass es Sie etwas kostet."
+  - q: "Hat der Film Ton?"
+    a: "Ja. Ich vertone den Film mit eigenen Aufnahmen und frei nutzbaren Klängen, die Sie auch in Anzeigen verwenden dürfen. Auf Wunsch bekommen Sie ihn ohne Ton und legen Ihre eigene Musik darunter."
   - q: "Kann mein Logo in den Film?"
-    a: "Ja. Ihr Logo und Ihre Kontaktdaten kommen auf Wunsch ans Ende des Films, ohne Aufpreis."
+    a: "Ja, und nicht nur am Ende. Ihr Logo oder Firmenname kann klein in einer Ecke mitlaufen oder mit Ihren Kontaktdaten am Schluss stehen. Ich kann ein Logo, einen Schriftzug oder ein Symbol auch so in den Film setzen, als stünde es auf einer Wand oder einem Gegenstand im Haus. Das kostet nichts extra."
   - q: "Was umfasst die Korrekturrunde?"
-    a: "Änderungen am Schnitt: Länge, Farbe, Ton und Texte. Ein neuer Flug ist nicht enthalten, den biete ich auf Anfrage an."
+    a: "Änderungen an der Bearbeitung: Länge, Farbe, Ton und Texte. Ein neuer Flug ist nicht enthalten, den biete ich auf Anfrage an."
+  - q: "Wie bekomme ich den Film?"
+    a: "Per Download-Link, den ich Ihnen per WhatsApp oder E-Mail schicke. Sie bekommen zwei Videodateien: quer in 4K fürs Exposé und hochkant fürs Handy. Beide können Sie direkt auf Immobilienportalen, Ihrer Website und in sozialen Medien hochladen."
   - q: "Wem gehören die Aufnahmen?"
-    a: "Sie bekommen die Nutzungsrechte für die Vermarktung Ihrer Immobilie. Ich darf den Film als Referenz zeigen, wenn Sie nichts dagegen haben."
+    a: "Sie dürfen den Film für die Vermarktung Ihrer Immobilie frei verwenden: im Exposé, auf Portalen, auf Ihrer Website und in sozialen Medien. Ich zeige ihn als Referenz. Bei den kostenlosen Flügen ist das Teil der Abmachung, sonst frage ich Sie vorher."
 
 credentials:
   - "EU-Drohnenführerschein A1/A3"
