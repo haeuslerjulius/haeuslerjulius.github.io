@@ -7,7 +7,11 @@
 (function(){
   var sec=document.getElementById('gx'), stage=document.getElementById('gxStage');
   // Die Klasse gx-on setzt fpv.html gleich beim Aufbau, außer jemand wünscht weniger Bewegung. Ohne sie bleibt der ruhige Aufbau stehen.
-  if(!sec||!sec.classList.contains('gx-on')) return;
+  if(!sec||!sec.classList.contains('gx-on')){
+    // Ruhiger Aufbau: der Film als gewöhnliches Video mit Bedienleiste; sein Vorschaubild ist das Standbild (erst hier gesetzt, damit es sonst niemand lädt).
+    var sv=sec&&sec.querySelector('video.gx-still-film[data-poster]'); if(sv) sv.poster=sv.getAttribute('data-poster');
+    return;
+  }
   var gog=document.getElementById('gxGoggles'), film=document.getElementById('gxFilm'), filmL=document.getElementById('gxFilmL'),
       glass=document.getElementById('gxGlass'), glassL=document.getElementById('gxGlassL'), glow=document.getElementById('gxGlow'), glowL=document.getElementById('gxGlowL'),
       G=(window.gxDrone=window.gxDrone||{}), dcv=document.getElementById('gxDrone3d'), text=document.getElementById('gxText'), head=document.getElementById('gxHead'), hint=document.getElementById('gxHint'),
@@ -138,26 +142,51 @@
   }
 
   // ---- Der Film als Videodatei -------------------------------------------------------------------------------------------
-  // Er wartet angehalten auf seinem Startbild (data-start, Sekunden) und ist so schon im rechten Sichtfenster zu sehen.
-  // Öffnet render() das Tor (filmGate), läuft er von genau diesem Bild los. Zurück bei der Brille wartet er wieder dort.
+  // Unter dem Video liegt immer das Standbild (dasselbe Bild wie data-start, Sekunden). Das Video wird erst sichtbar, wenn der Browser
+  // wirklich ein Bild von ihm auf den Schirm gebracht hat (filmSeen). Manche Browser tun das schon, während es angehalten auf seinem
+  // Startbild wartet: dann steht es bereits im rechten Sichtfenster. Andere (Safari) malen erst, wenn es läuft: bis dahin bleibt das
+  // Standbild stehen, nie eine schwarze Fläche.
+  // Öffnet render() das Tor (filmGate), läuft der Film von seinem Startbild los. Zurück bei der Brille wartet er wieder dort.
   // Es gibt nur einen Soll-Zustand (läuft / wartet); filmSync() gleicht das Video bei jedem Ereignis daran an. So kann keine
   // Reihenfolge von Laden, Scrollen und Tab-Wechsel den Film hängen lassen.
-  // Verweigert der Browser den Start ohne Antippen (z. B. iPhone im Stromsparmodus), erscheint ein Knopf "Film abspielen".
-  var T=nat?parseFloat(vf.getAttribute('data-start'))||0:0, gateOpen=false, onStage=true, trying=false, needTap=false,
-      playBtn=vid&&vid.querySelector('.gx-play'), sndBtn=vid&&vid.querySelector('.sound-on');
+  // Verweigert der Browser den Start ohne Antippen (z. B. Stromsparmodus), erscheint ein Knopf "Film abspielen"; jede frühere echte
+  // Eingabe auf der Seite schaltet den Film schon vorher frei (filmPrime).
+  // Kommt die große Datei nicht schnell genug, übernimmt die kleine (filmSmall).
+  var T=nat?parseFloat(vf.getAttribute('data-start'))||0:0, gateOpen=false, onStage=true, trying=false, needTap=false, seen=false, primed=false,
+      playT0=-1, slowT=0, playBtn=vid&&vid.querySelector('.gx-play'), sndBtn=vid&&vid.querySelector('.sound-on');
+  function filmSrc(src){
+    vf._src=src; seen=false; trying=false; playT0=-1; vf.classList.remove('is-ready','is-playing');
+    vf.preload='auto';
+    vf.src=src+(T>0?'#t='+T:'');   // #t= lässt den Browser gleich das Startbild holen
+    vf.load();
+    filmWatch();
+  }
   function filmLoad(){
     if(!nat||vf._src) return;
     var small=vf.getAttribute('data-src-small');
     // Die kleinere Datei für Handys und für langsame oder sparsame Verbindungen
     var c=navigator.connection, slow=!!c&&(c.saveData||c.downlink<5||/2g|3g/.test(c.effectiveType||''));
-    vf._src=(small&&(slow||(window.matchMedia&&matchMedia('(max-width: 820px)').matches)))?small:vf.getAttribute('data-src');
-    vf.preload='auto';
-    vf.src=vf._src+(T>0?'#t='+T:'');   // #t= lässt auch iPhones gleich das Startbild zeigen
-    vf.load();
+    filmSrc((small&&(slow||(window.matchMedia&&matchMedia('(max-width: 820px)').matches)))?small:vf.getAttribute('data-src'));
+    // Ist die große Datei nach 4 s noch nicht spielbereit, ist die Leitung zu langsam für sie (oder der Browser lädt nichts vor).
+    setTimeout(function(){if(vf.readyState<3&&vf.paused) filmSmall();},4000);
+  }
+  function filmSmall(){
+    var small=vf.getAttribute('data-src-small');
+    if(!small||!vf._src||vf._src===small) return;
+    filmSrc(small); filmSync();
+  }
+  // Sichtbar wird das Video erst mit einem wirklich gezeigten Bild ab dem Startbild (nicht mit dem allerersten Bild der Datei).
+  function filmSeen(){if(!seen){seen=true;vf.classList.add('is-ready');}}
+  function filmWatch(){
+    if(!vf.requestVideoFrameCallback) return;
+    var src=vf._src;
+    vf.requestVideoFrameCallback(function(now,m){
+      if(vf._src!==src||seen) return;
+      if(m&&m.mediaTime>=T-.08) filmSeen(); else filmWatch();
+    });
   }
   function filmSync(){
     if(!nat||!vf._src) return;
-    if(vf.readyState>=2) vf.classList.add('is-ready');
     if(gateOpen&&onStage&&!document.hidden){
       if(vf.paused&&!trying&&!needTap) filmPlay();
     }else{
@@ -166,38 +195,61 @@
     }
   }
   function filmPlay(){
-    trying=true;
-    var pr; try{pr=vf.play();}catch(e){pr=null;}
+    trying=true; vf.muted=vf.muted||!vf._sound;   // ohne Ton, solange niemand den Ton eingeschaltet hat: nur so darf ein Film von selbst starten
+    var src=vf._src, pr; try{pr=vf.play();}catch(e){pr=null;}
     if(!pr||!pr.then){trying=false;return;}
-    pr.then(function(){trying=false;filmSync();},function(e){
+    pr.then(function(){if(vf._src!==src) return; trying=false;filmSync();},function(e){
+      if(vf._src!==src) return;
       trying=false;
       if(e&&e.name==='NotAllowedError'){needTap=true;vid.classList.add('needs-tap');if(playBtn) playBtn.hidden=false;}
       else if(e&&e.name==='AbortError') filmSync();   // von einem Anhalten unterbrochen: Soll-Zustand neu prüfen
     });
   }
+  // Läuft der Film 3 s nach dem Öffnen des Tors noch nicht (oder bleibt er hängen), übernimmt die kleine Datei.
+  function filmSlow(){
+    clearTimeout(slowT);
+    if(gateOpen) slowT=setTimeout(function(){if(gateOpen&&onStage&&!document.hidden&&!needTap&&(vf.paused||vf.readyState<3)) filmSmall();},3000);
+  }
   function filmGate(open){
     if(!vf._src&&open) filmLoad();
     if(open===gateOpen) return;
-    gateOpen=open; vf.classList.toggle('is-open',open); filmSync();
+    gateOpen=open; vf.classList.toggle('is-open',open); filmSync(); filmSlow();
   }
   function filmTap(){
     if(!needTap) return;
     needTap=false; vid.classList.remove('needs-tap'); if(playBtn) playBtn.hidden=true;
     filmSync();
   }
+  // Die erste echte Eingabe irgendwo auf der Seite (Klick, Taste, Antippen) schaltet den Film für später frei: Er läuft kurz an,
+  // filmSync() hält ihn sofort wieder auf seinem Startbild an. Danach darf er auch in sparsamen Browsern von selbst starten.
+  function filmPrime(){
+    if(primed) return; primed=true;
+    removeEventListener('pointerup',filmPrime,true); removeEventListener('keydown',filmPrime,true);
+    if(needTap||gateOpen||!vf.paused) return;
+    if(!vf._src) filmLoad();
+    var src=vf._src, pr; try{pr=vf.play();}catch(e){pr=null;}
+    if(pr&&pr.then) pr.then(function(){if(vf._src===src) filmSync();},function(){});
+  }
   if(nat){
     ['loadedmetadata','loadeddata','canplay','seeked','pause'].forEach(function(n){vf.addEventListener(n,filmSync);});
-    vf.addEventListener('pause',function(){vf.classList.remove('is-playing');});
-    vf.addEventListener('playing',function(){vf.classList.add('is-ready','is-playing');});
-    vf.addEventListener('error',function(){vf.classList.remove('is-ready','is-playing');});   // Datei fehlt: das Standbild darunter bleibt
+    vf.addEventListener('pause',function(){vf.classList.remove('is-playing');playT0=-1;});
+    vf.addEventListener('playing',function(){vf.classList.add('is-playing');playT0=vf.currentTime;clearTimeout(slowT);});
+    // Ohne requestVideoFrameCallback: sichtbar, sobald die Zeit beim Laufen wirklich vorangeht
+    vf.addEventListener('timeupdate',function(){if(!seen&&!vf.paused&&playT0>=0&&vf.currentTime>playT0+.1) filmSeen();});
+    vf.addEventListener('waiting',filmSlow);
+    vf.addEventListener('error',function(){   // große Datei fehlt oder bricht ab: die kleine versuchen; sonst bleibt das Standbild
+      var small=vf.getAttribute('data-src-small');
+      if(small&&vf._src&&vf._src!==small) filmSmall(); else{seen=false;vf.classList.remove('is-ready','is-playing');}
+    });
     document.addEventListener('visibilitychange',filmSync);
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){onStage=es[es.length-1].isIntersecting;filmSync();}).observe(stage);
     if(playBtn) playBtn.addEventListener('click',filmTap);
     addEventListener('pointerup',filmTap); addEventListener('keydown',filmTap);   // jede echte Eingabe erlaubt dem Browser den Start
+    addEventListener('pointerup',filmPrime,true); addEventListener('keydown',filmPrime,true);
     if(sndBtn) sndBtn.addEventListener('click',function(){
       // Nur ein Film mit Ton: die Vimeo-Filme weiter unten anhalten
       document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function(o){if(o._vp) o._vp.pause().catch(function(){});});
-      vf.muted=false; vf.volume=1; needTap=false; vid.classList.remove('needs-tap'); if(playBtn) playBtn.hidden=true;
+      vf._sound=true; vf.muted=false; vf.volume=1; needTap=false; vid.classList.remove('needs-tap'); if(playBtn) playBtn.hidden=true;
       sndBtn.remove(); filmSync();
     });
     // Laden erst, wenn das erste Bild steht: eine halbe Sekunde nachdem der Ladebildschirm die Bühne geöffnet hat (sein Schleier ist dann weg)

@@ -85,7 +85,7 @@
 /* Final call to action over the still */
 .c-final { --img-h: clamp(600px, 62vw, 820px); position: relative; overflow: hidden; color: var(--on-band); background: var(--band); padding-block: calc(var(--img-h) * .57) clamp(64px, 10vw, 110px); }
 /* The house photo sits at the top, clearly visible, and fades into the band colour so the card below sits on the same dark as the footer */
-.c-final::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--img-h); background: linear-gradient(180deg, rgba(14,17,16,.30) 0%, rgba(14,17,16,.08) 22%, rgba(14,17,16,.15) 48%, rgba(29,29,31,.8) 74%, var(--band) 97%), url("../fpv/final.jpg") center 42% / cover; }
+.c-final::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--img-h); background: linear-gradient(180deg, rgba(14,17,16,.30) 0%, rgba(14,17,16,.08) 22%, rgba(14,17,16,.15) 48%, rgba(29,29,31,.8) 74%, var(--band) 97%), url("../fpv/final.jpg?v=2") center 42% / cover; }
 @media (max-width: 760px) {
   /* Phones: shorter photo area, zoomed in on the house, text starts below it */
   .c-final { --img-h: 470px; padding-top: calc(var(--img-h) * .6); }
@@ -495,8 +495,8 @@ html:has(.has-gx) { scroll-padding-top: 12px; }
    waits on its start frame (is-parked) and, once the window is as tall as the screen (is-shown), while it plays (is-open). */
 .gx-video :is(iframe, video) { position: absolute; border: 0; opacity: 0; transition: opacity .6s ease, filter .4s; pointer-events: none; will-change: transform, clip-path, opacity; }
 .gx-video iframe.is-parked, .gx-video.is-shown iframe.is-open.is-playing { opacity: 1; }
-/* The film as a file on this site (video): it shows as soon as its start frame is loaded, waiting or playing. */
-.gx-video video { object-fit: cover; background: #000; transition: opacity .25s ease, filter .4s; }
+/* The film as a file on this site (video): it shows once the browser has really put one of its pictures on the screen (is-ready, fpv-intro.js), waiting or playing. */
+.gx-video video { object-fit: cover; transition: opacity .25s ease, filter .4s; }   /* no background of its own: until the film really shows a picture, the still underneath is what one sees */
 .gx-video video.is-ready { opacity: 1; }
 .gx-video :is(iframe, video).is-lens { filter: brightness(1.22) saturate(1.12); }
 /* Only if the browser refuses to start the film by itself (e.g. iPhone in Low Power Mode): one tap starts it. */
@@ -541,5 +541,5 @@ html:has(.has-gx) { scroll-padding-top: 12px; }
 .gx-on.gx-type .gx-text { animation: gx-type-in .4s ease both; }
 @keyframes gx-type-in { from { opacity: 0; } }
 /* The two lens windows show a small version of the film still (16 KB) until the full one (170 KB) is in; at lens size they look the same. */
-.gx-on .gx-film::before { content: ""; position: absolute; inset: 0; background: url("../fpv/final-s.jpg") center / cover; transition: filter .4s; }
+.gx-on .gx-film::before { content: ""; position: absolute; inset: 0; background: url("../fpv/final-s.jpg?v=2") center / cover; transition: filter .4s; }
 .gx-on .gx-film.is-lens::before { filter: brightness(1.22) saturate(1.12); }   /* same lift as the full picture gets in the lens */
