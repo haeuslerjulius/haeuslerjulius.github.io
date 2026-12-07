@@ -378,7 +378,7 @@ function gpuContext(canvas) {
   key.target.position.set(40, 0, -30);
   const rim = new THREE.DirectionalLight(0xbcd6ff, 2.4); rim.position.set(-320, 150, -300); scene.add(rim);
   const rim2 = new THREE.DirectionalLight(0xffd9b0, 1.4); rim2.position.set(360, 120, -220); scene.add(rim2);
-  (function () {
+  function makeEnv() {
     const es = new THREE.Scene();
     es.add(new THREE.Mesh(new THREE.SphereGeometry(900, 24, 12), new THREE.MeshBasicMaterial({ color: 0x07080a, side: THREE.BackSide })));
     const box = (w, h, col, k, pos) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(pos[0], pos[1], pos[2]); m.lookAt(0, 0, 0); es.add(m); };
@@ -388,8 +388,11 @@ function gpuContext(canvas) {
     box(460, 120, 0xffffff, 6, [0, 60, 640]);
     box(300, 180, 0xdfe9ff, 8, [120, 260, -600]);
     const fl = new THREE.Mesh(new THREE.CircleGeometry(880, 32), new THREE.MeshBasicMaterial({ color: 0x15171a })); fl.rotation.x = -Math.PI / 2; fl.position.y = -160; es.add(fl);
-    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, .035, 1, 3000).texture; pm.dispose();
-  })();
+    const old = scene.environment, pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, .035, 1, 3000).texture; pm.dispose();
+    if (old) old.dispose();
+    es.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+  }
+  makeEnv();
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(1100, 1100), new THREE.MeshBasicMaterial({ map: DR.radialTex([[0, 'rgba(160,168,180,.26)'], [.3, 'rgba(135,143,156,.14)'], [.65, 'rgba(120,128,140,.04)'], [1, 'rgba(110,118,128,0)']]), transparent: true, depthWrite: false, toneMapped: false }));
   pool.rotation.x = -Math.PI / 2; pool.position.set(40, -.06, -30); pool.renderOrder = 1; scene.add(pool);
   const shadowM = new THREE.ShadowMaterial({ opacity: .8, depthWrite: false });
@@ -514,6 +517,12 @@ function gpuContext(canvas) {
   /* ---------- Bildaufbau ---------- */
   const stage = canvas.parentElement, steps = [].slice.call(sec.querySelectorAll('.ab-steps li')), bars = steps.map(li => li.querySelector('.ab-bar b'));
   let W = 0, H = 0, ready = false, visible = false, raf = 0, dirty = true, shown = false;
+  // Vorwärmen: Das erste Bild ist das teure (alle Materialien werden für den Grafikchip übersetzt, Schattenkarte und Texturen angelegt).
+  // Entstand es erst, wenn der Abschnitt schon heranscrollt, hielt es die Seite genau dann an; ein Telefon scrollt dabei weiter
+  // und zeigt für einen Moment eine leere Fläche. Darum entsteht es früh, solange der Abschnitt noch weit unten liegt:
+  // 0 = noch nicht, 1 = Materialien werden übersetzt (im Hintergrund, wo der Browser das kann), 2 = erstes Bild steht an, 3 = fertig.
+  let warm = 0, warmArmed = false, warmT = 0, near = false, lost = 0;
+  const stat = { t0: 0, compile: 0, first: 0 };
   let target = 0, P = 0, lastLed = true, activeStep = -1;
   const frame = sec.querySelector('.ab-frame');
   function layout() {
@@ -544,7 +553,7 @@ function gpuContext(canvas) {
     bars.forEach((b, i) => { if (b) b.style.transform = 'scaleX(' + ramp(e[i], e[i + 1], p).toFixed(4) + ')'; });
   }
   function tick(now) {
-    raf = 0; if (!ready || !visible) { lastT = 0; return; }
+    raf = 0; if (!ready || warm < 2 || !(visible || warm === 2)) { lastT = 0; return; }
     if (lastT) govern(now - lastT);
     const dt = Math.min(.05, lastT ? (now - lastT) / 1000 : .016); lastT = now;
     const d = target - P; P = Math.abs(d) < .0004 ? target : P + d * Math.min(1, dt * 9);
@@ -554,14 +563,27 @@ function gpuContext(canvas) {
     const F = fly(P, dt, now / 1000);
     const moving = P !== target || F.moving;
     if (moving || dirty || redrawn || F.led !== lastLed) {
-      dirty = false; lastLed = F.led; renderer.render(scene, camera);
+      dirty = false; lastLed = F.led;
+      if (warm === 2) { const t0 = performance.now(); renderer.render(scene, camera); stat.first = performance.now() - t0; }
+      else renderer.render(scene, camera);
       if (!shown) { shown = true; sec.classList.add('ab-drawn'); }
     }
+    if (warm === 2) { warm = 3; if (!visible) { lastT = 0; return; } }      // vorgewärmt; weiter geht es, wenn der Abschnitt in die Nähe kommt
     if (moving) { if (!raf) raf = requestAnimationFrame(tick); }      // der Wächter kann über layout() schon ein Bild angefordert haben
     else { lastT = 0; clearTimeout(slowT); slowT = setTimeout(kick, 140); }
   }
   let slowT = 0;
   function kick() { if (!raf && !document.hidden) raf = requestAnimationFrame(tick); }
+  function warmUp() {
+    if (warm || !ready) return; warm = 1; clearTimeout(warmT); stat.t0 = performance.now();
+    const go = () => { if (warm !== 1) return; stat.compile = performance.now() - stat.t0; warm = 2; dirty = true; kick(); };
+    try { renderer.compileAsync(scene, camera).then(go, go); } catch (e) { go(); }
+    setTimeout(go, 4000);
+  }
+  // Der Zeitpunkt: sobald die Eröffnungsbühne offen ist und die Seite einen Moment ruht (nicht mitten in einer Scrollbewegung).
+  // Spätestens aber, wenn der Abschnitt auf drei Bildschirmhöhen herangekommen ist.
+  function warmSoon() { if (warm) return; clearTimeout(warmT); warmT = setTimeout(warmUp, 300); }
+  function armWarm() { if (warmArmed) return; warmArmed = true; warmSoon(); }
 
   /* ---------- Scrollen und sauberes Einrasten am Ende ---------- */
   let lastY = pageYOffset, dir = 0, idleT = 0, touching = false, snapRaf = 0;
@@ -582,6 +604,7 @@ function gpuContext(canvas) {
   function onScroll() {
     const y = pageYOffset; if (!snapRaf) { if (y !== lastY) dir = y > lastY ? 1 : -1; }
     lastY = y; target = progress(); kick();
+    if (warmArmed && !warm) warmSoon();
     if (!snapRaf) { clearTimeout(idleT); idleT = setTimeout(snap, 160); }
   }
   addEventListener('scroll', onScroll, { passive: true });
@@ -589,19 +612,32 @@ function gpuContext(canvas) {
   ['touchend', 'touchcancel'].forEach(ev => addEventListener(ev, () => { touching = false; clearTimeout(idleT); idleT = setTimeout(snap, 160); }, { passive: true }));
   addEventListener('resize', layout);
   document.addEventListener('visibilitychange', kick);
-  if ('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[e.length - 1].isIntersecting; kick(); }, { rootMargin: '25% 0px' }).observe(sec); else visible = true;
+  // Gezeichnet wird ab einer Bildschirmhöhe Abstand (vorher 25 %), damit das Bild sicher steht, bevor der Abschnitt zu sehen ist
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(e => { visible = e[e.length - 1].isIntersecting; if (visible) { dirty = true; warmUp(); } kick(); }, { rootMargin: '100% 0px' }).observe(sec);
+    new IntersectionObserver((e, io) => { if (e[e.length - 1].isIntersecting) { io.disconnect(); near = true; warmUp(); } }, { rootMargin: '300% 0px' }).observe(sec);
+  } else visible = true;
+  // Verliert der Browser den Grafikkontext (auf Telefonen etwa bei knappem Speicher) und stellt ihn wieder her, ist alles auf dem Grafikchip weg:
+  // three.js legt Netze, Texturen und Schattenkarte von selbst neu an, die Umgebung (Spiegelungen) und das Bild müssen neu entstehen.
+  canvas.addEventListener('webglcontextrestored', () => { lost++; try { makeEnv(); applyTier(); } catch (e) {} scrKey = ''; scrTex.needsUpdate = true; dirty = true; kick(); });
 
   sec.classList.add('ab-on');
-  const start = () => { layout(); target = P = progress(); ready = true; dirty = true; kick(); };
+  const start = () => {
+    layout(); target = P = progress(); ready = true; dirty = true;
+    if (visible || near) warmUp();
+    else if (window.fpvStageReady || document.readyState === 'complete' || !document.getElementById('gxLoad')) armWarm();
+    else { addEventListener('fpv:stage-ready', armWarm); addEventListener('load', armWarm); setTimeout(armWarm, 4000); }
+    kick();
+  };
   const fontsIn = () => { scrKey = ''; kick(); };
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('500 40px Archivo'), document.fonts.load('800 40px Archivo')]).then(fontsIn, fontsIn);
   requestAnimationFrame(start);
-  window.abStage = { T, set: v => { target = P = v; dirty = true; kick(); }, get p() { return P; }, get tier() { return tier; }, get gpu() { return gpuName; }, get ms() { return gov.last; }, get calls() { return renderer.info.render.calls; } };
+  window.abStage = { T, set: v => { target = P = v; dirty = true; kick(); }, get p() { return P; }, get tier() { return tier; }, get gpu() { return gpuName; }, get ms() { return gov.last; }, get calls() { return renderer.info.render.calls; }, get warm() { return warm; }, get stat() { return stat; }, get lost() { return lost; } };
   // ?abinfo in der Adresse blendet eine Zeile ein: Grafikchip, Stufe, Leinwandgröße, Bildabstand. Zum Nachfragen, wenn es irgendwo ruckelt.
   if (/[?&]abinfo\b/.test(location.search)) {
     const el = document.createElement('div');
     el.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;max-width:calc(100vw - 16px);padding:6px 9px;border-radius:6px;background:rgba(0,0,0,.78);color:#fff;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;pointer-events:none';
     document.body.appendChild(el);
-    setInterval(() => { el.textContent = gpuName + ' | Stufe ' + tier + (gov.on ? '' : ' fest') + ' | ' + canvas.width + 'x' + canvas.height + ' (Fenster ' + innerWidth + 'x' + innerHeight + ' @' + (devicePixelRatio || 1) + ') | ' + (gov.last ? gov.last.toFixed(1) + ' ms' : 'noch keine Messung'); }, 500);
+    setInterval(() => { el.textContent = gpuName + ' | Stufe ' + tier + (gov.on ? '' : ' fest') + ' | ' + canvas.width + 'x' + canvas.height + ' (Fenster ' + innerWidth + 'x' + innerHeight + ' @' + (devicePixelRatio || 1) + ') | ' + (gov.last ? gov.last.toFixed(1) + ' ms' : 'noch keine Messung') + ' | vorgewärmt ' + (warm < 3 ? 'nein (' + warm + ')' : Math.round(stat.compile) + ' + ' + Math.round(stat.first) + ' ms nach ' + Math.round(stat.t0 / 1000) + ' s') + (lost ? ' | Kontext neu ' + lost : ''); }, 500);
   }
 })();
