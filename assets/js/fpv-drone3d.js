@@ -7,6 +7,8 @@ import * as THREE from './three.module.min.js';   // three.js r160, MIT-Lizenz (
 // Dort gilt dasselbe wie ohne WebGL: die Seite kommt ohne die 3D-Drohne aus. Deshalb holt die Seite den WebGL-Kontext selbst
 // (nur mit Grafikchip: failIfMajorPerformanceCaveat, dazu der Name des Renderers) und gibt ihn three.js fertig mit.
 // So entsteht ohne Grafikchip gar kein Kontext, und three.js meldet keinen Fehler in der Konsole.
+// Auf der FPV-Seite macht das schon der Kopf der Seite (Layout client.html): ohne Grafikchip lädt er three.js und diese Datei gar nicht erst,
+// mit Grafikchip liegt der fertige Kontext samt Zeichenfläche in window.gxGL. Die Funktion hier bleibt für den Fall, dass die Datei ohne diesen Kopf läuft.
 // window.fpvNo3d merkt sich das Ergebnis für die Ablauf-Szene (fpv-ablauf.js, dort dieselbe Funktion).
 // Zum Prüfen auf einem Rechner ohne Grafikchip (Tests in der Cloud): ?gx3d in der Adresse zeichnet die 3D-Szenen trotzdem.
 function gpuContext(canvas) {
@@ -33,7 +35,7 @@ function gpuContext(canvas) {
   if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let renderer;
   try {
-    const gl = gpuContext(canvas);
+    const pre = window.gxGL, gl = pre && pre.canvas === canvas ? pre.gl : gpuContext(canvas);
     if (!gl) throw 0;
     renderer = new THREE.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true, powerPreference: 'high-performance' });
   } catch (e) { if (renderer) renderer.dispose(); canvas.style.display = 'none'; S.drawn = true; dispatchEvent(new Event('gx:drone')); return; }   // ohne WebGL: der Ladezustand wartet nicht auf die Drohne

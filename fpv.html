@@ -22,12 +22,16 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
       <p class="gx-slogan">{% assign hs = f.headline | split: '. ' %}{% for part in hs %}<span>{{ part }}{% unless forloop.last %}. {% endunless %}</span>{% endfor %}</p>
     </div>
     <canvas class="gx-drone3d" id="gxDrone3d" aria-hidden="true"></canvas>
+    <script>/* Die Zeichenfläche der Drohne hat der Kopf der Seite (Layout client.html) samt WebGL-Kontext schon angelegt, wenn es einen Grafikchip gibt: sie kommt hier an ihren Platz. Ohne 3D bleibt die leere Fläche unsichtbar. */
+    (function(g,c){if(g&&g.canvas){g.canvas.id=c.id;g.canvas.className=c.className;g.canvas.setAttribute('aria-hidden','true');c.parentNode.replaceChild(g.canvas,c);}else if(window.fpvNo3d)c.style.display='none';})(window.gxGL,document.getElementById('gxDrone3d'));</script>
     <img class="gx-goggles" id="gxGoggles" src="{{ '/assets/fpv/goggles.webp' | relative_url }}?v=2" width="2120" height="1197" alt="Videobrille, Blick in die beiden Sichtfenster" decoding="async" fetchpriority="high">
     <div class="gx-glow" id="gxGlowL" aria-hidden="true"></div>
     <div class="gx-glow" id="gxGlow" aria-hidden="true"></div>
-    <div class="gx-film is-lens" id="gxFilmL" aria-hidden="true"><img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="" fetchpriority="low"></div>
+    <!-- Die große Fassung des Filmbilds (final.jpg) bekommt ihre Adresse erst vom Skript unter der Bühne, wenn das erste Bild steht; ohne JavaScript gilt das Bild im noscript. -->
+    <div class="gx-film is-lens" id="gxFilmL" aria-hidden="true"><img data-src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="" fetchpriority="low"></div>
     <div class="gx-film" id="gxFilm">
-      <img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="Drohnenflug: Anflug auf ein Einfamilienhaus im Bau" fetchpriority="low">
+      <img data-src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="Drohnenflug: Anflug auf ein Einfamilienhaus im Bau" fetchpriority="low">
+      <noscript><img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="Drohnenflug: Anflug auf ein Einfamilienhaus im Bau"></noscript>
       <iframe class="gx-still-film" data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-media="(prefers-reduced-motion: reduce)" title="Drohnenflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
     </div>
     <div class="gx-video" id="gxVideo">
@@ -58,9 +62,20 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
   // Nötig sind Brille, kleines Filmbild, beide Schriften und der Aufbau der Bühne. Auf die 3D-Drohne wartet die Bühne danach höchstens 1,5 s;
   // kommt sie später, blendet sie sich selbst ein. Spätestens nach 8 s, oder sobald jemand scrollt, geht die Bühne auf, mit dem, was da ist.
   // window.fpvStageReady und das Ereignis "fpv:stage-ready" melden das Öffnen (der Film beginnt erst dann zu laden).
+  // Auch die große Fassung des Filmbilds (final.jpg, 170 KB) lädt erst, wenn die Bühne offen und gezeichnet ist: fürs erste Bild genügt die kleine,
+  // und auf langsamen Verbindungen nimmt die große dem ersten Bild sonst Bandbreite weg. Sie zeigt sich, sobald sie ganz da ist.
   (function(){
     var sec=document.getElementById('gx'), box=document.getElementById('gxLoad');
-    if(!sec||!box||!sec.classList.contains('gx-loading')){window.fpvStageReady=true;return;}
+    function big(){
+      [].forEach.call(document.querySelectorAll('.gx-film img[data-src]'),function(im){
+        if(sec&&sec.classList.contains('gx-on')){   // erst zeigen, wenn sie ganz da ist (sie baut sich sonst unscharf auf)
+          im.style.visibility='hidden';
+          var show=function(){im.style.visibility='';}; im.addEventListener('load',show); im.addEventListener('error',show);
+        }
+        im.src=im.getAttribute('data-src'); im.removeAttribute('data-src');
+      });
+    }
+    if(!sec||!box||!sec.classList.contains('gx-loading')){big();window.fpvStageReady=true;return;}
     var bar=document.getElementById('gxLoadBar'), num=document.getElementById('gxLoadN'), total=0, got=0, need=0, shown=0, raf=0, over=false, armed=false, capT, graceT;
     function count(){
       raf=0; var t=over?1:total?got/total:0; shown+=(t-shown)*.18; if(t-shown<.004) shown=t;
@@ -85,6 +100,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
       if(over) return; over=true; clearTimeout(capT); clearTimeout(graceT); removeEventListener('scroll',onScroll);
       draw();
       window.fpvStageReady=true; try{dispatchEvent(new Event('fpv:stage-ready'));}catch(e){}
+      requestAnimationFrame(function(){requestAnimationFrame(big);});
       sec.classList.add('gx-type'); box.classList.add('is-done');
       setTimeout(function(){sec.classList.remove('gx-loading');box.hidden=true;},460);
     }
@@ -101,11 +117,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
     font('1em Newsreader',f2);
     setTimeout(type,2500);
     image(document.getElementById('gxGoggles'),part(9));
-    [].forEach.call(sec.querySelectorAll('.gx-film img'),function(im){   // die große Fassung des Filmbilds erst zeigen, wenn sie ganz da ist (sie baut sich sonst unscharf auf)
-      if(im.complete) return; im.style.visibility='hidden';
-      var show=function(){im.style.visibility='';}; im.addEventListener('load',show); im.addEventListener('error',show);
-    });
-    // Vom Filmbild genügt fürs erste Bild die kleine Fassung (final-s.jpg, liegt per CSS in beiden Sichtfenstern); die große lädt dahinter weiter.
+    // Vom Filmbild genügt fürs erste Bild die kleine Fassung (final-s.jpg, liegt per CSS in beiden Sichtfenstern); die große folgt nach dem Öffnen (big).
     var small=new Image(); small.src={{ '/assets/fpv/final-s.jpg' | relative_url | jsonify }}; image(small,part(2));
     // Aufbau der Bühne (fpv-intro.js setzt gx-ready) und erstes Bild der 3D-Drohne (fpv-drone3d.js meldet "gx:drone")
     var placed=part(2), drone=part(18,true), G=window.gxDrone;
@@ -313,7 +325,7 @@ Words: _data/fpv.yml, key pause. Styles: "Pause between Paket and Ablauf" in cli
   </div>
   <script type="application/json" id="abData">{{ f.steps_scene | jsonify }}</script>
   <script>/* reserve the tall stage before the 3D script arrives, so the page below does not jump */
-  (function(){var s=document.getElementById('ablauf');if(s&&window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('ab-on');})();</script>
+  (function(){var s=document.getElementById('ablauf');if(s&&window.WebGLRenderingContext&&!window.fpvNo3d&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('ab-on');})();</script>
 </section>
 
 <section class="sec c-faq-sec" id="fragen">
