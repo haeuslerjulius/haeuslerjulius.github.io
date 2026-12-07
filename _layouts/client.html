@@ -7,6 +7,29 @@
 {% if page.goggles %}{% comment %}Opening scene: everything its first picture needs starts loading at once, in parallel (the loader in fpv.html waits for these).{% endcomment %}<link rel="preload" as="image" href="{{ '/assets/fpv/goggles.webp' | relative_url }}?v=2" fetchpriority="high">
 <link rel="preload" as="image" href="{{ '/assets/fpv/final-s.jpg' | relative_url }}" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/newsreader-latin-opsz-normal.woff2' | relative_url }}" crossorigin>
+<script>/* Reloading the page: it starts at one of two places instead of somewhere in the middle of a scroll scene.
+   At the top (the beginning of the goggles scene), or, if the visitor had already scrolled down to the printer section (#paket) or further,
+   at the beginning of that section. Where the visitor was is noted in sessionStorage while scrolling and when the page is left.
+   Only a reload is handled; links such as /#anfrage and going back in the history behave as usual. */
+(function(w,d){
+  var K='fpvAtPaket',at=false,t=0,nav=w.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],
+      reload=nav?nav.type==='reload':!!(w.performance&&performance.navigation&&performance.navigation.type===1);
+  try{at=sessionStorage.getItem(K)==='1'}catch(e){}
+  function note(){t=0;var p=d.getElementById('paket');if(p)try{sessionStorage.setItem(K,p.getBoundingClientRect().top<=w.innerHeight/2?'1':'0')}catch(e){}}
+  w.addEventListener('pagehide',note);
+  w.addEventListener('scroll',function(){if(!t)t=setTimeout(note,150)},{passive:true});
+  if(!reload)return;
+  var hands=false,auto='scrollRestoration' in history;
+  if(auto)history.scrollRestoration='manual';   /* the browser would otherwise put the page back where it was */
+  function go(){
+    if(hands)return;
+    var p=at&&d.getElementById('paket'),y=p?Math.round(p.getBoundingClientRect().top+w.pageYOffset):0;
+    if(Math.abs(w.pageYOffset-y)>1)w.scrollTo({left:0,top:y,behavior:'instant'});
+  }
+  ['wheel','touchstart','pointerdown','keydown'].forEach(function(n){w.addEventListener(n,function(){hands=true},{passive:true,capture:true,once:true})});
+  d.addEventListener('DOMContentLoaded',go);
+  w.addEventListener('load',function(){go();setTimeout(function(){go();hands=true;if(auto)history.scrollRestoration='auto'},400)});   /* once more after late layout shifts, then hands off */
+})(window,document);</script>
 <script>/* 3D (the drone in the goggles, the Ablauf scene) only where a graphics chip draws it. The page asks for the WebGL context right here
    and starts loading three.js and the drone only if it gets one. Without a chip the processor would draw every frame and hold the page,
    so there, and for visitors who prefer reduced motion, none of the 3D code is loaded (window.fpvNo3d; the scripts at the end of this layout check it).
