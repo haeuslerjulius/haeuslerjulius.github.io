@@ -136,7 +136,7 @@
       vid.classList.toggle('is-shown',live);
       var end=hd;                                       // Endbild: Verlauf unter der Bildzeile und Tonknopf
       vid.style.setProperty('--end',end); vid.classList.toggle('is-on',end>.6);
-      if(nat) filmGate(!hold&&live);
+      if(nat){if(p>.012) filmWant(); filmGate(!hold&&live);}
       else if(vf&&window.fpvFilmGate) window.fpvFilmGate(vf,!hold&&(vf.hasAttribute('data-start')?live:p>.012));
     }
   }
@@ -152,11 +152,13 @@
   // Verweigert der Browser den Start ohne Antippen (z. B. Stromsparmodus), erscheint ein Knopf "Film abspielen"; jede frühere echte
   // Eingabe auf der Seite schaltet den Film schon vorher frei (filmPrime).
   // Kommt die große Datei nicht schnell genug, übernimmt die kleine (filmSmall).
-  var T=nat?parseFloat(vf.getAttribute('data-start'))||0:0, gateOpen=false, onStage=true, trying=false, needTap=false, seen=false, primed=false,
+  // Sparsam geladen: Solange niemand scrollt, holt der Browser nur die Eckdaten und das Startbild der Datei (preload "metadata").
+  // Erst mit dem ersten Scrollen in den Einstieg (filmWant) lädt er den Film voraus. Wer die Seite gleich wieder verlässt, lädt so keinen Film.
+  var T=nat?parseFloat(vf.getAttribute('data-start'))||0:0, gateOpen=false, onStage=true, trying=false, needTap=false, seen=false, primed=false, want=false,
       playT0=-1, slowT=0, playBtn=vid&&vid.querySelector('.gx-play'), sndBtn=vid&&vid.querySelector('.sound-on');
   function filmSrc(src){
     vf._src=src; seen=false; trying=false; playT0=-1; vf.classList.remove('is-ready','is-playing');
-    vf.preload='auto';
+    vf.preload=want?'auto':'metadata';
     vf.src=src+(T>0?'#t='+T:'');   // #t= lässt den Browser gleich das Startbild holen
     vf.load();
     filmWatch();
@@ -167,8 +169,12 @@
     // Die kleinere Datei für Handys und für langsame oder sparsame Verbindungen
     var c=navigator.connection, slow=!!c&&(c.saveData||c.downlink<5||/2g|3g/.test(c.effectiveType||''));
     filmSrc((small&&(slow||(window.matchMedia&&matchMedia('(max-width: 820px)').matches)))?small:vf.getAttribute('data-src'));
-    // Ist die große Datei nach 4 s noch nicht spielbereit, ist die Leitung zu langsam für sie (oder der Browser lädt nichts vor).
-    setTimeout(function(){if(vf.readyState<3&&vf.paused) filmSmall();},4000);
+  }
+  // Ab hier wird der Film gebraucht: vorausladen. Ist die große Datei 3 s später noch nicht spielbereit, ist die Leitung zu langsam für sie.
+  function filmWant(){
+    if(want) return; want=true;
+    if(!vf._src) filmLoad(); else vf.preload='auto';
+    setTimeout(function(){if(vf.readyState<3&&vf.paused) filmSmall();},3000);
   }
   function filmSmall(){
     var small=vf.getAttribute('data-src-small');
@@ -211,7 +217,7 @@
     if(gateOpen) slowT=setTimeout(function(){if(gateOpen&&onStage&&!document.hidden&&!needTap&&(vf.paused||vf.readyState<3)) filmSmall();},3000);
   }
   function filmGate(open){
-    if(!vf._src&&open) filmLoad();
+    if(open) filmWant();
     if(open===gateOpen) return;
     gateOpen=open; vf.classList.toggle('is-open',open); filmSync(); filmSlow();
   }
@@ -226,7 +232,7 @@
     if(primed) return; primed=true;
     removeEventListener('pointerup',filmPrime,true); removeEventListener('keydown',filmPrime,true);
     if(needTap||gateOpen||!vf.paused) return;
-    if(!vf._src) filmLoad();
+    filmWant();
     var src=vf._src, pr; try{pr=vf.play();}catch(e){pr=null;}
     if(pr&&pr.then) pr.then(function(){if(vf._src===src) filmSync();},function(){});
   }
