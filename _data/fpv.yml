@@ -2,24 +2,41 @@
 # Everything a client sees that you might want to change lives here.
 
 whatsapp: "491772383924"          # digits only, country code first
-whatsapp_text: "Hallo Julius, ich interessiere mich für einen Durchflug.\nOrt / Adresse: \nWohnfläche (ca. m²): \nWunschtermin: \nIch bin: Makler / Bauträger / Eigentümer"
+whatsapp_text: "Hallo Julius, ich interessiere mich für ein Immobilienvideo per Drohne.\nOrt / Adresse: \nWohnfläche (ca. m²): \nWunschtermin: \nIch bin: Makler / Bauträger / Eigentümer"
 whatsapp_question: "Hallo Julius, kurze Frage: "
 email_subject: "Anfrage Immobilienvideo per Drohne"
-email_body: "Hallo Julius,\n\nich interessiere mich für einen Durchflug.\nOrt / Adresse: \nWohnfläche (ca. m²): \nWunschtermin: \nIch bin: Makler / Bauträger / Eigentümer\n"
+email_body: "Hallo Julius,\n\nich interessiere mich für ein Immobilienvideo per Drohne.\nOrt / Adresse: \nWohnfläche (ca. m²): \nWunschtermin: \nIch bin: Makler / Bauträger / Eigentümer\n"
 
 label: "Immobilienvideo per Drohne · Raum Rosenheim"
 headline: "Ein Flug. Das ganze Haus. Ohne Schnitt."
-lede: "Eine handtellergroße Drohne fliegt in einer einzigen Kamerafahrt durch alle Räume. Ihre Interessenten sehen Grundriss, Licht und Übergänge, bevor sie zur Besichtigung kommen. Zum Festpreis, geliefert in 7&nbsp;Werktagen."
-film_note: "Einfamilienhaus im Bau · 66 Sekunden."
-film_credit: "Geflogen von Julius Häusler aus Stephanskirchen. Ich plane die Route, fliege und schneide jeden Film selbst."   # shown beside your photo, directly under the film
-for_whom: "Für Makler, Bauträger und Eigentümer, die verkaufen oder vermieten."
+lede: "Eine handtellergroße Drohne fliegt in einer einzigen Kamerafahrt durch alle Räume. Ihre Interessenten sehen Grundriss, Licht und Übergänge der Immobilie, bevor sie zur Besichtigung kommen. Zum Festpreis, geliefert in 7&nbsp;Werktagen."
+# Who the offer is for: the heading of the text block under the film and one line per kind of customer.
+for_whom: "Für alle, die im Raum Rosenheim ein Haus oder eine Wohnung verkaufen oder vermieten."
+who:
+  - name: "Makler"
+    text: "die ein Objekt vermarkten"
+  - name: "Bauträger"
+    text: "die einen Neubau verkaufen"
+  - name: "Eigentümer"
+    text: "die selbst verkaufen oder vermieten"
+# What the customer holds in the end: shown beside the list above.
+who_label: "Für wen"
+product_label: "Was Sie bekommen"
+product:
+  - name: "Ein Film"
+    text: "45 bis 90 Sekunden, ohne Schnitt"
+  - name: "Zwei Formate"
+    text: "quer fürs Exposé, hoch für Social Media"
+  - name: "Lieferung"
+    text: "in 7&nbsp;Werktagen, bereit zum Hochladen"
 
 # Opening scene at the top of the page: the visitor scrolls through the video goggles into the film.
-# The big headline above (headline) appears once the film fills the screen.
+# The big line above (headline) appears once the film fills the screen. The page's h1 (what search engines read as the main heading) is goggles.lead.
 goggles:
-  lead: "Fliegen Sie einmal mit."
-  text: "Mit dieser Videobrille steuere ich die Drohne durch Ihr Objekt."
-  hint: "Scrollen und durch die Brille schauen"
+  label: "Für Makler, Bauträger und Eigentümer · Raum Rosenheim"   # small line above the big one
+  lead: "Ich fliege mit der Drohne durch Ihre Immobilie."            # says the service at first sight
+  text: "Ein durchgehender Film durch alle Räume, fürs Exposé und für Social Media. Zum Festpreis, geliefert in 7&nbsp;Werktagen."   # not shown on phones, the first screen stays light there
+  hint: "Scrollen und den Beispielfilm ansehen"
   caption: "Einfamilienhaus im Bau"                 # bottom left on the film
   caption_note: "66 Sekunden, ein Flug, kein Schnitt"
   film_start: 8.4                               # second of the film that the still in the goggles (assets/fpv/final.jpg) shows; the film waits there and continues from it
@@ -31,6 +48,15 @@ intro_price: "0&nbsp;€"             # the first three customers pay nothing; s
 intro_left: 3
 intro_total: 3                     # how many free flights there were at the start; the receipt shows one box each and fills the taken ones
 intro_note: "Kostenlos für die ersten drei Kunden"
+# Why the first flights are free and what you ask for in return. Shown beside the receipt (Paket),
+# only while intro_left > 0. asks: one short line each.
+intro_why:
+  title: "Warum kostenlos?"
+  text: "Ich stehe am Anfang und brauche Referenzen. Sie bekommen das volle Paket, ohne Abstriche. Dafür bitte ich Sie um drei Dinge:"
+  asks:
+    - "Ich darf den Film als Referenz zeigen, hier und auf Instagram."
+    - "Sie sagen mir ehrlich, was gut war und was nicht."
+    - "Sind Sie zufrieden, empfehlen Sie mich weiter."
 price_note: "Endpreis: Als Kleinunternehmer berechne ich keine Umsatzsteuer. Größere Objekte und Gewerbe auf Anfrage."
 
 # What the package contains: short phrases, one line each on the receipt that the printer prints (fpv.html, #paket).
@@ -38,10 +64,10 @@ price_note: "Endpreis: Als Kleinunternehmer berechne ich keine Umsatzsteuer. Gr�
 package_lead: "Ein Festpreis, alles drin."   # first sentence beside the receipt; the intro offer is added after it while intro_left > 0
 package:
   - "Ein Flug, 45–90 Sekunden"
-  - "Querformat 16:9 in 4K"
-  - "Hochformat 9:16 für Social Media"
-  - "Farbkorrektur und Stabilisierung"
-  - "Sounddesign"
+  - "Querformat in 4K, fürs Exposé"
+  - "Hochformat für Social Media"
+  - "Ruhiges Bild, natürliche Farben"
+  - "Vertonung"
   - "Ihr Logo am Ende"
   - "Eine Korrekturrunde"
   - "Lieferung in 7 Werktagen"
@@ -66,23 +92,17 @@ receipt:
   display_busy: "Druckt"
   display_done: "Angebot fertig"
 
+# One quiet sentence between the printer and the three steps (nothing moves there). lead is white, text is grey.
+pause:
+  lead: "Ein Preis. Ein Ansprechpartner."
+  text: "Von der Anfrage bis zur Lieferung sprechen Sie mit dem, der fliegt."
+
 # Section with the floor plan: photos are single viewpoints, the flight is one line through the house.
 idea:
   label: "Der Unterschied"
   heading_1: "Fotos zeigen Räume."
-  heading_2: "Der Durchflug zeigt den Weg."
+  heading_2: "Der Flug zeigt den Weg."
   text: "Ein Foto pro Raum verrät nicht, wie man von der Haustür auf die Terrasse kommt. Eine einzige Kamerafahrt schon."
-
-# The four big numbers under the phone preview.
-facts:
-  - n: "1"
-    t: "Flug durchs ganze Objekt"
-  - n: "0"
-    t: "Schnitte"
-  - n: "2"
-    t: "Formate: quer und hoch"
-  - n: "7"
-    t: "Werktage bis zur Lieferung"
 
 steps:
   - title: "Anfrage"
@@ -93,17 +113,52 @@ steps:
     text: "Ich bin ein bis zwei Stunden vor Ort. Licht an, Türen offen, Personen und Haustiere außerhalb der Flugroute: mehr brauche ich nicht."
   - title: "Lieferung"
     when: "bis 7 Werktage danach"
-    text: "Innerhalb von 7 Werktagen bekommen Sie Querformat und Hochformat, bereit zum Hochladen."
+    text: "Innerhalb von 7 Werktagen bekommen Sie den Film quer fürs Exposé und hochkant fürs Handy, bereit zum Hochladen."
+
+# Ablauf scene: what the phone shows while the three steps play (illustration, not real data)
+steps_scene:
+  chat:
+    clock: "18:42"
+    name: "Julius Häusler"
+    sub: "Immobilienvideo"
+    day: "Heute"
+    input: "Nachricht"
+    ask: ["Musterstraße 12, Rosenheim", "140 m² Wohnfläche", "Am liebsten nächsten Samstag"]
+    ask_time: "18:42"
+    reply: ["Samstag passt.", "Ich bin um 10 Uhr bei Ihnen."]
+    reply_time: "19:05"
+  lock:
+    day: "Samstag"
+    clock: "10:00"
+    clock2: "11:40"
+    cal_app: "Kalender"
+    cal_when: "10:00"
+    cal_title: "Flugtag"
+    cal_text: "Julius Häusler ist ein bis zwei Stunden vor Ort."
+    msg_app: "Nachricht"
+    msg_when: "jetzt"
+    msg_title: "Julius Häusler"
+    msg_text: "Fertig, alles im Kasten. Ihr Film kommt in den nächsten Tagen."
+  film:
+    wide: "Querformat"
+    wide_ratio: "fürs Exposé"
+  reel:
+    clock: "9:41"
+    title: "Reels"
+    user: "julius.haeusler"      # same handle as instagram in _config.yml
+    follow: "Folgen"
+    caption: "Neubau Höhensteig, ein Flug ohne Schnitt"
+    audio: "♪ Originalton · julius.haeusler"
 
 faq:
-  - q: "Was ist ein FPV-Durchflug?"
-    a: "FPV heißt First Person View: Ich steuere eine kleine Drohne mit einer Videobrille, als säße ich selbst darin. So fliegt sie in einem Zug durch Türen, Flure und Treppenhäuser. Das geht mit einer Standard-Drohne nicht."
+  - q: "Was bedeutet FPV?"
+    a: "First Person View, also Ich-Perspektive: Ich steuere eine kleine Drohne mit einer Videobrille, als säße ich selbst darin. So fliegt sie in einem Zug durch Türen, Flure und Treppenhäuser. Eine gewöhnliche Kameradrohne kann das nicht."
   - q: "Ist das im Haus sicher?"
-    a: "Ich fliege drinnen mit einer kleinen Drohne mit geschlossenem Propellerschutz. Die Route plane ich vorab, und ich fliege nur, wenn niemand im Weg ist. Für den Fall der Fälle bin ich mit einer Drohnen-Haftpflichtversicherung versichert."
+    a: "Ich fliege drinnen mit einer kleinen Drohne, deren Propeller rundum abgedeckt sind. Die Route plane ich vorab, und ich fliege nur, wenn niemand im Weg ist. Für den Fall der Fälle bin ich mit einer Drohnen-Haftpflichtversicherung versichert."
   - q: "Das Haus ist bewohnt. Geht das trotzdem?"
     a: "Ja. Vorher räumen wir persönliche Dinge aus dem Bild, und wer im Haus ist, bleibt außerhalb der Flugroute. Spiegel und große Glasflächen plane ich in die Route ein. Jemand muss mir aufschließen, dabei sein müssen Sie nicht."
   - q: "Geht das auch draußen?"
-    a: "Ja. Der Flug beginnt in der Regel draußen und führt durch die Haustür ins Haus, wenn das Wetter ruhig ist. Ich fliege nach den EU-Regeln (EU-Kompetenznachweis A1/A3) und kläre vor dem Termin, was an Ihrem Standort erlaubt ist. Große Luftaufnahmen vom Grundstück biete ich derzeit nicht an."
+    a: "Ja. Der Flug beginnt in der Regel draußen und führt durch die Haustür ins Haus, wenn das Wetter ruhig ist. Ich habe den EU-Drohnenführerschein (Kompetenznachweis A1/A3) und kläre vor dem Termin, was an Ihrem Standort erlaubt ist. Große Luftaufnahmen vom Grundstück biete ich derzeit nicht an."
   - q: "Geht das auch im Rohbau?"
     a: "Ja. Der Film oben ist in einem Haus im Bau entstanden. Für Bauträger eignet sich das gut, um Baufortschritt und Raumgefühl früh zu zeigen."
   - q: "Wie weit im Voraus muss ich buchen?"
@@ -111,16 +166,16 @@ faq:
   - q: "Ist der Preis ein Endpreis?"
     a: "Ja. Als Kleinunternehmer berechne ich keine Umsatzsteuer, der angegebene Preis ist der Endpreis. Sie bekommen eine Rechnung. Anfahrt bis 30 km um Rosenheim ist inklusive, bis 60 km kommen pauschal 30&nbsp;€ dazu."
   - q: "Gibt es Musik?"
-    a: "Ich unterlege den Film mit Sounddesign aus eigenen Aufnahmen und frei nutzbaren Klängen, die Sie auch für Anzeigen verwenden dürfen. Oder Sie bekommen ihn ohne Ton und legen Ihre eigene Musik darunter."
+    a: "Ich vertone den Film mit eigenen Aufnahmen und frei nutzbaren Klängen, die Sie auch für Anzeigen verwenden dürfen. Oder Sie bekommen ihn ohne Ton und legen Ihre eigene Musik darunter."
   - q: "Kann mein Logo in den Film?"
     a: "Ja. Ihr Logo und Ihre Kontaktdaten kommen auf Wunsch ans Ende des Films, ohne Aufpreis."
   - q: "Was umfasst die Korrekturrunde?"
     a: "Änderungen am Schnitt: Länge, Farbe, Ton und Texte. Ein neuer Flug ist nicht enthalten, den biete ich auf Anfrage an."
   - q: "Wem gehören die Aufnahmen?"
-    a: "Sie bekommen die Nutzungsrechte für die Vermarktung des Objekts. Ich darf den Film als Referenz zeigen, wenn Sie nichts dagegen haben."
+    a: "Sie bekommen die Nutzungsrechte für die Vermarktung Ihrer Immobilie. Ich darf den Film als Referenz zeigen, wenn Sie nichts dagegen haben."
 
 credentials:
-  - "EU-Kompetenznachweis A1/A3"
+  - "EU-Drohnenführerschein A1/A3"
   - "Drohnen-Haftpflicht versichert"
   - "Angemeldetes Gewerbe"
   - "Raum Rosenheim"
@@ -137,7 +192,7 @@ legal:
 
 # Section with the phone preview of the vertical film (fpv.html, #formate).
 social:
-  label: "Hochformat 9:16"
+  label: "Hochformat"
   heading: "Dasselbe Haus als Kurzvideo fürs Handy"
   text: "Sie erhalten denselben Flug auch im Hochformat, passend für Instagram, Facebook und TikTok. Die Version ist im Preis enthalten, ein zweiter Drehtermin entfällt."
   demo_account: "ihr_maklerbüro"     # contains ü on purpose: can't be a real account name
@@ -147,4 +202,4 @@ social:
 # "Über mich" at the bottom of /fpv
 about:
   photo: /assets/me/portrait.jpg
-  text: "Ich bin Julius Häusler, 18, aus Stephanskirchen. Ich fliege FPV, seit ich 15 bin, und habe bei den SOCCACUP-Jugendturnieren in Regensburg und Rovinj Videos und Fotos produziert. Ihr Ansprechpartner bin ich selbst: Ich plane, fliege und schneide jeden Film persönlich."
+  text: "Ich bin Julius Häusler, 18, aus Stephanskirchen. Ich fliege Drohnen mit Videobrille, seit ich 15 bin, und habe bei den SOCCACUP-Jugendturnieren in Regensburg und Rovinj Videos und Fotos produziert. Ihr Ansprechpartner bin ich selbst: Ich plane, fliege und schneide jeden Film persönlich."

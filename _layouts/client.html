@@ -4,19 +4,38 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{% if page.goggles %}{% comment %}Opening scene: everything its first picture needs starts loading at once, in parallel (the loader in fpv.html waits for these).{% endcomment %}<link rel="preload" as="image" href="{{ '/assets/fpv/goggles.webp' | relative_url }}" fetchpriority="high">
+{% if page.goggles %}{% comment %}Opening scene: everything its first picture needs starts loading at once, in parallel (the loader in fpv.html waits for these).{% endcomment %}<link rel="preload" as="image" href="{{ '/assets/fpv/goggles.webp' | relative_url }}?v=2" fetchpriority="high">
 <link rel="preload" as="image" href="{{ '/assets/fpv/final-s.jpg' | relative_url }}" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/newsreader-latin-opsz-normal.woff2' | relative_url }}" crossorigin>
-<link rel="modulepreload" href="{{ '/assets/js/three.module.min.js' | relative_url }}">
-<link rel="modulepreload" href="{{ '/assets/js/fpv-drone3d.js' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script>/* 3D (the drone in the goggles, the Ablauf scene) only where a graphics chip draws it. The page asks for the WebGL context right here
+   and starts loading three.js and the drone only if it gets one. Without a chip the processor would draw every frame and hold the page,
+   so there, and for visitors who prefer reduced motion, none of the 3D code is loaded (window.fpvNo3d; the scripts at the end of this layout check it).
+   The context is made on a canvas that fpv.html then puts into the stage (window.gxGL), so nothing is created twice.
+   For checks on a machine without a chip: ?gx3d in the address draws the 3D scenes anyway. */
+(function(w,d){
+  var force=/[?&]gx3d\b/.test(location.search),gl=null,c,e;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) try{
+    c=d.createElement('canvas');
+    var o={alpha:true,antialias:true,depth:true,stencil:true,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:!force};
+    gl=c.getContext('webgl2',o)||c.getContext('webgl',o);
+    if(gl&&!force){
+      e=gl.getExtension('WEBGL_debug_renderer_info');
+      if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(e?e.UNMASKED_RENDERER_WEBGL:gl.RENDERER)))){
+        e=gl.getExtension('WEBGL_lose_context'); if(e) e.loseContext(); gl=null;
+      }
+    }
+  }catch(x){gl=null}
+  if(!gl){w.fpvNo3d=true;(w.gxDrone=w.gxDrone||{}).drawn=true;return}   /* the loader in fpv.html does not wait for a drone */
+  w.gxGL={canvas:c,gl:gl};
+  [{{ '/assets/js/three.module.min.js' | relative_url | jsonify }},{{ '/assets/js/fpv-drone3d.js' | relative_url | append: '?v=' | jsonify }}+{{ site.time | date: '%s' | jsonify }}].forEach(function(h){var l=d.createElement('link');l.rel='modulepreload';l.href=h;d.head.appendChild(l)});
+})(window,document);</script>
 {% endif %}{% if page.films %}{% unless page.goggles %}<link rel="preload" as="image" href="{{ '/assets/fpv/share.jpg' | relative_url }}" fetchpriority="high">
 {% endunless %}<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
-<link rel="preload" as="script" href="https://player.vimeo.com/api/player.js">
-{% endif %}<link rel="preconnect" href="https://player.vimeo.com">
+{% endif %}{% comment %} Vimeo is contacted early only where a Vimeo film starts by itself. With the goggles film as a file on this site (goggles.film_file) the remaining Vimeo film loads when it comes near the screen. {% endcomment %}{% assign vimeo_early = page.films %}{% if page.goggles and site.data.fpv.goggles.film_file %}{% assign vimeo_early = false %}{% endif %}{% if vimeo_early %}<link rel="preconnect" href="https://player.vimeo.com">
 <link rel="preconnect" href="https://f.vimeocdn.com">
 <link rel="preconnect" href="https://i.vimeocdn.com">
 <link rel="preconnect" href="https://vod-adaptive-ak.vimeocdn.com">
-<title>{{ page.title | strip_html }} · Julius Häusler</title>
+{% endif %}<title>{{ page.title | strip_html }} · Julius Häusler</title>
 <meta name="description" content="{{ page.summary | default: site.description | strip_html | xml_escape }}">
 <meta property="og:title" content="{{ page.title | strip_html | xml_escape }}">
 <meta property="og:description" content="{{ page.summary | default: site.description | strip_html | xml_escape }}">
@@ -66,9 +85,16 @@
   </div>
 </footer>
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-{% if page.goggles %}<script src="{{ '/assets/js/fpv-intro.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-<script type="module" src="{{ '/assets/js/fpv-drone3d.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+{% if page.goggles %}<script>/* top bar: only while the opening film is in view */
+(function(){var gx=document.getElementById('gx'),bar=document.querySelector('.bar'),root=document.documentElement;if(!gx||!bar||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){var r=e[e.length-1];root.classList.toggle('bar-off',!r.isIntersecting&&r.boundingClientRect.top<0);}).observe(gx);})();
+</script>
+<script src="{{ '/assets/js/fpv-intro.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script>/* the drone: only with a graphics chip (see the script in the head) */
+if(!window.fpvNo3d)(function(s){s.type='module';s.src={{ '/assets/js/fpv-drone3d.js' | relative_url | append: '?v=' | jsonify }}+{{ site.time | date: '%s' | jsonify }};document.body.appendChild(s)})(document.createElement('script'));</script>{% endif %}
 {% if page.printer %}<script src="{{ '/assets/js/qrcode.min.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/fpv-printer.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+{% if page.ablauf %}<script>/* the Ablauf scene: only with a graphics chip; without it, or if the script fails to load, the plain list stays */
+(function(a,s){var plain=function(){if(a)a.classList.remove('ab-on')};if(window.fpvNo3d)return plain();s.type='module';s.src={{ '/assets/js/fpv-ablauf.js' | relative_url | append: '?v=' | jsonify }}+{{ site.time | date: '%s' | jsonify }};s.onerror=plain;document.body.appendChild(s)})(document.getElementById('ablauf'),document.createElement('script'));</script>{% endif %}
 </body>
 </html>

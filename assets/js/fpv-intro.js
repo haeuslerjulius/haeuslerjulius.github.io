@@ -200,14 +200,12 @@
       vf.muted=false; vf.volume=1; needTap=false; vid.classList.remove('needs-tap'); if(playBtn) playBtn.hidden=true;
       sndBtn.remove(); filmSync();
     });
-    // Laden, sobald die Bühne steht (Signal des Ladebildschirms), spätestens beim ersten Scrollen oder wenn die Seite fertig geladen ist.
-    if(window.fpvStageReady||document.readyState==='complete') filmLoad();
-    else{
-      addEventListener('fpv:stage-ready',filmLoad);
-      addEventListener('load',filmLoad);
-      addEventListener('scroll',filmLoad,{passive:true,once:true});
-      setTimeout(filmLoad,4000);
-    }
+    // Laden erst, wenn das erste Bild steht: eine halbe Sekunde nachdem der Ladebildschirm die Bühne geöffnet hat (sein Schleier ist dann weg)
+    // und ein Bild gezeichnet ist. Früher nur, wenn jemand schon scrollt; spätestens nach 9 s.
+    var filmSoon=function(){setTimeout(function(){requestAnimationFrame(function(){requestAnimationFrame(filmLoad);});},500);};
+    if(window.fpvStageReady) filmSoon(); else addEventListener('fpv:stage-ready',filmSoon,{once:true});
+    addEventListener('scroll',filmLoad,{passive:true,once:true});
+    setTimeout(filmLoad,9000);
   }
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(render);}snapWatch();}
   addEventListener('scroll',onScroll,{passive:true});

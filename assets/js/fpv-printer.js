@@ -3,9 +3,28 @@
    1. draws the square code on the receipt from the address of the WhatsApp link beside it (qrcode.min.js), so the two
       can never differ, and
    2. reads how much of the sheet is out of the slot, shows it on the printer's display and fades in the paper's
-      reflection on the lid. */
+      reflection on the lid, and
+   3. fetches and decodes the printer's pictures ahead of time. In the page they are marked loading="lazy", so they do
+      not compete with the opening scene; but a browser that starts lazy pictures only just before they scroll into view
+      (Safari) showed the printer about a second late. So as soon as the opening scene stands, they are loaded for good. */
 (function () {
   var print = document.querySelector('.pq-print'); if (!print) return;
+
+  (function () {
+    var layer = print.querySelector('.pq-layer'), pics = print.querySelectorAll('.pq-layer img'), done = false;
+    if (!layer || !pics.length || getComputedStyle(layer).display === 'none') return;   /* receipt without the printer */
+    function warm() {
+      if (done) return; done = true;
+      for (var i = 0; i < pics.length; i++) {
+        pics[i].loading = 'eager';                                   /* starts the download now */
+        if (pics[i].decode) pics[i].decode().catch(function () {});   /* and has it ready to paint */
+      }
+    }
+    if (window.fpvStageReady || document.readyState === 'complete') { warm(); return; }
+    addEventListener('fpv:stage-ready', warm);   /* the opening scene's loader has opened (fpv.html) */
+    addEventListener('load', warm);
+    setTimeout(warm, 4000);
+  })();
 
   var link = print.querySelector('.rc-qr');
   if (link && window.qrcode) {

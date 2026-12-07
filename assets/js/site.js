@@ -128,16 +128,23 @@ function select(b) {
 // start muted when a quarter is on screen, pause when scrolled away, and show a
 // "sound on" button. The film in the goggles intro (data-gate) also waits for its gate,
 // paused on its start frame (data-start). No autoplay for people who ask for reduced motion.
+// Where the page has the opening scene's loader (#gxLoad in fpv.html), the goggles film is asked
+// for only once that loader has opened and the first picture is on screen: Vimeo's player would
+// otherwise load ahead of the page's own first picture. Until the film plays, the still shows.
 (function () {
   // For checking: ?gxt=12.5 in the address moves the start frame of the goggles film (data-start) to that second.
   var gxt = /[?&]gxt=([0-9.]+)/.exec(location.search);
+  var waiting = [];
   document.querySelectorAll('iframe[data-src]:not([data-defer])').forEach(function (f) {
-    if (gxt && f.hasAttribute('data-gate')) f.setAttribute('data-start', gxt[1]);
+    var gate = f.hasAttribute('data-gate');
+    if (gxt && gate) f.setAttribute('data-start', gxt[1]);
     var m = f.getAttribute('data-media');
-    if (!m || !window.matchMedia || window.matchMedia(m).matches) f.src = f.getAttribute('data-src');
+    if (m && window.matchMedia && !window.matchMedia(m).matches) return;
+    if (gate && !window.fpvStageReady && document.getElementById('gxLoad')) waiting.push(f);
+    else f.src = f.getAttribute('data-src');
   });
   var deferred = [].slice.call(document.querySelectorAll('iframe[data-defer]'));
-  if (!document.querySelector('iframe[src*="player.vimeo.com"]') && !deferred.length) return;
+  if (!document.querySelector('iframe[src*="player.vimeo.com"]') && !deferred.length && !waiting.length) return;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Quality names describe the short side of the picture.
@@ -332,8 +339,24 @@ function select(b) {
   var canWatch = 'IntersectionObserver' in window;
   function eager(f) { return !canWatch || !f.hasAttribute('data-lazy'); }
   function loadDeferred() { deferred = deferred.filter(function (f) { if (!eager(f)) return true; loadOne(f); return false; }); }
+  // The goggles film: half a second after the opening scene's loader has opened (its cover has faded by then),
+  // and after a picture has been drawn. The 8 s of the phone film count from there, so the order stays.
+  if (waiting.length) {
+    var start = function () {
+      removeEventListener('fpv:stage-ready', start);
+      setTimeout(function () {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            waiting.splice(0).forEach(loadOne);
+            if (deferred.some(eager)) setTimeout(loadDeferred, 8000);
+          });
+        });
+      }, 500);
+    };
+    if (window.fpvStageReady) start(); else addEventListener('fpv:stage-ready', start);
+  }
   if (deferred.length) {
-    if (deferred.some(eager)) setTimeout(loadDeferred, 8000);
+    if (deferred.some(eager) && !waiting.length) setTimeout(loadDeferred, 8000);
     if ('IntersectionObserver' in window) {
       var near = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); loadOne(e.target); } });
@@ -363,5 +386,5 @@ function select(b) {
   s.onerror = function () { document.querySelectorAll('.is-loading').forEach(function (b) { b.classList.remove('is-loading'); }); };
   document.head.appendChild(s);
   }
-  if (document.querySelector('iframe[src*="player.vimeo.com"]') || deferred.some(eager)) loadApi();
+  if (document.querySelector('iframe[src*="player.vimeo.com"]') || (deferred.some(eager) && !waiting.length)) loadApi();
 })();

@@ -1,12 +1,13 @@
 ---
 layout: client
-title: "Immobilienvideo per Drohne – FPV-Durchflug Raum Rosenheim"
+title: "Immobilienvideo per Drohne · Raum Rosenheim"
 permalink: /
 films: true
 goggles: true      # opening scene: scroll through the video goggles into the film (layout loads its scripts)
 printer: true      # Paket: the receipt is printed while you scroll (layout loads its scripts)
+ablauf: true       # Ablauf: a phone and the drone tell the three steps while you scroll (layout loads its script)
 cover: /assets/fpv/share.jpg
-summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objekt, als Film fürs Exposé und als Reel für Social Media. Raum Rosenheim."
+summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, als Film fürs Exposé und hochkant für Social Media. Raum Rosenheim."
 ---
 {% assign f = site.data.fpv %}{% assign d = site.data.drones %}{% assign rc = f.receipt %}
 {% capture wa %}https://wa.me/{{ f.whatsapp }}?text={{ f.whatsapp_text | url_encode | replace: '+', '%20' }}{% endcapture %}
@@ -14,35 +15,39 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
 {% capture mail %}mailto:{{ site.email }}?subject={{ f.email_subject | url_encode | replace: '+', '%20' }}&amp;body={{ f.email_body | url_encode | replace: '+', '%20' }}{% endcapture %}
 
 {% assign g = f.goggles %}
-<section class="gx" id="gx" aria-label="Einstieg: Blick durch die FPV-Brille in den Film">
+<section class="gx" id="gx" aria-label="Einstieg: Blick durch die Videobrille in den Film">
   <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('gx').className+=' gx-on gx-loading'</script>
   <div class="gx-stage" id="gxStage">
     <div class="gx-head" id="gxHead">
-      <h1>{% assign hs = f.headline | split: '. ' %}{% for part in hs %}<span>{{ part }}{% unless forloop.last %}. {% endunless %}</span>{% endfor %}</h1>
+      <p class="gx-slogan">{% assign hs = f.headline | split: '. ' %}{% for part in hs %}<span>{{ part }}{% unless forloop.last %}. {% endunless %}</span>{% endfor %}</p>
     </div>
     <canvas class="gx-drone3d" id="gxDrone3d" aria-hidden="true"></canvas>
-    <img class="gx-goggles" id="gxGoggles" src="{{ '/assets/fpv/goggles.webp' | relative_url }}" width="2120" height="1197" alt="FPV-Videobrille, Blick in die beiden Sichtfenster" decoding="async" fetchpriority="high">
+    <script>/* Die Zeichenfläche der Drohne hat der Kopf der Seite (Layout client.html) samt WebGL-Kontext schon angelegt, wenn es einen Grafikchip gibt: sie kommt hier an ihren Platz. Ohne 3D bleibt die leere Fläche unsichtbar. */
+    (function(g,c){if(g&&g.canvas){g.canvas.id=c.id;g.canvas.className=c.className;g.canvas.setAttribute('aria-hidden','true');c.parentNode.replaceChild(g.canvas,c);}else if(window.fpvNo3d)c.style.display='none';})(window.gxGL,document.getElementById('gxDrone3d'));</script>
+    <img class="gx-goggles" id="gxGoggles" src="{{ '/assets/fpv/goggles.webp' | relative_url }}?v=2" width="2120" height="1197" alt="Videobrille, Blick in die beiden Sichtfenster" decoding="async" fetchpriority="high">
     <div class="gx-glow" id="gxGlowL" aria-hidden="true"></div>
     <div class="gx-glow" id="gxGlow" aria-hidden="true"></div>
-    <div class="gx-film is-lens" id="gxFilmL" aria-hidden="true"><img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="" fetchpriority="low"></div>
+    <!-- Die große Fassung des Filmbilds (final.jpg) bekommt ihre Adresse erst vom Skript unter der Bühne, wenn das erste Bild steht; ohne JavaScript gilt das Bild im noscript. -->
+    <div class="gx-film is-lens" id="gxFilmL" aria-hidden="true"><img data-src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="" fetchpriority="low"></div>
     <div class="gx-film" id="gxFilm">
-      <img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="FPV-Durchflug: Anflug auf ein Einfamilienhaus im Bau" fetchpriority="low">
-      {% if g.film_file %}<video class="gx-still-film" controls playsinline preload="none" poster="{{ '/assets/fpv/final.jpg' | relative_url }}" aria-label="FPV-Durchflug durch ein Einfamilienhaus im Bau"><source src="{{ g.film_file | relative_url }}" type="video/mp4"></video>
-      {% else %}<iframe class="gx-still-film" data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-media="(prefers-reduced-motion: reduce)" title="FPV-Durchflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>{% endif %}
+      <img data-src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="Drohnenflug: Anflug auf ein Einfamilienhaus im Bau" fetchpriority="low">
+      <noscript><img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="Drohnenflug: Anflug auf ein Einfamilienhaus im Bau"></noscript>
+      {% if g.film_file %}<video class="gx-still-film" controls playsinline preload="none" aria-label="Drohnenflug durch ein Einfamilienhaus im Bau"><source src="{{ g.film_file | relative_url }}" type="video/mp4"></video>
+      {% else %}<iframe class="gx-still-film" data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-media="(prefers-reduced-motion: reduce)" title="Drohnenflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>{% endif %}
     </div>
     <div class="gx-video" id="gxVideo">
       {% if g.film_file %}{% comment %} The film as a file on this site: it waits on its start frame (data-start) and fpv-intro.js starts it. Sources are set by the script (data-src), so nothing loads before the stage is ready. {% endcomment %}
-      <video id="gxVid" muted playsinline loop preload="none" data-start="{{ g.film_start | default: 0 }}" data-src="{{ g.film_file | relative_url }}"{% if g.film_file_small %} data-src-small="{{ g.film_file_small | relative_url }}"{% endif %} tabindex="-1" aria-label="FPV-Durchflug durch ein Einfamilienhaus im Bau"></video>
+      <video id="gxVid" muted playsinline loop preload="none" data-start="{{ g.film_start | default: 0 }}" data-src="{{ g.film_file | relative_url }}"{% if g.film_file_small %} data-src-small="{{ g.film_file_small | relative_url }}"{% endif %} tabindex="-1" aria-label="Drohnenflug durch ein Einfamilienhaus im Bau"></video>
       <button type="button" class="gx-play" hidden>▶ Film abspielen</button>
-      {% else %}<iframe data-gate{% if g.film_start %} data-start="{{ g.film_start }}"{% endif %} data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0&amp;controls=0" data-media="(prefers-reduced-motion: no-preference)" class="vimeo-auto" data-sound="🔊 Ton einschalten" data-sound-fallback="Ton lässt sich hier nicht einschalten" title="FPV-Durchflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"></iframe>{% endif %}
+      {% else %}<iframe data-gate{% if g.film_start %} data-start="{{ g.film_start }}"{% endif %} data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0&amp;controls=0" data-media="(prefers-reduced-motion: no-preference)" class="vimeo-auto" data-sound="🔊 Ton einschalten" data-sound-fallback="Ton lässt sich hier nicht einschalten" title="Drohnenflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"></iframe>{% endif %}
       <button type="button" class="sound-on">🔊 Ton einschalten</button>
     </div>
     <svg class="gx-glass" id="gxGlassL" viewBox="-130 -95 260 190" aria-hidden="true"></svg>
     <svg class="gx-glass" id="gxGlass" viewBox="-130 -95 260 190" aria-hidden="true"></svg>
     <p class="gx-cap" id="gxCap"><b>{{ g.caption }}</b> · {{ g.caption_note }}</p>
     <div class="gx-text" id="gxText">
-      <p class="label">{{ f.label }}</p>
-      <p class="gx-lead">{{ g.lead }}</p>
+      <p class="label">{{ g.label | default: f.label }}</p>
+      <h1 class="gx-lead">{{ g.lead }}</h1>   {% comment %}the page's one h1: the sentence that says the service{% endcomment %}
       <p class="gx-sub">{{ g.text }}</p>
     </div>
     <div class="gx-hint" id="gxHint"><span>{{ g.hint }}</span><svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -61,9 +66,20 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
   // Nötig sind Brille, kleines Filmbild, beide Schriften und der Aufbau der Bühne. Auf die 3D-Drohne wartet die Bühne danach höchstens 1,5 s;
   // kommt sie später, blendet sie sich selbst ein. Spätestens nach 8 s, oder sobald jemand scrollt, geht die Bühne auf, mit dem, was da ist.
   // window.fpvStageReady und das Ereignis "fpv:stage-ready" melden das Öffnen (der Film beginnt erst dann zu laden).
+  // Auch die große Fassung des Filmbilds (final.jpg, 170 KB) lädt erst, wenn die Bühne offen und gezeichnet ist: fürs erste Bild genügt die kleine,
+  // und auf langsamen Verbindungen nimmt die große dem ersten Bild sonst Bandbreite weg. Sie zeigt sich, sobald sie ganz da ist.
   (function(){
     var sec=document.getElementById('gx'), box=document.getElementById('gxLoad');
-    if(!sec||!box||!sec.classList.contains('gx-loading')){window.fpvStageReady=true;return;}
+    function big(){
+      [].forEach.call(document.querySelectorAll('.gx-film img[data-src]'),function(im){
+        if(sec&&sec.classList.contains('gx-on')){   // erst zeigen, wenn sie ganz da ist (sie baut sich sonst unscharf auf)
+          im.style.visibility='hidden';
+          var show=function(){im.style.visibility='';}; im.addEventListener('load',show); im.addEventListener('error',show);
+        }
+        im.src=im.getAttribute('data-src'); im.removeAttribute('data-src');
+      });
+    }
+    if(!sec||!box||!sec.classList.contains('gx-loading')){big();window.fpvStageReady=true;return;}
     var bar=document.getElementById('gxLoadBar'), num=document.getElementById('gxLoadN'), total=0, got=0, need=0, shown=0, raf=0, over=false, armed=false, capT, graceT;
     function count(){
       raf=0; var t=over?1:total?got/total:0; shown+=(t-shown)*.18; if(t-shown<.004) shown=t;
@@ -88,6 +104,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
       if(over) return; over=true; clearTimeout(capT); clearTimeout(graceT); removeEventListener('scroll',onScroll);
       draw();
       window.fpvStageReady=true; try{dispatchEvent(new Event('fpv:stage-ready'));}catch(e){}
+      requestAnimationFrame(function(){requestAnimationFrame(big);});
       sec.classList.add('gx-type'); box.classList.add('is-done');
       setTimeout(function(){sec.classList.remove('gx-loading');box.hidden=true;},460);
     }
@@ -104,11 +121,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
     font('1em Newsreader',f2);
     setTimeout(type,2500);
     image(document.getElementById('gxGoggles'),part(9));
-    [].forEach.call(sec.querySelectorAll('.gx-film img'),function(im){   // die große Fassung des Filmbilds erst zeigen, wenn sie ganz da ist (sie baut sich sonst unscharf auf)
-      if(im.complete) return; im.style.visibility='hidden';
-      var show=function(){im.style.visibility='';}; im.addEventListener('load',show); im.addEventListener('error',show);
-    });
-    // Vom Filmbild genügt fürs erste Bild die kleine Fassung (final-s.jpg, liegt per CSS in beiden Sichtfenstern); die große lädt dahinter weiter.
+    // Vom Filmbild genügt fürs erste Bild die kleine Fassung (final-s.jpg, liegt per CSS in beiden Sichtfenstern); die große folgt nach dem Öffnen (big).
     var small=new Image(); small.src={{ '/assets/fpv/final-s.jpg' | relative_url | jsonify }}; image(small,part(2));
     // Aufbau der Bühne (fpv-intro.js setzt gx-ready) und erstes Bild der 3D-Drohne (fpv-drone3d.js meldet "gx:drone")
     var placed=part(2), drone=part(18,true), G=window.gxDrone;
@@ -124,19 +137,34 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
 </section>
 
 <section class="c-hero">
-  <div class="wrap">
-    <div class="c-credit">
-      {% if f.about.photo %}<img src="{{ f.about.photo | relative_url }}" alt="Julius Häusler" width="56" height="56" loading="lazy">{% endif %}
-      <p>{% if f.film_note %}<span class="c-credit-film">{{ f.film_note }}</span> {% endif %}{{ f.film_credit }}</p>
+  <div class="wrap c-hero-grid">
+    <div class="c-hero-text">
+      <h2 class="c-who-head">{{ f.for_whom }}</h2>
+      <p class="lede">{{ f.lede }}</p>
     </div>
-    <p class="lede">{{ f.lede }}</p>
-    <div class="c-actions">
-      <a class="btn btn-solid" href="{{ wa }}" target="_blank" rel="noopener">Per WhatsApp anfragen</a>
-      <a class="btn" href="{{ mail }}">Per E-Mail anfragen</a>
-      {% if f.intro_left > 0 %}<span class="c-from"><s>{{ f.price }}</s> <b>{{ f.intro_price }}</b> · {{ f.intro_note }}</span>{% else %}<span class="c-from"><b>{{ f.price }}</b></span>{% endif %}
+    <div class="c-offer">
+      {% if f.intro_left > 0 %}<p class="c-offer-price"><s>{{ f.price }}</s> <b>{{ f.intro_price }}</b></p>
+      <p class="c-offer-note">{{ f.intro_note }}</p>{% else %}<p class="c-offer-price"><b>{{ f.price }}</b></p>
+      <p class="c-offer-note">Festpreis</p>{% endif %}
+      <div class="c-offer-btns">
+        <a class="btn btn-solid" href="{{ wa }}" target="_blank" rel="noopener">Per WhatsApp anfragen</a>
+        <a class="btn" href="{{ mail }}">Per E-Mail anfragen</a>
+      </div>
     </div>
-    <p class="c-quick"><a href="{{ wa_q }}" target="_blank" rel="noopener">Erst eine kurze Frage? Per WhatsApp</a></p>
-    <p class="c-for">{{ f.for_whom }}</p>
+    <div class="c-facts">
+      <div>
+        <h3 class="label">{{ f.who_label }}</h3>
+        <dl class="c-who">
+          {% for w in f.who %}<div><dt>{{ w.name }}</dt><dd>{{ w.text }}</dd></div>
+          {% endfor %}</dl>
+      </div>
+      <div>
+        <h3 class="label">{{ f.product_label }}</h3>
+        <dl class="c-who">
+          {% for w in f.product %}<div><dt>{{ w.name }}</dt><dd>{{ w.text }}</dd></div>
+          {% endfor %}</dl>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -148,7 +176,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
       <h2>{{ id.heading_1 }}<br>{{ id.heading_2 }}</h2>
       <p class="sub">{{ id.text }}</p>
     </div>
-    <svg class="c-plan" viewBox="0 0 600 430" role="img" aria-label="Grundriss: Fotos zeigen einzelne Standpunkte, der Durchflug verbindet alle Räume in einer Linie von der Haustür bis zur Terrasse">
+    <svg class="c-plan" viewBox="0 0 600 430" role="img" aria-label="Grundriss: Fotos zeigen einzelne Standpunkte, der Flug verbindet alle Räume in einer Linie von der Haustür bis zur Terrasse">
       <rect class="pl-floor" x="60" y="40" width="380" height="340"/>
       <rect class="pl-terrace" x="440" y="200" width="130" height="180"/>
       <g class="pl-wall">
@@ -167,11 +195,6 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
       <text class="pl-start" x="150" y="420">Haustür</text>
     </svg>
   </div>
-  <div class="wrap">
-    <ul class="c-facts-row">
-      {% for x in f.facts %}<li><b>{{ x.n }}</b><span>{{ x.t }}</span></li>{% endfor %}
-    </ul>
-  </div>
 </section>
 
 <section class="sec" id="formate">
@@ -189,7 +212,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
       <div class="phone-body">
         <div class="phone-screen">
           <div class="ph-video has-poster is-loading">
-            <iframe data-defer data-src="https://player.vimeo.com/video/{{ v.id }}?h={{ v.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0&amp;controls=0" class="vimeo-auto" title="Derselbe Flug als Hochformat-Video fürs Handy" allow="autoplay; fullscreen; picture-in-picture"></iframe>
+            <iframe data-defer{% if g.film_file %} data-lazy{% endif %} data-src="https://player.vimeo.com/video/{{ v.id }}?h={{ v.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0&amp;controls=0" class="vimeo-auto" title="Derselbe Flug als Hochformat-Video fürs Handy" allow="autoplay; fullscreen; picture-in-picture"></iframe>
             <button type="button" class="sound-on">🔊 Ton einschalten</button>
           </div>
           <div class="ph-shade" aria-hidden="true"></div>
@@ -231,8 +254,13 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
   <div class="wrap pq-grid">
     <div class="pq-text">
       <p class="label">Paket</p>
-      <h2>Durchflug Immobilie</h2>
+      <h2>Drohnenflug durchs Haus</h2>
       <p class="sub">{{ f.package_lead }}{% if f.intro_left > 0 %} {{ f.intro_note }}, danach {{ f.price }}.{% endif %}</p>
+      {% assign why = f.intro_why %}{% if f.intro_left > 0 and why %}<div class="pq-why">
+        <h3>{{ why.title }}</h3>
+        <p>{{ why.text }}</p>
+        <ol>{% for a in why.asks %}<li>{{ a }}</li>{% endfor %}</ol>
+      </div>{% endif %}
       <div class="c-actions"><a class="btn btn-solid" href="{{ wa }}" target="_blank" rel="noopener">Per WhatsApp anfragen</a><a class="btn c-btn-light" href="{{ mail }}">Per E-Mail</a></div>
     </div>
     <div class="pq-col">
@@ -240,7 +268,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
         <div class="pq-sheet rc">
           <div class="rc-head">
             <p class="rc-brand">{{ rc.brand }}</p>
-            <h3 class="rc-title"><span>Durchflug</span><span>Immobilie</span></h3>
+            <h3 class="rc-title"><span>Drohnenflug</span><span>durchs Haus</span></h3>
             <p class="rc-meta">{{ rc.line_1 }}<br>{{ rc.line_2 }}</p>
           </div>
           <p class="rc-cap"><span>{{ rc.list_title }}</span><span>{{ f.package | size }} Pos.</span></p>
@@ -263,29 +291,45 @@ summary: "Immobilienvideo per Drohne: ein durchgehender FPV-Flug durch Ihr Objek
           </div>
         </div>
         <div class="pq-layer pq-front" aria-hidden="true">
-          <div class="pq-img"><div class="pq-cut"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=2" alt="" width="1920" height="840" loading="lazy" decoding="async"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=2" alt="" width="1920" height="840" loading="lazy" decoding="async"></div>
+          <div class="pq-img"><div class="pq-cut"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"></div>
             <span class="pq-lcd" data-ready="{{ rc.display_ready }}" data-busy="{{ rc.display_busy }}" data-done="{{ rc.display_done }}"><b>{{ rc.display_ready }}</b><i></i></span>
             <span class="pq-shade"></span>
           </div>
         </div>
         <div class="pq-layer pq-back" aria-hidden="true">
-          <div class="pq-img"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=2" alt="" width="1920" height="840" loading="lazy" decoding="async"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=2" alt="" width="1920" height="840" loading="lazy" decoding="async"></div>
+          <div class="pq-img"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="ablauf">
+{% comment %}A quiet pause between the two scroll scenes (printer above, phone and drone below): one sentence, nothing moves.
+Words: _data/fpv.yml, key pause. Styles: "Pause between Paket and Ablauf" in client.css.{% endcomment %}
+<section class="c-pause" aria-label="Kurz gesagt">
   <div class="wrap">
-    <header class="sec-head">
-      <p class="label">Ablauf</p>
-      <h2>Drei Schritte bis zum fertigen Film</h2>
-    </header>
-    <ol class="c-sched">
-      {% for st in f.steps %}<li><span class="c-sched-when">{{ st.when }}</span><h3>{{ st.title }}</h3><p>{{ st.text }}</p></li>{% endfor %}
-    </ol>
+    <p><b>{{ f.pause.lead }}</b> {{ f.pause.text }}</p>
   </div>
+</section>
+
+<section class="ab" id="ablauf" data-film="{{ '/assets/fpv/final.jpg' | relative_url }}" data-face="{{ f.about.photo | relative_url }}" data-reel="{{ '/assets/fpv/reel.jpg' | relative_url }}?v=2">
+  <div class="ab-stage">
+    <canvas class="ab-canvas" id="abCanvas" aria-hidden="true"></canvas>
+    <div class="ab-copy">
+      <header class="ab-head">
+        <p class="label">Ablauf</p>
+        <h2>Drei Schritte bis zum fertigen Film</h2>
+      </header>
+      <div class="ab-frame" aria-hidden="true"></div>
+      <ol class="ab-steps">
+        {% for st in f.steps %}<li><i class="ab-bar"><b></b></i><div class="ab-body"><span class="ab-when">{{ st.when }}</span><h3>{{ st.title }}</h3><p>{{ st.text }}</p></div></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <script type="application/json" id="abData">{{ f.steps_scene | jsonify }}</script>
+  <script>/* reserve the tall stage before the 3D script arrives, so the page below does not jump */
+  (function(){var s=document.getElementById('ablauf');if(s&&window.WebGLRenderingContext&&!window.fpvNo3d&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('ab-on');})();</script>
 </section>
 
 <section class="sec c-faq-sec" id="fragen">

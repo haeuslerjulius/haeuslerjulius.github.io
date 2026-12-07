@@ -1,7 +1,33 @@
 // 3D-Drohne (Flywoo Flytimes 85, 85-mm-Whoop mit hängenden Motoren) für den Brillen-Einstieg.
 // Prozedurales Modell in Millimetern, physikalische Materialien, Studio-Umgebung und weiche Schatten.
 // Der Flug hängt an der Scrollposition: window.gxDrone = {L:{vw,vh,dcx,dcy,dw,hover,mx,my,ex,ey,gx0,gy0,gs}, p, op, update()}.
-import * as THREE from './three.module.min.js';   // three.js r160, MIT-Lizenz (Kopf der Datei)   // three.js r160, MIT-Lizenz (Kopf der Datei)
+import * as THREE from './three.module.min.js';   // three.js r160, MIT-Lizenz (Kopf der Datei)
+
+// Rechner ohne Grafikchip rechnen 3D im Hauptprozessor: jedes Bild der Drohne kostet dort eine Viertelsekunde und hält die ganze Seite an.
+// Dort gilt dasselbe wie ohne WebGL: die Seite kommt ohne die 3D-Drohne aus. Deshalb holt die Seite den WebGL-Kontext selbst
+// (nur mit Grafikchip: failIfMajorPerformanceCaveat, dazu der Name des Renderers) und gibt ihn three.js fertig mit.
+// So entsteht ohne Grafikchip gar kein Kontext, und three.js meldet keinen Fehler in der Konsole.
+// Auf der FPV-Seite macht das schon der Kopf der Seite (Layout client.html): ohne Grafikchip lädt er three.js und diese Datei gar nicht erst,
+// mit Grafikchip liegt der fertige Kontext samt Zeichenfläche in window.gxGL. Die Funktion hier bleibt für den Fall, dass die Datei ohne diesen Kopf läuft.
+// window.fpvNo3d merkt sich das Ergebnis für die Ablauf-Szene (fpv-ablauf.js, dort dieselbe Funktion).
+// Zum Prüfen auf einem Rechner ohne Grafikchip (Tests in der Cloud): ?gx3d in der Adresse zeichnet die 3D-Szenen trotzdem.
+function gpuContext(canvas) {
+  const force = /[?&]gx3d\b/.test(location.search);
+  if (window.fpvNo3d && !force) return null;
+  const opt = { alpha: true, antialias: true, depth: true, stencil: true, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !force };
+  let gl = null;
+  try { gl = canvas.getContext('webgl2', opt) || canvas.getContext('webgl', opt); } catch (e) {}
+  if (gl && !force) {
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) {
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      gl = null;
+    }
+  }
+  if (!gl) window.fpvNo3d = true;
+  return gl;
+}
 
 (function () {
   const S = (window.gxDrone = window.gxDrone || {});
@@ -9,8 +35,10 @@ import * as THREE from './three.module.min.js';   // three.js r160, MIT-Lizenz (
   if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  } catch (e) { canvas.style.display = 'none'; S.drawn = true; dispatchEvent(new Event('gx:drone')); return; }   // ohne WebGL: der Ladezustand wartet nicht auf die Drohne
+    const pre = window.gxGL, gl = pre && pre.canvas === canvas ? pre.gl : gpuContext(canvas);
+    if (!gl) throw 0;
+    renderer = new THREE.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  } catch (e) { if (renderer) renderer.dispose(); canvas.style.display = 'none'; S.drawn = true; dispatchEvent(new Event('gx:drone')); return; }   // ohne WebGL: der Ladezustand wartet nicht auf die Drohne
 
   const D2R = Math.PI / 180, FOV = 30, W_EFF = 190;
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
