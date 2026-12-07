@@ -60,7 +60,7 @@ intro_why:
 price_note: "Endpreis: Als Kleinunternehmer berechne ich keine Umsatzsteuer. Größere Objekte und Gewerbe auf Anfrage."
 
 # What the package contains: short phrases, one line each on the receipt that the printer prints (fpv.html, #paket).
-# Details such as travel beyond 30 km are in the FAQ.
+# Travel beyond 30 km (up to 60 km: 30 € flat) is no longer on the page since the FAQ rework of 7 Dec 2026.
 package_lead: "Ein Festpreis, alles drin."   # first sentence beside the receipt; the intro offer is added after it while intro_left > 0
 package:
   - "Ein Flug, 45–90 Sekunden"
@@ -159,14 +159,18 @@ faq:
     a: "Ja. Persönliche Dinge wie Familienfotos oder Post räumen wir vorher aus dem Bild, und wer im Haus ist, bleibt außerhalb der Flugroute. Auf Spiegel und große Glasflächen achte ich bei der Planung, damit niemand ungewollt im Bild ist. Jemand muss mir aufschließen, dabei sein müssen Sie nicht."
   - q: "Wird auch außen gefilmt?"
     a: "Ja. Bei ruhigem Wetter beginnt der Flug vor dem Haus und führt durch die Haustür hinein. Ich habe den EU-Drohnenführerschein (Kompetenznachweis A1/A3) und kläre vor dem Termin, was an Ihrem Standort erlaubt ist. Luftaufnahmen aus großer Höhe vom ganzen Grundstück biete ich derzeit nicht an."
+  - q: "Was passiert bei schlechtem Wetter?"
+    a: "Im Haus fliege ich bei jedem Wetter. Nur für den Teil vor dem Haus brauche ich ruhiges, trockenes Wetter. Passt es am Flugtag nicht, verschieben wir den Termin, ohne dass es Sie etwas kostet."
   - q: "Hat der Film Ton?"
     a: "Ja. Ich vertone den Film mit eigenen Aufnahmen und frei nutzbaren Klängen, die Sie auch in Anzeigen verwenden dürfen. Auf Wunsch bekommen Sie ihn ohne Ton und legen Ihre eigene Musik darunter."
   - q: "Kann mein Logo in den Film?"
     a: "Ja, und nicht nur am Ende. Ihr Logo oder Firmenname kann klein in einer Ecke mitlaufen oder mit Ihren Kontaktdaten am Schluss stehen. Ich kann ein Logo, einen Schriftzug oder ein Symbol auch so in den Film setzen, als stünde es auf einer Wand oder einem Gegenstand im Haus. Das kostet nichts extra."
   - q: "Was umfasst die Korrekturrunde?"
     a: "Änderungen an der Bearbeitung: Länge, Farbe, Ton und Texte. Ein neuer Flug ist nicht enthalten, den biete ich auf Anfrage an."
+  - q: "Wie bekomme ich den Film?"
+    a: "Per Download-Link, den ich Ihnen per WhatsApp oder E-Mail schicke. Sie bekommen zwei Videodateien: quer in 4K fürs Exposé und hochkant fürs Handy. Beide können Sie direkt auf Immobilienportalen, Ihrer Website und in sozialen Medien hochladen."
   - q: "Wem gehören die Aufnahmen?"
-    a: "Sie bekommen die Nutzungsrechte für die Vermarktung Ihrer Immobilie. Ich darf den Film als Referenz zeigen, wenn Sie nichts dagegen haben."
+    a: "Sie dürfen den Film für die Vermarktung Ihrer Immobilie frei verwenden: im Exposé, auf Portalen, auf Ihrer Website und in sozialen Medien. Ich zeige ihn als Referenz. Bei den kostenlosen Flügen ist das Teil der Abmachung, sonst frage ich Sie vorher."
 
 credentials:
   - "EU-Drohnenführerschein A1/A3"
