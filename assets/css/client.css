@@ -258,6 +258,68 @@
 @media (prefers-reduced-motion: reduce) { .pl-drone { display: none; } }
 @media (max-width: 759px) { .c-idea-grid { grid-template-columns: minmax(0, 1fr); } }
 
+/* Der Unterschied: the floor plan stays on screen while the visitor scrolls and shows four ways to show a house (fpv.html, #vergleich).
+   Plain state (no script, reduced motion): the plan with the flight line, all four entries open. With .vg-on the section is tall,
+   the stage sticks, and data-mode 0 to 3 on the section picks the drawing: photos, 360° tour, aerial shots, the flight. */
+.vg-list { list-style: none; margin: clamp(18px, 3.4vh, 30px) 0 0; padding: 0; display: grid; gap: 14px; }
+.vg-list h3 { font-size: var(--step-1); }
+.vg-list button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: default; }
+.vg-list p { margin: 4px 0 0; max-width: 27em; line-height: 1.4; }
+.vg-own h3 button { background: linear-gradient(var(--signal), var(--signal)) 0 100% / 100% .32em no-repeat; }
+.vg-cones, .vg-roof, .vg-hops, .vg-rings, .vg-air, .vg-tip { display: none; }
+.vg-cones path { fill: var(--ink); opacity: .13; }
+.vg-roof rect { fill: #DDE0DC; stroke: var(--ink); stroke-width: 5; }
+.vg-roof path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; opacity: .55; }
+.vg-hops path { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; }
+.vg-rings circle { fill: none; stroke: var(--muted); stroke-width: 2.5; }
+.vg-air > path { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; }
+.pl-route { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+.vg-on { padding-block: 0; height: 420vh; }
+.vg-on .vg-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; overflow: hidden; }
+.vg-on .vg-stage > .wrap { width: 100%; }
+.vg-on .c-plan { max-height: 80svh; }
+.vg-on .vg-list { gap: 0; }
+.vg-on .vg-list li { padding-block: 7px; }
+.vg-on .vg-list h3 { color: #A4ABA7; transition: color .35s; }
+.vg-on .vg-list button { cursor: pointer; }
+.vg-on .vg-list li > div { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); }
+.vg-on .vg-list p { overflow: hidden; min-height: 0; margin: 0; opacity: 0; transition: opacity .3s; }
+.vg-on .vg-list li.is-on h3 { color: var(--ink); }
+.vg-on .vg-list li.is-on > div { grid-template-rows: 1fr; }
+.vg-on .vg-list li.is-on p { opacity: 1; padding-top: 4px; transition-delay: .12s; }
+.vg-on .vg-list li.is-on p { min-height: 3.1em; }   /* every sentence holds two lines, so the block keeps its height from entry to entry */
+.vg-on .vg-own h3 button { background-size: 0 .32em; transition: background-size .5s cubic-bezier(.2,.7,.2,1); }
+.vg-on .vg-own.is-on h3 button { background-size: 100% .32em; }
+.vg-on .vg-cones, .vg-on .vg-roof, .vg-on .vg-hops, .vg-on .vg-rings, .vg-on .vg-air, .vg-on .vg-tip { display: block; }
+.vg-on .vg-cones path, .vg-on .vg-roof, .vg-on .vg-hops, .vg-on .vg-rings circle, .vg-on .vg-air, .vg-on .pl-photo, .vg-on .pl-route, .vg-on .pl-name, .vg-on .pl-start, .vg-on .pl-terrace { transition: opacity .45s; }
+.vg-on .vg-cones path, .vg-on .vg-roof, .vg-on .vg-hops, .vg-on .vg-rings circle, .vg-on .vg-air, .vg-on .pl-route { opacity: 0; }
+.vg-on .vg-tip, .vg-on .pl-end { transition: opacity .25s; }
+.vg-on .vg-rings circle { transform-box: fill-box; transform-origin: center; transform: scale(.35); transition: opacity .4s, transform .5s cubic-bezier(.2,.7,.2,1); }
+.vg-on[data-mode="0"] .vg-cones path { opacity: .13; }
+.vg-on[data-mode="0"] .vg-cones path:nth-child(2), .vg-on[data-mode="1"] .vg-rings circle:nth-child(2) { transition-delay: .12s; }
+.vg-on[data-mode="0"] .vg-cones path:nth-child(3), .vg-on[data-mode="1"] .vg-rings circle:nth-child(3) { transition-delay: .24s; }
+.vg-on[data-mode="0"] .vg-cones path:nth-child(4), .vg-on[data-mode="1"] .vg-rings circle:nth-child(4) { transition-delay: .36s; }
+.vg-on[data-mode="0"] .vg-cones path:nth-child(5), .vg-on[data-mode="1"] .vg-rings circle:nth-child(5) { transition-delay: .48s; }
+.vg-on[data-mode="1"] .vg-hops { opacity: 1; transition-delay: .5s; }
+.vg-on[data-mode="1"] .vg-rings circle { opacity: 1; transform: none; }
+.vg-on[data-mode="2"] .vg-roof, .vg-on[data-mode="2"] .vg-air { opacity: 1; }
+.vg-on[data-mode="2"] .pl-photo, .vg-on[data-mode="2"] .pl-name, .vg-on[data-mode="3"] .pl-photo { opacity: 0; }
+.vg-on[data-mode="2"] .pl-start { opacity: 0; }
+.vg-on[data-mode="3"] .pl-route { opacity: 1; }
+@media (max-width: 759px) {
+  .vg-on .c-idea-grid { gap: 14px; }
+  .vg-on .c-idea h2 { font-size: 1.45rem; }
+  .vg-on .c-idea-text { display: contents; }
+  .vg-on .c-idea-text > .label { margin-bottom: -8px; }
+  .vg-on .c-plan { order: 1; max-height: 37svh; margin-inline: auto; }
+  .vg-on .vg-list { order: 2; }
+  .vg-on .vg-list li.is-on p { min-height: 4.4em; }
+  .vg-on .vg-list li { padding-block: 4px; }
+  .vg-on .vg-list h3 { font-size: 1.15rem; }
+  .vg-on .vg-list p { font-size: .97rem; }
+}
+
 /* ---------- Paket: the receipt is printed while you scroll ----------
    The receipt (.pq-sheet) is ordinary page content and scrolls up as usual. The printer is one render (assets/fpv/printer.webp)
    in two layers that stick to the bottom of the window: .pq-back lies behind the sheet, .pq-front (everything below the paper

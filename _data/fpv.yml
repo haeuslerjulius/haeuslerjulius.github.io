@@ -97,12 +97,21 @@ pause:
   lead: "Ein Preis. Ein Ansprechpartner."
   text: "Von der Anfrage bis zur Lieferung sprechen Sie mit dem, der fliegt."
 
-# Section with the floor plan: photos are single viewpoints, the flight is one line through the house.
+# "Der Unterschied": one floor plan that shows, while the visitor scrolls, what the usual ways show of a house and what the flight shows.
+# ways: exactly four entries in this order (photos, 360° tour, aerial shots, the flight); the plan has one drawing for each.
 idea:
   label: "Der Unterschied"
-  heading_1: "Fotos zeigen Räume."
-  heading_2: "Der Flug zeigt den Weg."
-  text: "Ein Foto pro Raum verrät nicht, wie man von der Haustür auf die Terrasse kommt. Eine einzige Kamerafahrt schon."
+  heading_1: "Andere zeigen Ausschnitte."
+  heading_2: "Der Flug zeigt das ganze Haus."
+  ways:
+    - name: "Fotos"
+      text: "Ein Standpunkt pro Raum. Wie die Räume zusammenhängen, zeigt kein Foto."
+    - name: "360°-Rundgang"
+      text: "Jeder Raum rundum, Klick für Klick. Ein Film zum Weiterschicken wird daraus nicht."
+    - name: "Luftaufnahmen"
+      text: "Dach, Garten und Lage von oben. An der Haustür ist Schluss."
+    - name: "Der Flug durchs Haus"
+      text: "Von der Haustür bis auf die Terrasse, in einer einzigen Kamerafahrt ohne Schnitt. Ihre Interessenten fliegen mit."
 
 steps:
   - title: "Anfrage"

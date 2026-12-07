@@ -169,32 +169,88 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
 </section>
 
 {% assign id = f.idea %}
-<section class="sec c-idea" id="vergleich">
-  <div class="wrap c-idea-grid">
-    <div class="c-idea-text">
-      <p class="label">{{ id.label }}</p>
-      <h2>{{ id.heading_1 }}<br>{{ id.heading_2 }}</h2>
-      <p class="sub">{{ id.text }}</p>
+{% comment %}The difference, shown on one floor plan: while the visitor scrolls, the plan shows what photos, a 360° tour and aerial shots
+show of a house, and then the flight through it. Words: _data/fpv.yml, key idea. Styles: "Der Unterschied" in client.css.
+Without JavaScript, or with reduced motion, the section is a plain one: the plan with the flight line and all four entries open.{% endcomment %}
+<section class="sec c-idea vg" id="vergleich">
+  <div class="vg-stage">
+    <div class="wrap c-idea-grid">
+      <div class="c-idea-text">
+        <p class="label">{{ id.label }}</p>
+        <h2>{{ id.heading_1 }}<br>{{ id.heading_2 }}</h2>
+        <ol class="vg-list">
+          {% for w in id.ways %}<li{% if forloop.last %} class="vg-own is-on"{% endif %}><h3><button type="button">{{ w.name }}</button></h3><div><p>{{ w.text }}</p></div></li>
+          {% endfor %}</ol>
+      </div>
+      <svg class="c-plan" viewBox="14 -4 592 440" role="img" aria-label="Grundriss eines Hauses: Fotos zeigen einzelne Standpunkte, ein 360°-Rundgang springt von Punkt zu Punkt, Luftaufnahmen zeigen das Dach. Der Flug verbindet alle Räume in einer Linie von der Haustür bis zur Terrasse.">
+        <defs>
+          <clipPath id="vgR1"><rect x="60" y="40" width="160" height="160"/></clipPath>
+          <clipPath id="vgR2"><rect x="60" y="200" width="160" height="180"/></clipPath>
+          <clipPath id="vgR3"><rect x="220" y="140" width="220" height="240"/></clipPath>
+          <clipPath id="vgR4"><rect x="220" y="40" width="220" height="100"/></clipPath>
+          <clipPath id="vgR5"><rect x="440" y="200" width="130" height="180"/></clipPath>
+        </defs>
+        <rect class="pl-floor" x="60" y="40" width="380" height="340"/>
+        <rect class="pl-terrace" x="440" y="200" width="130" height="180"/>
+        <g class="vg-cones">
+          <path clip-path="url(#vgR1)" d="M92 170L139 -14L275 119Z"/>
+          <path clip-path="url(#vgR2)" d="M92 350L124 163L270 284Z"/>
+          <path clip-path="url(#vgR3)" d="M410 350L228 295L366 165Z"/>
+          <path clip-path="url(#vgR4)" d="M410 70L279 208L225 25Z"/>
+          <path clip-path="url(#vgR5)" d="M540 352L373 261L536 162Z"/>
+        </g>
+        <g class="pl-wall">
+          <path d="M60 40H440M60 40V380M60 380H110M160 380H440M440 40V240M440 320V380"/>
+          <path d="M60 200H118M166 200H220M220 40V148M220 192V250M220 302V380M220 140H326M374 140H440"/>
+        </g>
+        <g class="pl-name">
+          <text x="76" y="64">Küche</text><text x="76" y="224">Diele</text><text x="238" y="164">Wohnen</text><text x="238" y="64">Schlafen</text><text x="456" y="224">Terrasse</text>
+        </g>
+        <g class="vg-roof">
+          <rect x="52" y="32" width="396" height="356"/>
+          <path d="M52 32L222 210M52 388L222 210M448 32L278 210M448 388L278 210M222 210H278"/>
+        </g>
+        <g class="vg-hops"><path d="M92 170L92 350L410 350L410 70M410 350L540 352"/></g>
+        <g class="vg-rings">
+          <circle cx="92" cy="170" r="20"/><circle cx="92" cy="350" r="20"/><circle cx="410" cy="350" r="20"/><circle cx="410" cy="70" r="20"/><circle cx="540" cy="352" r="20"/>
+        </g>
+        <g class="pl-photo">
+          <circle cx="92" cy="170" r="7"/><circle cx="92" cy="350" r="7"/><circle cx="410" cy="350" r="7"/><circle cx="410" cy="70" r="7"/><circle cx="540" cy="352" r="7"/>
+        </g>
+        <g class="vg-air">
+          <path id="vg-orbit" d="M310 8H556Q594 8 594 46V374Q594 412 556 412H64Q26 412 26 374V46Q26 8 64 8Z"/>
+          <g class="pl-drone"><circle r="9"/><animateMotion dur="14s" repeatCount="indefinite" calcMode="linear"><mpath href="#vg-orbit"/></animateMotion></g>
+        </g>
+        <path id="pl-route" class="pl-route" pathLength="1" d="M135 424C135 350 150 300 142 205C136 150 112 122 142 96C176 68 200 126 222 170C250 216 300 150 350 174C402 198 326 300 382 300C412 300 430 282 446 280C482 278 506 290 528 312"/>
+        <circle class="pl-end" cx="528" cy="312" r="5"/>
+        <g class="pl-drone vg-tip" transform="translate(135 424)"><circle r="9"/></g>
+        <text class="pl-start" x="150" y="420">Haustür</text>
+      </svg>
     </div>
-    <svg class="c-plan" viewBox="0 0 600 430" role="img" aria-label="Grundriss: Fotos zeigen einzelne Standpunkte, der Flug verbindet alle Räume in einer Linie von der Haustür bis zur Terrasse">
-      <rect class="pl-floor" x="60" y="40" width="380" height="340"/>
-      <rect class="pl-terrace" x="440" y="200" width="130" height="180"/>
-      <g class="pl-wall">
-        <path d="M60 40H440M60 40V380M60 380H110M160 380H440M440 40V240M440 320V380"/>
-        <path d="M60 200H118M166 200H220M220 40V148M220 192V250M220 302V380M220 140H326M374 140H440"/>
-      </g>
-      <g class="pl-name">
-        <text x="76" y="64">Küche</text><text x="76" y="224">Diele</text><text x="238" y="164">Wohnen</text><text x="238" y="64">Schlafen</text><text x="456" y="224">Terrasse</text>
-      </g>
-      <g class="pl-photo">
-        <circle cx="92" cy="170" r="7"/><circle cx="92" cy="350" r="7"/><circle cx="410" cy="350" r="7"/><circle cx="410" cy="70" r="7"/><circle cx="540" cy="352" r="7"/>
-      </g>
-      <path id="pl-route" class="pl-route" d="M135 424C135 350 150 300 142 205C136 150 112 122 142 96C176 68 200 126 222 170C250 216 300 150 350 174C402 198 326 300 382 300C412 300 430 282 446 280C482 278 506 290 528 312"/>
-      <circle class="pl-end" cx="528" cy="312" r="5"/>
-      <g class="pl-drone"><circle r="9"/><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear"><mpath href="#pl-route"/></animateMotion></g>
-      <text class="pl-start" x="150" y="420">Haustür</text>
-    </svg>
   </div>
+  <script>
+  /* Der Unterschied: Beim Scrollen bleibt der Grundriss stehen und zeigt nacheinander vier Arten, ein Haus zu zeigen (data-mode 0 bis 3).
+     Bei der letzten zeichnet das Scrollen die Fluglinie von der Haustür bis zur Terrasse. Ein Tipp auf einen Namen springt zu dieser Stelle. */
+  (function(){
+    var sec=document.getElementById('vergleich'); if(!sec||matchMedia('(prefers-reduced-motion: reduce)').matches||!window.CSS||!CSS.supports('position','sticky')) return;
+    var items=sec.querySelectorAll('.vg-list li'), route=sec.querySelector('.pl-route'), tip=sec.querySelector('.vg-tip'), end=sec.querySelector('.pl-end'),
+        len=route.getTotalLength(), mode=-1, raf=0, CUT=[0,.2,.4,.6], FLY0=.64, FLY1=.94;
+    sec.classList.add('vg-on');
+    function draw(){
+      raf=0; var r=sec.getBoundingClientRect(), span=r.height-innerHeight, p=span>0?Math.min(1,Math.max(0,-r.top/span)):0, m=p<CUT[1]?0:p<CUT[2]?1:p<CUT[3]?2:3;
+      if(m!==mode){mode=m; sec.setAttribute('data-mode',m); for(var i=0;i<items.length;i++) items[i].classList.toggle('is-on',i===m);}
+      var t=Math.min(1,Math.max(0,(p-FLY0)/(FLY1-FLY0))), pt=route.getPointAtLength(len*t);
+      route.style.strokeDashoffset=1-t; tip.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+')');
+      tip.style.opacity=m===3&&t<1?1:0; end.style.opacity=t>=1?1:0;
+    }
+    function ask(){if(!raf) raf=requestAnimationFrame(draw);}
+    addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); draw();
+    [].forEach.call(items,function(li,i){li.querySelector('button').addEventListener('click',function(){
+      var r=sec.getBoundingClientRect(), span=r.height-innerHeight, to=i<3?CUT[i]+.1:FLY1;
+      scrollTo({top:r.top+pageYOffset+span*to,behavior:'smooth'});
+    });});
+  })();
+  </script>
 </section>
 
 <section class="sec" id="formate">
