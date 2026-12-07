@@ -31,11 +31,11 @@
 })(window,document);</script>
 {% endif %}{% if page.films %}{% unless page.goggles %}<link rel="preload" as="image" href="{{ '/assets/fpv/share.jpg' | relative_url }}" fetchpriority="high">
 {% endunless %}<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" crossorigin>
-{% endif %}<link rel="preconnect" href="https://player.vimeo.com">
+{% endif %}{% comment %} Vimeo is contacted early only where a Vimeo film starts by itself. With the goggles film as a file on this site (goggles.film_file) the remaining Vimeo film loads when it comes near the screen. {% endcomment %}{% assign vimeo_early = page.films %}{% if page.goggles and site.data.fpv.goggles.film_file %}{% assign vimeo_early = false %}{% endif %}{% if vimeo_early %}<link rel="preconnect" href="https://player.vimeo.com">
 <link rel="preconnect" href="https://f.vimeocdn.com">
 <link rel="preconnect" href="https://i.vimeocdn.com">
 <link rel="preconnect" href="https://vod-adaptive-ak.vimeocdn.com">
-<title>{{ page.title | strip_html }} · Julius Häusler</title>
+{% endif %}<title>{{ page.title | strip_html }} · Julius Häusler</title>
 <meta name="description" content="{{ page.summary | default: site.description | strip_html | xml_escape }}">
 <meta property="og:title" content="{{ page.title | strip_html | xml_escape }}">
 <meta property="og:description" content="{{ page.summary | default: site.description | strip_html | xml_escape }}">

@@ -32,10 +32,14 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
     <div class="gx-film" id="gxFilm">
       <img data-src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="Drohnenflug: Anflug auf ein Einfamilienhaus im Bau" fetchpriority="low">
       <noscript><img src="{{ '/assets/fpv/final.jpg' | relative_url }}" alt="Drohnenflug: Anflug auf ein Einfamilienhaus im Bau"></noscript>
-      <iframe class="gx-still-film" data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-media="(prefers-reduced-motion: reduce)" title="Drohnenflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      {% if g.film_file %}<video class="gx-still-film" controls playsinline preload="none" aria-label="Drohnenflug durch ein Einfamilienhaus im Bau"><source src="{{ g.film_file | relative_url }}" type="video/mp4"></video>
+      {% else %}<iframe class="gx-still-film" data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-media="(prefers-reduced-motion: reduce)" title="Drohnenflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>{% endif %}
     </div>
     <div class="gx-video" id="gxVideo">
-      <iframe data-gate{% if g.film_start %} data-start="{{ g.film_start }}"{% endif %} data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0&amp;controls=0" data-media="(prefers-reduced-motion: no-preference)" class="vimeo-auto" data-sound="🔊 Ton einschalten" data-sound-fallback="Ton lässt sich hier nicht einschalten" title="Drohnenflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"></iframe>
+      {% if g.film_file %}{% comment %} The film as a file on this site: it waits on its start frame (data-start) and fpv-intro.js starts it. Sources are set by the script (data-src), so nothing loads before the stage is ready. {% endcomment %}
+      <video id="gxVid" muted playsinline loop preload="none" data-start="{{ g.film_start | default: 0 }}" data-src="{{ g.film_file | relative_url }}"{% if g.film_file_small %} data-src-small="{{ g.film_file_small | relative_url }}"{% endif %} tabindex="-1" aria-label="Drohnenflug durch ein Einfamilienhaus im Bau"></video>
+      <button type="button" class="gx-play" hidden>▶ Film abspielen</button>
+      {% else %}<iframe data-gate{% if g.film_start %} data-start="{{ g.film_start }}"{% endif %} data-src="https://player.vimeo.com/video/{{ d.reel_vimeo.id }}?h={{ d.reel_vimeo.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0&amp;controls=0" data-media="(prefers-reduced-motion: no-preference)" class="vimeo-auto" data-sound="🔊 Ton einschalten" data-sound-fallback="Ton lässt sich hier nicht einschalten" title="Drohnenflug durch ein Einfamilienhaus im Bau" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"></iframe>{% endif %}
       <button type="button" class="sound-on">🔊 Ton einschalten</button>
     </div>
     <svg class="gx-glass" id="gxGlassL" viewBox="-130 -95 260 190" aria-hidden="true"></svg>
@@ -208,7 +212,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
       <div class="phone-body">
         <div class="phone-screen">
           <div class="ph-video has-poster is-loading">
-            <iframe data-defer data-src="https://player.vimeo.com/video/{{ v.id }}?h={{ v.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0&amp;controls=0" class="vimeo-auto" title="Derselbe Flug als Hochformat-Video fürs Handy" allow="autoplay; fullscreen; picture-in-picture"></iframe>
+            <iframe data-defer{% if g.film_file %} data-lazy{% endif %} data-src="https://player.vimeo.com/video/{{ v.id }}?h={{ v.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0&amp;controls=0" class="vimeo-auto" title="Derselbe Flug als Hochformat-Video fürs Handy" allow="autoplay; fullscreen; picture-in-picture"></iframe>
             <button type="button" class="sound-on">🔊 Ton einschalten</button>
           </div>
           <div class="ph-shade" aria-hidden="true"></div>
