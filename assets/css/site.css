@@ -291,6 +291,11 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
 .has-poster { background: #0e1110 url("../fpv/share.jpg") center / cover; }
 .has-poster iframe { transition: opacity .5s ease; }
 .is-loading iframe { opacity: 0; }
+/* Films that are files on this site (CV page) */
+.reel-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel-film video[data-film] { opacity: 0; transition: opacity .5s ease; }
+.reel-film video[data-film].is-ready { opacity: 1; }
+.reel-film .sound-on[hidden] { display: none; }
 
 /* CV loading: while the turnaround frames arrive, a label with a count and a thin signal line sit at the
    bottom of the photo. Same loader as on the other pages (2px line, condensed caps, shown only after 250 ms
