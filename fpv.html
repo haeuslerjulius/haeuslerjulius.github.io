@@ -211,11 +211,16 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
       <div class="phone-stage">
       <div class="phone-body">
         <div class="phone-screen">
-          <div class="ph-video has-poster is-loading">
+          {% if so.film_file %}{% comment %} The vertical film as a file on this site: site.js loads it when the phone comes near the screen (data-src), plays it muted while a quarter is on screen and shows it once a frame is really drawn. Until then the still (its first frame) shows. {% endcomment %}<div class="ph-video is-loading">
+            {% if so.film_poster %}<img class="ph-poster" src="{{ so.film_poster | relative_url }}" alt="" width="540" height="960" loading="lazy" decoding="async">{% endif %}
+            <video data-film data-src="{{ so.film_file | relative_url }}" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-label="Derselbe Flug als Hochformat-Video fürs Handy"></video>
+            <button type="button" class="sound-on" data-play="▶ Film abspielen">🔊 Ton einschalten</button>
+          </div>
+          {% else %}<div class="ph-video has-poster is-loading">
             <iframe data-defer{% if g.film_file %} data-lazy{% endif %} data-src="https://player.vimeo.com/video/{{ v.id }}?h={{ v.hash }}&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;muted=1&amp;loop=1&amp;autopause=0&amp;controls=0" class="vimeo-auto" title="Derselbe Flug als Hochformat-Video fürs Handy" allow="autoplay; fullscreen; picture-in-picture"></iframe>
             <button type="button" class="sound-on">🔊 Ton einschalten</button>
           </div>
-          <div class="ph-shade" aria-hidden="true"></div>
+          {% endif %}          <div class="ph-shade" aria-hidden="true"></div>
           <div class="ph-status" aria-hidden="true">
             <span>9:41</span><span class="ph-island"></span>
             <span class="ph-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".4"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="1.6"/><rect x="23.5" y="4" width="2" height="4" rx="1" opacity=".5"/></svg></span>

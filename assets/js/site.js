@@ -388,3 +388,74 @@ function select(b) {
   }
   if (document.querySelector('iframe[src*="player.vimeo.com"]') || (deferred.some(eager) && !waiting.length)) loadApi();
 })();
+
+// Films that are files on this site (video[data-film]: the phone preview on the FPV page).
+// The file is asked for when the film comes near the screen. It plays muted while a quarter of it is
+// on screen and pauses when scrolled away. The film is shown only once a frame of it is really drawn
+// (Safari reports "loaded" before it has painted anything); until then the still under it shows.
+// If the browser refuses to start it by itself (for example in Low Power Mode), or the visitor asks
+// for reduced motion, the button reads "Film abspielen" and a tap starts it.
+(function () {
+  var films = [].slice.call(document.querySelectorAll('video[data-film]'));
+  if (!films.length) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canWatch = 'IntersectionObserver' in window;
+  films.forEach(function (v) {
+    var box = v.parentNode, btn = box.querySelector('.sound-on');
+    var phone = v.closest('.phone'), bar = phone && phone.querySelector('.ph-progress span');
+    var soundLabel = btn ? btn.textContent : '', playLabel = (btn && btn.getAttribute('data-play')) || soundLabel;
+    var onScreen = false, needTap = still || !canWatch, refused = false, shown = false, t0 = -1, last = 0;
+
+    function label() { if (btn) { btn.textContent = needTap ? playLabel : soundLabel; btn.hidden = !needTap && !v.muted; } }
+    function load() { if (v._src) return; v._src = v.getAttribute('data-src'); v.preload = 'auto'; v.src = v._src; }
+    function seen() { if (shown) return; shown = true; v.classList.add('is-ready'); box.classList.remove('is-loading'); }
+    function watch() { if (!shown && v.requestVideoFrameCallback) v.requestVideoFrameCallback(function () { if (v.paused) watch(); else seen(); }); }
+    function play() {
+      if (needTap || !onScreen || document.hidden) return;
+      load();
+      var p; try { p = v.play(); } catch (e) { p = null; }
+      if (p && p.catch) p.catch(function (e) {
+        if (!e || e.name !== 'NotAllowedError') return;
+        // With sound and without a tap the browser may say no: go on muted, the sound button comes back.
+        if (!v.muted) { v.muted = true; label(); play(); return; }
+        needTap = refused = true; label();
+      });
+    }
+    function sync() { if (onScreen && !document.hidden) play(); else if (!v.paused) v.pause(); }
+
+    v.addEventListener('playing', function () { t0 = v.currentTime; watch(); });
+    v.addEventListener('pause', function () { t0 = -1; });
+    v.addEventListener('timeupdate', function () {
+      // Without requestVideoFrameCallback: shown as soon as the time really moves while playing.
+      if (!shown && !v.paused && t0 >= 0 && v.currentTime > t0 + .1) seen();
+      if (!bar || !(v.duration > 0)) return;
+      var pct = v.currentTime / v.duration;
+      bar.style.transition = pct < last ? 'none' : '';   // on the loop, jump back without animating backwards
+      bar.style.width = Math.min(100, pct * 100) + '%';
+      last = pct;
+    });
+    v.addEventListener('error', function () { if (btn) btn.hidden = true; });   // file missing: the still stays
+    document.addEventListener('visibilitychange', sync);
+
+    if (btn) btn.addEventListener('click', function () {
+      if (needTap) { needTap = refused = false; onScreen = true; label(); play(); return; }
+      v.muted = false; v.volume = 1; label();
+      if (v.paused) play();
+    });
+    // Any real input lets the browser start a film it refused before.
+    function prime(e) { if (refused && !(btn && e && e.target === btn)) { needTap = refused = false; label(); play(); } }
+    addEventListener('pointerup', prime, true); addEventListener('keydown', prime, true);
+
+    label();
+    if (!canWatch) return;
+    var near = new IntersectionObserver(function (es) {
+      if (es[es.length - 1].isIntersecting) { near.disconnect(); if (!still) load(); }
+    }, { rootMargin: '600px 0px' });
+    near.observe(v);
+    new IntersectionObserver(function (es) {
+      var e = es[es.length - 1];
+      onScreen = e.isIntersecting && e.intersectionRatio >= 0.25;
+      sync();
+    }, { threshold: [0, 0.25] }).observe(v);
+  });
+})();
