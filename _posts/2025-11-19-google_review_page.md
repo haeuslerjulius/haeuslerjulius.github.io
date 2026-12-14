@@ -5,6 +5,7 @@ tags: [builds]
 result: "Businesses can now collect positive Google reviews more efficently and cheaper."
 status: done
 glyph: "★"
+published: false   # hidden 14 Dec 2026 (legal check): the page sent unhappy customers to a private form instead of Google, which the law and Google's rules do not allow. Delete this line to show the post again.
 ---
 
 I built a small system that solves a surprisingly big problem: getting customers to actually leave Google Reviews without chasing them manually.
