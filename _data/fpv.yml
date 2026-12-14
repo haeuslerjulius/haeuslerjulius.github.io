@@ -196,6 +196,10 @@ social:
   demo_account: "ihr_maklerbüro"     # contains ü on purpose: can't be a real account name
   demo_caption: "Neu im Angebot 🏡 Einmal durch alle Räume, in einem Flug."
   demo_note: "Beispielansicht: so kann der Film auf Ihrem Kanal aussehen."
+  # The vertical film as a file on this site (720 x 1280), and its first frame as the still shown until it plays.
+  # Without film_file the phone shows the Vimeo film (vertical_vimeo in drones.yml) instead.
+  film_file: /assets/fpv/reel-720.mp4
+  film_poster: /assets/fpv/reel-start.jpg
 
 # "Über mich" at the bottom of /fpv
 about:
