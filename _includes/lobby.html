@@ -72,7 +72,7 @@ var l=d.createElement("link");l.rel="preload";l.as=as;l.href=u.href;if(el&&el.ge
 </div>
 
 <div id="start">
-  <div class="bar"><b>JULIUS HÄUSLER</b><span>stephanskirchen, bavaria</span></div>
+  <div class="bar"><b>JULIUS HÄUSLER</b><span>stephanskirchen, bavaria</span><p class="lg"><a href="{{ '/impressum/' | relative_url }}">Impressum</a><a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a></p></div>
   <div class="duo">
     <a class="tile cv" id="skip" href="{{ '/me/cv/' | relative_url }}">
       <span class="sheet">
@@ -98,6 +98,8 @@ var l=d.createElement("link");l.rel="preload";l.as=as;l.href=u.href;if(el&&el.ge
       </span>
     </a>
   </div>
+  {% comment %}On phones the legal links sit under the two cards; on wide screens they are in the white bar above.{% endcomment %}
+  <p class="lg lg-foot"><a href="{{ '/impressum/' | relative_url }}">Impressum</a><a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a></p>
 </div>
 
 {% comment %}Loading screen of the game. Shown from the first moment on /me/game/, and on /me/ when
