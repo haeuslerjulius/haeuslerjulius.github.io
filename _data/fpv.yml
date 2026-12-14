@@ -44,8 +44,10 @@ goggles:
   film_file_small: /assets/fpv/film-720.mp4       # smaller version for phones
 
 price: "490&nbsp;€"            # regular price. &nbsp; keeps the € on the same line as the number
-intro_price: "0&nbsp;€"             # the first three customers pay nothing; set intro_left to 0 to end the offer and show the regular price
-intro_left: 3
+# Free intro flights: ended on the page on 14 Dec 2026 (intro_left: 0). The page shows the regular price only;
+# free reference flights are arranged in person, not through the site. Set intro_left above 0 to show the offer again.
+intro_price: "0&nbsp;€"
+intro_left: 0
 intro_total: 3                     # how many free flights there were at the start; the receipt shows one box each and fills the taken ones
 intro_note: "Kostenlos für die ersten drei Kunden"
 # Why the first flights are free and what you ask for in return. Shown beside the receipt (Paket),
@@ -170,7 +172,7 @@ faq:
   - q: "Wie bekomme ich den Film?"
     a: "Per Download-Link, den ich Ihnen per WhatsApp oder E-Mail schicke. Sie bekommen zwei Videodateien: quer in 4K fürs Exposé und hochkant fürs Handy. Beide können Sie direkt auf Immobilienportalen, Ihrer Website und in sozialen Medien hochladen."
   - q: "Wem gehören die Aufnahmen?"
-    a: "Sie dürfen den Film für die Vermarktung Ihrer Immobilie frei verwenden: im Exposé, auf Portalen, auf Ihrer Website und in sozialen Medien. Ich zeige ihn als Referenz. Bei den kostenlosen Flügen ist das Teil der Abmachung, sonst frage ich Sie vorher."
+    a: "Sie dürfen den Film für die Vermarktung Ihrer Immobilie frei verwenden: im Exposé, auf Portalen, auf Ihrer Website und in sozialen Medien. Als Referenz zeige ich ihn nur, wenn Sie einverstanden sind. Das frage ich Sie vorher."
 
 credentials:
   - "EU-Drohnenführerschein A1/A3"
