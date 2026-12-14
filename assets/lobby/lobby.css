@@ -135,7 +135,12 @@ body.game #start{opacity:0;pointer-events:none;transition:none} /* /me/game/ ope
 .bar{flex:none;position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;color:#000;
   padding:calc(16px + var(--sat)) calc(clamp(18px,3vw,44px) + var(--sar)) 16px calc(clamp(18px,3vw,44px) + var(--sal))}
 .bar b{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(19px,2.2vw,26px);letter-spacing:-.01em;line-height:1}
-.bar span{font-family:var(--display);font-size:14px;letter-spacing:.02em;text-transform:lowercase}
+.bar span{font-family:var(--display);font-size:14px;letter-spacing:.02em;text-transform:lowercase;margin-left:auto}
+/* legal links: the law wants Impressum and Datenschutz within reach from every page, this one included */
+.lg{flex:none;display:flex;gap:14px;margin:0;font-family:var(--display);font-size:13px;letter-spacing:.02em}
+.lg a{color:#000;text-decoration:underline;text-decoration-color:#b9b9b9;text-underline-offset:3px}
+.lg a:hover,.lg a:focus-visible{text-decoration-color:#000;outline:none}
+.lg-foot{display:none}
 .duo{flex:1 0 auto;display:flex;align-items:stretch;min-height:420px;gap:clamp(12px,1.6vw,22px);
   padding:4px calc(clamp(14px,2.2vw,32px) + var(--sar)) calc(clamp(14px,2.2vw,32px) + var(--sab)) calc(clamp(14px,2.2vw,32px) + var(--sal))}
 .tile{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:0;text-align:left;margin:0;border:0;border-radius:clamp(18px,2vw,28px);
@@ -182,6 +187,8 @@ a.tile{text-decoration:none}
 /* ---- /me/ landing loading (end) ---- */
 @media (max-width:700px){
   .bar span{display:none}
+  .bar .lg{display:none}
+  .lg-foot{display:flex;justify-content:center;gap:18px;position:relative;z-index:3;background:#fff;padding:2px 16px calc(18px + var(--sab))}
   .duo{flex-direction:column;min-height:0}
   .tile{padding:18px 16px 26px}
   .tile.cv{flex:none}
