@@ -389,7 +389,7 @@ function select(b) {
   if (document.querySelector('iframe[src*="player.vimeo.com"]') || (deferred.some(eager) && !waiting.length)) loadApi();
 })();
 
-// Films that are files on this site (video[data-film]: the phone preview on the FPV page).
+// Films that are files on this site (video[data-film]: the phone preview on the FPV page, the main film on the CV page).
 // The file is asked for when the film comes near the screen. It plays muted while a quarter of it is
 // on screen and pauses when scrolled away. The film is shown only once a frame of it is really drawn
 // (Safari reports "loaded" before it has painted anything); until then the still under it shows.
@@ -407,7 +407,13 @@ function select(b) {
     var onScreen = false, needTap = still || !canWatch, refused = false, shown = false, t0 = -1, last = 0;
 
     function label() { if (btn) { btn.textContent = needTap ? playLabel : soundLabel; btn.hidden = !needTap && !v.muted; } }
-    function load() { if (v._src) return; v._src = v.getAttribute('data-src'); v.preload = 'auto'; v.src = v._src; }
+    // data-src-small: a smaller file of the same film for narrow screens, slow lines and data saving.
+    function pick() {
+      var small = v.getAttribute('data-src-small'), c = navigator.connection;
+      if (small && (innerWidth <= 820 || (c && (c.saveData || (c.downlink && c.downlink < 5))))) return small;
+      return v.getAttribute('data-src');
+    }
+    function load() { if (v._src) return; v._src = pick(); v.preload = 'auto'; v.src = v._src; }
     function seen() { if (shown) return; shown = true; v.classList.add('is-ready'); box.classList.remove('is-loading'); }
     function watch() { if (!shown && v.requestVideoFrameCallback) v.requestVideoFrameCallback(function () { if (v.paused) watch(); else seen(); }); }
     function play() {
@@ -436,6 +442,11 @@ function select(b) {
     });
     v.addEventListener('error', function () { if (btn) btn.hidden = true; });   // file missing: the still stays
     document.addEventListener('visibilitychange', sync);
+    // Only one film with sound: when another film on the page starts with sound, this one goes back to muted.
+    document.addEventListener('play', function (e) {
+      var o = e.target;
+      if (o !== v && o.tagName === 'VIDEO' && !o.muted && !v.muted) { v.muted = true; label(); }
+    }, true);
 
     if (btn) btn.addEventListener('click', function () {
       if (needTap) { needTap = refused = false; onScreen = true; label(); play(); return; }

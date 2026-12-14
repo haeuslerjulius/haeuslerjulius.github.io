@@ -26,8 +26,15 @@ facts:
   - label: Based in
     value: Rosenheim area
 
+# The two films on the CV page as files on this site (the same files the FPV page shows), so the page
+# asks Vimeo for nothing. Remove reel_file / vertical_file to fall back to the Vimeo players below.
+reel_file: /assets/fpv/film-1080.mp4          # main film, 1080p
+reel_file_small: /assets/fpv/film-720.mp4     # same film in 720p for phones and slow lines
+vertical_file: /assets/fpv/reel-720.mp4       # vertical 9:16 film
+vertical_poster: /assets/fpv/reel-start.jpg   # its first frame, shown until someone presses play
+
 # Showreel on Vimeo: id and hash come from the link vimeo.com/<id>/<hash>.
-# Plays right on the page. Leave id empty to fall back to reel_url below.
+# Only used when reel_file above is missing. Leave id empty to fall back to reel_url below.
 reel_vimeo:
   id: "1243352932"
   hash: "e714526ce9"
