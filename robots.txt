@@ -1,0 +1,15 @@
+---
+layout: null
+sitemap: false
+---
+# The video goggles on the home page are a stage prop, not a picture of the work: Google should not use them
+# as the small preview picture next to the search result. The preview should be a frame of the film
+# (og:image and primaryImageOfPage in _layouts/client.html). Everything else stays open to everyone.
+User-agent: Googlebot
+User-agent: Googlebot-Image
+Disallow: /assets/fpv/goggles.webp
+
+User-agent: *
+Disallow:
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
