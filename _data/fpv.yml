@@ -190,6 +190,22 @@ legal:
   phone: "+49 177 2383924"
   vat_note: "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmer)."   # delete if you charge VAT
 
+# The business in a form machines read (search engines, ChatGPT, Claude and other AI assistants). Nobody sees this block on the page:
+# the layout (_layouts/client.html) writes it into the head of the home page as structured data (schema.org, type ProfessionalService).
+# Keep it true to what the page says. Phone, e-mail, price and the film frame are taken from the values above and from _config.yml,
+# so they change by themselves. The street is left out on purpose: you drive to the customer, nobody comes to you.
+business:
+  name: "Julius Häusler · FPV"          # the name the page itself uses (top bar, receipt)
+  service: "Immobilienvideo per Drohne"  # what you sell, in the customer's words
+  offer: "Drohnenflug durchs Haus"       # the name of the package
+  locality: "Stephanskirchen"            # where you are based
+  postal_code: "83071"
+  region: "Bayern"
+  country: "DE"
+  area: "Raum Rosenheim"                 # where you work, as the page says it
+  area_city: "Rosenheim"
+  customers: "Makler, Bauträger und Eigentümer"
+
 # Section with the phone preview of the vertical film (fpv.html, #formate).
 social:
   label: "Hochformat"
