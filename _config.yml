@@ -7,6 +7,9 @@ title: Julius Häusler
 # Google decides in the end; if it does not take site_name, it tries site_alt_names in this order.
 site_name: "häuslair.de"
 site_alt_names: ["häuslair", "Julius Häusler"]
+# Proof for ChatGPT's business profile that this site is yours: the layout writes it into the head of the home page only.
+# The code comes from the profile's "Add an HTML tag" screen (15 Dec 2026). Keep it while the profile exists; empty = no tag.
+chatgpt_verification: "ivbFJGYcp65ZGfJC9HFjI65vzlV9FeTvegqZ83zKX3s"
 description: Builder from Bavaria. FPV drone pilot, electronics and 3D printing, small businesses.
 author: Julius Häusler
 email: haeuslerjulius@icloud.com
