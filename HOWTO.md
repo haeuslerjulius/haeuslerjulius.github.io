@@ -90,9 +90,10 @@ speed, edit `FRAME_MS` in `assets/js/site.js` (lower is faster).
 
 ## What stays where it was
 
-The review pages (`/reviews/…`), the client pages (`/clients/…`), the
-LEVEL / DOT / HOLD / PORTHOLE experiments (`/level….html`) and every old post
-keep their addresses.
+The LEVEL / DOT / HOLD / PORTHOLE experiments (`/level….html`) and every old post
+keep their addresses. The review pages (`/reviews/…`) and the client test pages
+(`/clients/…`) were removed in December 2026: they showed other companies' names,
+logos and Impressum on this domain.
 
 ## Preview on your PC (optional)
 
