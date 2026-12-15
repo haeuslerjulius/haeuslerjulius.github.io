@@ -6,7 +6,10 @@ films: true
 goggles: true      # opening scene: scroll through the video goggles into the film (layout loads its scripts)
 printer: true      # Paket: the receipt is printed while you scroll (layout loads its scripts)
 ablauf: true       # Ablauf: a phone and the drone tell the three steps while you scroll (layout loads its script)
-cover: /assets/fpv/share.jpg
+cover: /assets/fpv/final.jpg?v=2   # the picture Google and link previews (WhatsApp etc.) show: a frame of the film, the same file the page itself shows
+cover_width: 1600
+cover_height: 900
+cover_alt: "Drohnenflug: Anflug auf ein Einfamilienhaus im Bau"
 summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, als Film fürs Exposé und hochkant für Social Media. Raum Rosenheim."
 ---
 {% assign f = site.data.fpv %}{% assign d = site.data.drones %}{% assign rc = f.receipt %}
