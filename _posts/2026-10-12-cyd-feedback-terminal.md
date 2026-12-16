@@ -20,6 +20,7 @@ specs:
   - k: Status
     v: Works on the bench. Selling is on hold.
 cover: /assets/projects/feedback-terminal/cover.jpg
+cover_alt: "Small black feedback terminal with four smiley faces on its touch screen"
 gallery:
   - src: /assets/projects/feedback-terminal/parts.jpg
     caption: The two printed parts, snap-fit case and 30° stand

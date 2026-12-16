@@ -31,7 +31,7 @@ a{color:var(--cyan)}
 #exit:hover em,#exit:focus-visible em{color:#161A19}
 #exit:hover svg{transform:translateX(-2px)}
 #exit:active{background:#d9ab1f}
-#badge b{display:block;font-stretch:125%;font-weight:900;font-size:15px;letter-spacing:.01em}
+#badge :is(b,h1){display:block;margin:0;font-stretch:125%;font-weight:900;font-size:15px;letter-spacing:.01em}
 #badge span{font-family:var(--mono);font-size:11px;color:var(--muted)}
 #badge i{font-style:normal;color:var(--signal)}
 #map{position:absolute;right:calc(12px + var(--sar));top:calc(12px + var(--sat));width:124px;height:124px;
@@ -103,7 +103,7 @@ a{color:var(--cyan)}
   #body,#body.three{columns:1;padding:12px 12px 2px} #body.one .tiles{columns:1}
   .card footer .keysh{display:none}
   #map{width:92px;height:92px}
-  #badge b{font-size:13px}
+  #badge :is(b,h1){font-size:13px}
 }
 /* map screen */
 #map{cursor:pointer}
@@ -134,7 +134,7 @@ a{color:var(--cyan)}
 body.game #start{opacity:0;pointer-events:none;transition:none} /* /me/game/ opens without showing the cards first */
 .bar{flex:none;position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;color:#000;
   padding:calc(16px + var(--sat)) calc(clamp(18px,3vw,44px) + var(--sar)) 16px calc(clamp(18px,3vw,44px) + var(--sal))}
-.bar b{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(19px,2.2vw,26px);letter-spacing:-.01em;line-height:1}
+.bar :is(b,h1){margin:0;font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(19px,2.2vw,26px);letter-spacing:-.01em;line-height:1}
 .bar span{font-family:var(--display);font-size:14px;letter-spacing:.02em;text-transform:lowercase;margin-left:auto}
 /* legal links: the law wants Impressum and Datenschutz within reach from every page, this one included */
 .lg{flex:none;display:flex;gap:14px;margin:0;font-family:var(--display);font-size:13px;letter-spacing:.02em}

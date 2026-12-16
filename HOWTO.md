@@ -51,6 +51,7 @@ status: building        # done, building, paused, planning or designed
 glyph: "AB"             # 1–4 characters shown when there's no cover photo
 summary: "One sentence on what it is."
 cover: /assets/projects/name/cover.jpg
+cover_alt: "What the cover photo shows, in a few words"   # for search engines and screen readers; without it the title is used
 gallery:
   - src: /assets/projects/name/bench.jpg
     caption: First version on the bench

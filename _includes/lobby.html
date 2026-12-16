@@ -46,7 +46,7 @@ var l=d.createElement("link");l.rel="preload";l.as=as;l.href=u.href;if(el&&el.ge
 <canvas id="c" tabindex="0" aria-label="3D night city you can walk around. Each building is a part of Julius Häusler's CV."></canvas>
 
 <div id="hud">
-  <div id="badge"><button id="exit" aria-label="Back to the start screen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 2.5 4 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg><em>Back</em></button><div class="who"><b>JULIUS HÄUSLER</b><span>CV lobby · <i id="count">0/7</i> places found</span></div></div>
+  <div id="badge"><button id="exit" aria-label="Back to the start screen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 2.5 4 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg><em>Back</em></button><div class="who">{% if include.game %}<h1>JULIUS HÄUSLER</h1>{% else %}<b>JULIUS HÄUSLER</b>{% endif %}<span>CV lobby · <i id="count">0/7</i> places found</span></div></div>
   <canvas id="map" width="248" height="248" role="button" tabindex="0" aria-label="Open the map"></canvas>
   <div id="maphint"></div>
   <button id="prompt"></button>
@@ -72,7 +72,7 @@ var l=d.createElement("link");l.rel="preload";l.as=as;l.href=u.href;if(el&&el.ge
 </div>
 
 <div id="start">
-  <div class="bar"><b>JULIUS HÄUSLER</b><span>stephanskirchen, bavaria</span><p class="lg"><a href="{{ '/impressum/' | relative_url }}">Impressum</a><a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a></p></div>
+  <div class="bar">{% if include.game %}<b>JULIUS HÄUSLER</b>{% else %}<h1>JULIUS HÄUSLER</h1>{% endif %}<span>stephanskirchen, bavaria</span><p class="lg"><a href="{{ '/impressum/' | relative_url }}">Impressum</a><a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a></p></div>
   <div class="duo">
     <a class="tile cv" id="skip" href="{{ '/me/cv/' | relative_url }}">
       <span class="sheet">
@@ -90,7 +90,7 @@ var l=d.createElement("link");l.rel="preload";l.as=as;l.href=u.href;if(el&&el.ge
       </span>
     </a>
     <a class="tile game" id="go" href="{{ '/me/game/' | relative_url }}">
-      {% unless include.game %}<img class="pv" src="{{ '/assets/lobby/preview.webp' | relative_url }}" alt="" width="900" height="1204" decoding="async" fetchpriority="high"><span class="ld" aria-hidden="true"><b>Loading the city</b><i></i></span>{% endunless %}
+      {% unless include.game %}<img class="pv" src="{{ '/assets/lobby/preview.webp' | relative_url }}" alt="The lobby: Julius Häusler's CV as a small 3D city at night" width="900" height="1204" decoding="async" fetchpriority="high"><span class="ld" aria-hidden="true"><b>Loading the city</b><i></i></span>{% endunless %}
       <span class="txt">
         <span class="hl">The lobby.</span>
         <span class="sl">My CV as a small city at night.</span>
