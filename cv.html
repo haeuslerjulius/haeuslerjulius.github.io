@@ -145,7 +145,7 @@ films: true
     {% endif %}
     {% elsif d.reel_url != "" %}
     <a class="reel" href="{{ d.reel_url }}">
-      {% if d.reel_poster != "" %}<img src="{{ d.reel_poster | relative_url }}" alt="">{% endif %}
+      {% if d.reel_poster != "" %}<img src="{{ d.reel_poster | relative_url }}" alt="Still frame from the FPV showreel">{% endif %}
       <span class="reel-play">Watch the reel</span>
     </a>
     {% else %}<div class="slot slot-photo slot-reel"><b>Showreel</b> Your best 30–60 seconds. Upload to YouTube or Vimeo, put the link in <code>reel_url</code> and a still frame in <code>reel_poster</code>.</div>{% endif %}

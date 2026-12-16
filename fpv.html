@@ -31,7 +31,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
     <div class="gx-glow" id="gxGlowL" aria-hidden="true"></div>
     <div class="gx-glow" id="gxGlow" aria-hidden="true"></div>
     <!-- Die große Fassung des Filmbilds (final.jpg) bekommt ihre Adresse erst vom Skript unter der Bühne, wenn das erste Bild steht; ohne JavaScript gilt das Bild im noscript. -->
-    <div class="gx-film is-lens" id="gxFilmL" aria-hidden="true"><img data-src="{{ '/assets/fpv/final.jpg' | relative_url }}?v=2" alt="" fetchpriority="low"></div>
+    <div class="gx-film is-lens" id="gxFilmL" aria-hidden="true"><img data-src="{{ '/assets/fpv/final.jpg' | relative_url }}?v=2" alt="Drohnenflug: Anflug auf ein Einfamilienhaus im Bau" fetchpriority="low"></div>
     <div class="gx-film" id="gxFilm">
       <img data-src="{{ '/assets/fpv/final.jpg' | relative_url }}?v=2" alt="Drohnenflug: Anflug auf ein Einfamilienhaus im Bau" fetchpriority="low">
       <noscript><img src="{{ '/assets/fpv/final.jpg' | relative_url }}?v=2" alt="Drohnenflug: Anflug auf ein Einfamilienhaus im Bau"></noscript>
@@ -215,7 +215,7 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
       <div class="phone-body">
         <div class="phone-screen">
           {% if so.film_file %}{% comment %} The vertical film as a file on this site: site.js loads it when the phone comes near the screen (data-src), plays it muted while a quarter is on screen and shows it once a frame is really drawn. Until then the still (its first frame) shows. {% endcomment %}<div class="ph-video is-loading">
-            {% if so.film_poster %}<img class="ph-poster" src="{{ so.film_poster | relative_url }}" alt="" width="540" height="960" loading="lazy" decoding="async">{% endif %}
+            {% if so.film_poster %}<img class="ph-poster" src="{{ so.film_poster | relative_url }}" alt="Erstes Bild des Hochformat-Videos: Anflug über die Wiese auf das Haus" width="540" height="960" loading="lazy" decoding="async">{% endif %}
             <video data-film data-src="{{ so.film_file | relative_url }}" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-label="Derselbe Flug als Hochformat-Video fürs Handy"></video>
             <button type="button" class="sound-on" data-play="▶ Film abspielen">🔊 Ton einschalten</button>
           </div>
@@ -299,13 +299,13 @@ summary: "Immobilienvideo per Drohne: ein durchgehender Flug durch alle Räume, 
           </div>
         </div>
         <div class="pq-layer pq-front" aria-hidden="true">
-          <div class="pq-img"><div class="pq-cut"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"></div>
+          <div class="pq-img"><div class="pq-cut"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=3" alt="Schwarzer Drucker, aus dem das Angebot als Beleg kommt" width="1920" height="840" loading="lazy" decoding="sync"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=3" alt="Schwarzer Drucker, vom Beleg im Schacht beleuchtet" width="1920" height="840" loading="lazy" decoding="sync"></div>
             <span class="pq-lcd" data-ready="{{ rc.display_ready }}" data-busy="{{ rc.display_busy }}" data-done="{{ rc.display_done }}"><b>{{ rc.display_ready }}</b><i></i></span>
             <span class="pq-shade"></span>
           </div>
         </div>
         <div class="pq-layer pq-back" aria-hidden="true">
-          <div class="pq-img"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=3" alt="" width="1920" height="840" loading="lazy" decoding="sync"></div>
+          <div class="pq-img"><img src="{{ '/assets/fpv/printer.webp' | relative_url }}?v=3" alt="Schwarzer Drucker, aus dem das Angebot als Beleg kommt" width="1920" height="840" loading="lazy" decoding="sync"><img class="pq-lit" src="{{ '/assets/fpv/printer-lit.webp' | relative_url }}?v=3" alt="Schwarzer Drucker, vom Beleg im Schacht beleuchtet" width="1920" height="840" loading="lazy" decoding="sync"></div>
         </div>
       </div>
     </div>
