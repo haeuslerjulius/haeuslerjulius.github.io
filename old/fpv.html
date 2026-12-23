@@ -7,8 +7,7 @@ sitemap: false
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
-<title>{{ site.title }}</title>
+{% comment %} No noindex here on purpose: Google reads the instant refresh below as a permanent move and hands this address's rank to the home page; noindex could drop it instead. {% endcomment %}<title>{{ site.title }}</title>
 <link rel="canonical" href="{{ '/' | absolute_url }}">
 <script>location.replace("{{ '/' | relative_url }}" + location.search + location.hash);</script>
 <meta http-equiv="refresh" content="0; url={{ '/' | relative_url }}">
