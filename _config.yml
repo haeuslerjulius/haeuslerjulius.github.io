@@ -46,6 +46,9 @@ defaults:
     values: { sitemap: false }
   - scope: { path: "googlebd36eca458949169.html" }
     values: { sitemap: false }
+  # /websites/: only for people who get the link (also noindex in the page itself)
+  - scope: { path: "websites" }
+    values: { sitemap: false }
   - scope:
       path: ""
       type: "posts"

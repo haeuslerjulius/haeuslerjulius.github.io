@@ -96,6 +96,12 @@ keep their addresses. The review pages (`/reviews/…`) and the client test page
 (`/clients/…`) were removed in December 2026: they showed other companies' names,
 logos and Impressum on this domain.
 
+## The websites page
+
+`websites/` is the page that sells websites, at `/websites/`. It stands on its own: plain files, own
+fonts and pictures, nothing from `_layouts`. It uses the Impressum and Datenschutz of this site. It is
+not linked anywhere, not in the sitemap and marked `noindex`, so only people who get the link see it.
+
 ## Preview on your PC (optional)
 
 With Ruby installed: `bundle install`, then `bundle exec jekyll serve`, then open
